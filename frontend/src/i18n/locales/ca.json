@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "label": "Navegació principal",
+    "queHago": "Què faig",
+    "sobreMi": "Sobre mi",
+    "tuFiesta": "La teva festa",
+    "opiniones": "Opinions",
+    "reservar": "Reservar data",
+    "abrirMenu": "Obrir menú",
+    "cerrarMenu": "Tancar menú",
+    "idioma": "Idioma"
+  },
+  "marca": { "lugar": "MENORCA · ILLES BALEARS" },
+  "hero": {
+    "disponibles": "Queden {n} dissabtes lliures al {mes}",
+    "tituloInicio": "La festa que",
+    "tituloDestacado": "recordaran",
+    "tituloFin": "sempre.",
+    "texto": "Aniversaris infantils de disseny a Menorca. Una sola festa al dia, muntada de principi a fi perquè vosaltres només l'hàgiu de gaudir.",
+    "consultar": "Consultar disponibilitat",
+    "comoFunciona": "Com funciona",
+    "pie": "Celebracions fetes amb estima, a Menorca",
+    "lateral": "MOMENTS QUE ES QUEDEN"
+  },
+  "meses": ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"],
+  "tematicas": {
+    "label": "Temàtiques disponibles",
+    "lista": ["Pirates", "Sirenes", "Dinosaures", "Safari", "Unicorns", "Superherois", "Fons del mar"]
+  },
+  "queHago": {
+    "antetitulo": "LA VOSTRA CELEBRACIÓ, SENSE ESTRÈS",
+    "tituloInicio": "Vosaltres hi poseu l'aniversariant.",
+    "tituloDestacado": "Jo, tota la resta.",
+    "nota": "M'ocupo de cada detall perquè aquell dia pugueu ser on de veritat importa: celebrant-ho amb el vostre petit.",
+    "sobreMi": {
+      "antetitulo": "SOBRE MI",
+      "titulo": "Hola, sóc la Marta.",
+      "texto": "Vaig començar organitzant els aniversaris dels meus nebots i vaig descobrir que crear-los un dia màgic era el meu. Ara faig una sola festa al dia per dedicar-me de veritat a cada família.",
+      "datos": ["Monitora de lleure titulada", "Castellano y català", "Tota Menorca"]
+    },
+    "una": { "numero": "1", "linea1": "festa al dia.", "linea2": "La vostra té tota la meva atenció." },
+    "juegos": { "titulo": "Jocs i animació", "texto": "Rialles, moviment i un pla pensat per a la seva edat." },
+    "decoracion": { "antetitulo": "01 / A LA VOSTRA MIDA", "titulo": "Decoració a mida", "texto": "Globus orgànics, taula dolça i photocall amb una història pròpia." },
+    "merienda": { "titulo": "Berenar i pastís", "texto": "Producte local i opcions sense gluten o sense lactosa.", "alt": "Taula dolça preparada per a una festa" },
+    "lugar": { "antetitulo": "El lloc el tries tu", "titulo": "On vulgueu.", "texto": "Casa, jardí, local o platja. Em desplaço per tota Menorca." }
+  },
+  "aMedida": {
+    "antetitulo": "FÀCIL PER A VOSALTRES, ESPECIAL PER A ELLS",
+    "titulo": "Cada festa és diferent, perquè cada petit ho és.",
+    "pasos": [
+      { "titulo": "M'ho expliques", "texto": "Data, edat, quants sereu i què l'apassiona." },
+      { "titulo": "Et proposo", "texto": "Pressupost tancat en 24 hores." },
+      { "titulo": "Ho celebrem", "texto": "Jo munto, animo i recullo." }
+    ],
+    "incluyeTitulo": "Què pot incloure",
+    "incluye": ["Decoració temàtica", "Taula dolça", "Pastís", "Jocs i animació", "Manualitats", "Pintacares", "Photocall", "Records per als convidats"],
+    "boton": "Dissenyar la nostra festa"
+  },
+  "opiniones": {
+    "antetitulo": "PARAULES QUE EM GUARDO",
+    "estrellas": "{n} de 5 estrelles",
+    "anterior": "Opinió anterior",
+    "siguiente": "Opinió següent",
+    "fotoAlt": "Una família gaudeix junta d'una celebració a l'aire lliure",
+    "fotoPie": "RECORDS DE VERITAT · MENORCA"
+  },
+  "recientes": {
+    "antetitulo": "PETITS GRANS MOMENTS",
+    "titulo": "Festes recents",
+    "instagram": "Veure-ho a Instagram"
+  },
+  "contacto": {
+    "antetitulo": "ANEM A CELEBRAR-HO",
+    "tituloInicio": "Teniu",
+    "tituloDestacado": "data?",
+    "texto": "Els dissabtes volen. Mira quins dies queden lliures i et passo pressupost en 24 hores.",
+    "boton": "Veure dates lliures i demanar pressupost",
+    "whatsapp": "Escriure per WhatsApp",
+    "whatsappMensaje": "Hola Marta, vull consultar una data",
+    "nota1": "Una data.",
+    "nota2": "Tots els detalls."
+  },
+  "pie": {
+    "celebramos": "Ho celebrem?",
+    "privacidad": "Privadesa",
+    "avisoLegal": "Avís legal",
+    "hechoCon": "Fet amb estima a Menorca",
+    "arriba": "Tornar a dalt"
+  }
+}

@@ -1,0 +1,34 @@
+<script setup>
+import { useI18n } from 'vue-i18n'
+
+const { t, tm, rt } = useI18n()
+</script>
+
+<template>
+  <section id="tu-fiesta" class="custom-party section-pad">
+    <div class="custom-heading">
+      <p class="eyebrow aqua">{{ t('aMedida.antetitulo') }}</p>
+      <h2>{{ t('aMedida.titulo') }}</h2>
+    </div>
+    <div class="steps-row">
+      <article v-for="(paso, i) in tm('aMedida.pasos')" :key="i" class="step">
+        <span>{{ String(i + 1).padStart(2, '0') }}</span>
+        <h3>{{ rt(paso.titulo) }}</h3>
+        <p>{{ rt(paso.texto) }}</p>
+      </article>
+    </div>
+    <div class="included">
+      <h3>{{ t('aMedida.incluyeTitulo') }}</h3>
+      <ul class="included-tags">
+        <li v-for="(pieza, i) in tm('aMedida.incluye')" :key="i"><span>{{ rt(pieza) }}</span></li>
+      </ul>
+    </div>
+    <div class="custom-cta-wrap">
+      <a class="button button-yellow custom-cta" href="#contacto">{{ t('aMedida.boton') }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.included-tags { list-style: none; margin: 0; padding: 0; }
+</style>

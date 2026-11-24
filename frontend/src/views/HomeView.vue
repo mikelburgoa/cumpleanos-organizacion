@@ -1,20 +1,23 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import { api } from '../services/api'
-
-const estado = ref('Comprobando backend...')
-
-onMounted(async () => {
-  try {
-    const data = await api('/health')
-    estado.value = `Backend: ${data.status} · Base de datos: ${data.database}`
-  } catch {
-    estado.value = 'Backend no disponible (¿está arrancado?)'
-  }
-})
+import PortadaHero from '../components/home/PortadaHero.vue'
+import CintaTematicas from '../components/home/CintaTematicas.vue'
+import QueHagoBento from '../components/home/QueHagoBento.vue'
+import FiestaAMedida from '../components/home/FiestaAMedida.vue'
+import OpinionesFamilias from '../components/home/OpinionesFamilias.vue'
+import FiestasRecientes from '../components/home/FiestasRecientes.vue'
+import ContactoFecha from '../components/home/ContactoFecha.vue'
+import PiePagina from '../components/layout/PiePagina.vue'
 </script>
 
 <template>
-  <h1>Organización de cumpleaños</h1>
-  <p>{{ estado }}</p>
+  <main>
+    <PortadaHero />
+    <CintaTematicas />
+    <QueHagoBento />
+    <FiestaAMedida />
+    <OpinionesFamilias />
+    <FiestasRecientes />
+    <ContactoFecha />
+  </main>
+  <PiePagina />
 </template>

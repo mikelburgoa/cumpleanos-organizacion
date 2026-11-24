@@ -23,3 +23,6 @@ Thumbs.db
 
 # Archivos sueltos
 *.zip
+
+# Referencia de diseño exportada de v0 (no forma parte del proyecto)
+_diseno-v0/

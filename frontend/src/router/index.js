@@ -5,6 +5,10 @@ export default createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', name: 'home', component: HomeView }
-    // Más adelante: /servicios, /galeria, /presupuesto, /admin
-  ]
+    // Próximas: /presupuesto, /privacidad, /aviso-legal, /admin
+  ],
+  scrollBehavior(to) {
+    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+    return { top: 0 }
+  }
 })

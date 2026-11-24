@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "label": "Navegación principal",
+    "queHago": "Qué hago",
+    "sobreMi": "Sobre mí",
+    "tuFiesta": "Tu fiesta",
+    "opiniones": "Opiniones",
+    "reservar": "Reservar fecha",
+    "abrirMenu": "Abrir menú",
+    "cerrarMenu": "Cerrar menú",
+    "idioma": "Idioma"
+  },
+  "marca": { "lugar": "MENORCA · ILLES BALEARS" },
+  "hero": {
+    "disponibles": "Quedan {n} sábados libres en {mes}",
+    "tituloInicio": "La fiesta que",
+    "tituloDestacado": "recordarán",
+    "tituloFin": "siempre.",
+    "texto": "Cumpleaños infantiles de diseño en Menorca. Una sola fiesta al día, montada de principio a fin para que vosotros solo tengáis que disfrutarla.",
+    "consultar": "Consultar disponibilidad",
+    "comoFunciona": "Cómo funciona",
+    "pie": "Celebraciones hechas con cariño, en Menorca",
+    "lateral": "MOMENTOS QUE SE QUEDAN"
+  },
+  "meses": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  "tematicas": {
+    "label": "Temáticas disponibles",
+    "lista": ["Piratas", "Sirenas", "Dinosaurios", "Safari", "Unicornios", "Superhéroes", "Fondo del mar"]
+  },
+  "queHago": {
+    "antetitulo": "TU CELEBRACIÓN, SIN ESTRÉS",
+    "tituloInicio": "Vosotros ponéis al cumpleañero.",
+    "tituloDestacado": "Yo, todo lo demás.",
+    "nota": "Me ocupo de cada detalle para que ese día podáis estar donde de verdad importa: celebrando con vuestro peque.",
+    "sobreMi": {
+      "antetitulo": "SOBRE MÍ",
+      "titulo": "Hola, soy Marta.",
+      "texto": "Empecé organizando los cumples de mis sobrinos y descubrí que crearles un día mágico era lo mío. Ahora hago una fiesta al día para dedicarme de verdad a cada familia.",
+      "datos": ["Monitora de ocio titulada", "Castellano y català", "Toda Menorca"]
+    },
+    "una": { "numero": "1", "linea1": "fiesta al día.", "linea2": "La vuestra tiene toda mi atención." },
+    "juegos": { "titulo": "Juegos y animación", "texto": "Risas, movimiento y un plan pensado para su edad." },
+    "decoracion": { "antetitulo": "01 / A VUESTRA MEDIDA", "titulo": "Decoración a medida", "texto": "Globos orgánicos, mesa dulce y photocall con una historia propia." },
+    "merienda": { "titulo": "Merienda y tarta", "texto": "Producto local y opciones sin gluten o sin lactosa.", "alt": "Mesa dulce preparada para una fiesta" },
+    "lugar": { "antetitulo": "El lugar lo eliges tú", "titulo": "Donde queráis.", "texto": "Casa, jardín, local o playa. Me desplazo por toda Menorca." }
+  },
+  "aMedida": {
+    "antetitulo": "FÁCIL PARA VOSOTROS, ESPECIAL PARA ELLOS",
+    "titulo": "Cada fiesta es distinta, porque cada peque lo es.",
+    "pasos": [
+      { "titulo": "Me cuentas", "texto": "Fecha, edad, cuántos seréis y qué le apasiona." },
+      { "titulo": "Te propongo", "texto": "Presupuesto cerrado en 24 horas." },
+      { "titulo": "Lo celebramos", "texto": "Yo monto, animo y recojo." }
+    ],
+    "incluyeTitulo": "Qué puede incluir",
+    "incluye": ["Decoración temática", "Mesa dulce", "Tarta", "Juegos y animación", "Manualidades", "Pintacaras", "Photocall", "Recuerdos para invitados"],
+    "boton": "Diseñar nuestra fiesta"
+  },
+  "opiniones": {
+    "antetitulo": "PALABRAS QUE ME GUARDO",
+    "estrellas": "{n} de 5 estrellas",
+    "anterior": "Opinión anterior",
+    "siguiente": "Opinión siguiente",
+    "fotoAlt": "Una familia disfruta junta de una celebración al aire libre",
+    "fotoPie": "RECUERDOS DE VERDAD · MENORCA"
+  },
+  "recientes": {
+    "antetitulo": "PEQUEÑOS GRANDES MOMENTOS",
+    "titulo": "Fiestas recientes",
+    "instagram": "Ver en Instagram"
+  },
+  "contacto": {
+    "antetitulo": "VAMOS A CELEBRAR",
+    "tituloInicio": "¿Tenéis",
+    "tituloDestacado": "fecha?",
+    "texto": "Los sábados vuelan. Mira qué días quedan libres y te paso presupuesto en 24 horas.",
+    "boton": "Ver fechas libres y pedir presupuesto",
+    "whatsapp": "Escribir por WhatsApp",
+    "whatsappMensaje": "Hola Marta, quiero consultar una fecha",
+    "nota1": "Una fecha.",
+    "nota2": "Todos los detalles."
+  },
+  "pie": {
+    "celebramos": "¿Lo celebramos?",
+    "privacidad": "Privacidad",
+    "avisoLegal": "Aviso legal",
+    "hechoCon": "Hecho con cariño en Menorca",
+    "arriba": "Volver arriba"
+  }
+}
