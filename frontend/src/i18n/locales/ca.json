@@ -164,5 +164,108 @@
     "a l'octubre",
     "al novembre",
     "al desembre"
-  ]
+  ],
+  "reserva": {
+    "tituloPagina": "Tria el vostre dia | Festes amb Marta",
+    "antetitulo": "UN DIA, UNA FESTA, TOT VOSTRE",
+    "titulo": "Trieu el vostre dia",
+    "subtitulo": "Faig una sola festa al dia, així que el dia sencer és vostre.",
+    "calendario": "Calendari de disponibilitat",
+    "mesAnterior": "Mes anterior",
+    "mesSiguiente": "Mes següent",
+    "disponibilidadDe": "Disponibilitat de {mes}",
+    "estadoDia": "{dia}: {estado}",
+    "estados": {
+      "pasado": "no disponible",
+      "ocupado": "ocupat",
+      "pendiente": "pendent",
+      "libre": "lliure"
+    },
+    "pendiente": "Pendent",
+    "leyenda": {
+      "titulo": "Llegenda del calendari",
+      "libre": "Lliure",
+      "ocupado": "Ocupat",
+      "tachado": "ratllat",
+      "pendiente": "Pendent per a tu"
+    },
+    "pista": "Prem qualsevol dia lliure per explicar-me quina festa teniu en ment. Una sol·licitud pendent encara no bloqueja la data.",
+    "cargando": "Carregant la disponibilitat…",
+    "errorCarga": "No he pogut carregar la disponibilitat. Revisa la connexió i torna-ho a provar.",
+    "reintentar": "Tornar-ho a provar",
+    "cerrar": "Tancar",
+    "hablame": "PARLA'M",
+    "franja": {
+      "titulo": "En quina franja?",
+      "grupo": "Tria una franja horària",
+      "manana": "Matí",
+      "tarde": "Tarda",
+      "completo": "Dia sencer"
+    },
+    "descripcion": {
+      "label": "Explica'm què us imagineu",
+      "placeholder": "Fa 6 anys, li encanten els dinosaures, serem uns 15 nins al jardí…"
+    },
+    "nombre": "Nom",
+    "contacto": {
+      "label": "Telèfon o correu electrònic",
+      "ayuda": "Amb un n'hi ha prou; només el faré servir per respondre't."
+    },
+    "trampa": "No emplenis aquest camp",
+    "privacidadAntes": "Accepto la",
+    "privacidadEnlace": "política de privadesa",
+    "enviar": "Enviar",
+    "enviando": "Enviant…",
+    "whatsapp": "Prefereixes escriure'm per WhatsApp?",
+    "whatsappMensaje": "Hola Marta, m'interessa el {fecha}.",
+    "exito": {
+      "antetitulo": "DATA PENDENT",
+      "titulo": "Rebut!",
+      "texto": "Et responc en menys de 24 hores."
+    },
+    "errores": {
+      "fecha": "Tria un dia lliure a partir de demà.",
+      "diaOcupado": "Aquest dia s'acaba d'ocupar. Tria una altra data lliure.",
+      "franja": "Tria una franja per a la festa.",
+      "descripcion": "Explica-m'ho una mica més (entre 8 i 1.200 caràcters).",
+      "nombre": "Escriu el teu nom (entre 2 i 100 caràcters).",
+      "contacto": "Indica un telèfon o un correu electrònic vàlid.",
+      "privacidad": "Necessito la teva acceptació per guardar la sol·licitud.",
+      "demasiadas": "Has enviat diverses sol·licituds seguides. Espera uns minuts o escriu-me per WhatsApp.",
+      "general": "No he pogut guardar la teva sol·licitud. Torna-ho a provar d'aquí a un moment."
+    },
+    "obligatorios": "Camps obligatoris"
+  },
+  "privacidad": {
+    "tituloPagina": "Política de privadesa | Festes amb Marta",
+    "antetitulo": "INFORMACIÓ I TRANSPARÈNCIA",
+    "titulo": "Política de privadesa",
+    "intro": "Aquesta informació explica com es fan servir les dades que comparteixes en sol·licitar una data o un pressupost per a una celebració amb Festes amb Marta.",
+    "secciones": [
+      {
+        "titulo": "Responsable",
+        "texto": "[Nom i cognoms de la responsable, NIF i adreça postal]. Contacte: hola{'@'}festesambmarta.com."
+      },
+      {
+        "titulo": "Finalitat",
+        "texto": "Les dades s'utilitzen per respondre la teva consulta, comprovar la disponibilitat de la data i preparar l'organització de la festa. No s'utilitzen per enviar-te comunicacions comercials no relacionades amb la teva sol·licitud."
+      },
+      {
+        "titulo": "Dades i conservació",
+        "texto": "Es guarden la data triada, la franja horària, el missatge, el teu nom, el mitjà de contacte que facilitis, l'idioma i la data en què acceptes aquesta política. La informació es conserva només durant el temps necessari per gestionar la sol·licitud i s'elimina o s'anonimitza quan deixa de ser necessària, llevat que hi hagi una obligació legal diferent."
+      },
+      {
+        "titulo": "Base jurídica i proveïdors",
+        "texto": "La base per tractar aquestes dades és l'aplicació de mesures precontractuals a petició teva i la teva acceptació d'aquesta política. Les dades s'allotgen en servidors de Neon (base de dades) i Render (aplicació), dins la Unió Europea. No es venen ni se cedeixen a tercers per a les seves pròpies finalitats."
+      },
+      {
+        "titulo": "Els teus drets",
+        "texto": "Pots sol·licitar l'accés, la rectificació, la supressió, la limitació o l'oposició al tractament escrivint a hola{'@'}festesambmarta.com. També pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es)."
+      }
+    ],
+    "actualizacion": "Darrera actualització: novembre de 2026."
+  },
+  "portada": {
+    "tituloPagina": "Festes amb Marta | Aniversaris infantils a Menorca"
+  }
 }

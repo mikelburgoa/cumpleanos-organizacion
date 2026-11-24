@@ -164,5 +164,108 @@
     "en octubre",
     "en noviembre",
     "en diciembre"
-  ]
+  ],
+  "reserva": {
+    "tituloPagina": "Elige vuestro día | Festes amb Marta",
+    "antetitulo": "UN DÍA, UNA FIESTA, TODO VUESTRO",
+    "titulo": "Elige vuestro día",
+    "subtitulo": "Hago una sola fiesta al día, así que el día entero es vuestro.",
+    "calendario": "Calendario de disponibilidad",
+    "mesAnterior": "Mes anterior",
+    "mesSiguiente": "Mes siguiente",
+    "disponibilidadDe": "Disponibilidad de {mes}",
+    "estadoDia": "{dia}: {estado}",
+    "estados": {
+      "pasado": "no disponible",
+      "ocupado": "ocupado",
+      "pendiente": "pendiente",
+      "libre": "libre"
+    },
+    "pendiente": "Pendiente",
+    "leyenda": {
+      "titulo": "Leyenda del calendario",
+      "libre": "Libre",
+      "ocupado": "Ocupado",
+      "tachado": "tachado",
+      "pendiente": "Pendiente para ti"
+    },
+    "pista": "Pulsa cualquier día libre para contarme qué fiesta tenéis en mente. Una solicitud pendiente todavía no bloquea la fecha.",
+    "cargando": "Cargando disponibilidad…",
+    "errorCarga": "No he podido cargar la disponibilidad. Revisa tu conexión e inténtalo de nuevo.",
+    "reintentar": "Reintentar",
+    "cerrar": "Cerrar",
+    "hablame": "HÁBLAME",
+    "franja": {
+      "titulo": "¿En qué franja?",
+      "grupo": "Elige una franja horaria",
+      "manana": "Mañana",
+      "tarde": "Tarde",
+      "completo": "Día completo"
+    },
+    "descripcion": {
+      "label": "Cuéntame qué os imagináis",
+      "placeholder": "Cumple 6 años, le encantan los dinosaurios, seremos unos 15 niños en el jardín…"
+    },
+    "nombre": "Nombre",
+    "contacto": {
+      "label": "Teléfono o email",
+      "ayuda": "Con uno es suficiente; solo lo usaré para responderte."
+    },
+    "trampa": "No rellenes este campo",
+    "privacidadAntes": "Acepto la",
+    "privacidadEnlace": "política de privacidad",
+    "enviar": "Enviar",
+    "enviando": "Enviando…",
+    "whatsapp": "¿Prefieres escribirme por WhatsApp?",
+    "whatsappMensaje": "Hola Marta, me interesa el {fecha}.",
+    "exito": {
+      "antetitulo": "FECHA PENDIENTE",
+      "titulo": "¡Recibido!",
+      "texto": "Te respondo en menos de 24 horas."
+    },
+    "errores": {
+      "fecha": "Elige un día libre a partir de mañana.",
+      "diaOcupado": "Ese día acaba de ocuparse. Elige otra fecha libre.",
+      "franja": "Elige una franja para la fiesta.",
+      "descripcion": "Cuéntame un poco más (entre 8 y 1.200 caracteres).",
+      "nombre": "Escribe tu nombre (entre 2 y 100 caracteres).",
+      "contacto": "Indica un teléfono o email válido.",
+      "privacidad": "Necesito tu aceptación para guardar la solicitud.",
+      "demasiadas": "Has enviado varias solicitudes seguidas. Espera unos minutos o escríbeme por WhatsApp.",
+      "general": "No he podido guardar tu solicitud. Inténtalo de nuevo en un momento."
+    },
+    "obligatorios": "Campos obligatorios"
+  },
+  "privacidad": {
+    "tituloPagina": "Política de privacidad | Festes amb Marta",
+    "antetitulo": "INFORMACIÓN Y TRANSPARENCIA",
+    "titulo": "Política de privacidad",
+    "intro": "Esta información explica cómo se usan los datos que compartes al solicitar una fecha o un presupuesto para una celebración con Festes amb Marta.",
+    "secciones": [
+      {
+        "titulo": "Responsable",
+        "texto": "[Nombre y apellidos de la responsable, NIF y dirección postal]. Contacto: hola{'@'}festesambmarta.com."
+      },
+      {
+        "titulo": "Finalidad",
+        "texto": "Los datos se utilizan para responder a tu consulta, comprobar la disponibilidad de la fecha y preparar la organización de la fiesta. No se emplean para enviarte comunicaciones comerciales no relacionadas con tu solicitud."
+      },
+      {
+        "titulo": "Datos y conservación",
+        "texto": "Se guardan la fecha elegida, la franja horaria, el mensaje, tu nombre, el medio de contacto que facilites, el idioma y la fecha en que aceptas esta política. La información se conserva solo durante el tiempo necesario para gestionar la solicitud y se elimina o anonimiza cuando deja de ser necesaria, salvo que exista una obligación legal distinta."
+      },
+      {
+        "titulo": "Base jurídica y proveedores",
+        "texto": "La base para tratar estos datos es la aplicación de medidas precontractuales a petición tuya y tu aceptación de esta política. Los datos se alojan en servidores de Neon (base de datos) y Render (aplicación), dentro de la Unión Europea. No se venden ni se ceden a terceros para sus propios fines."
+      },
+      {
+        "titulo": "Tus derechos",
+        "texto": "Puedes solicitar acceso, rectificación, supresión, limitación u oposición al tratamiento escribiendo a hola{'@'}festesambmarta.com. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es)."
+      }
+    ],
+    "actualizacion": "Última actualización: noviembre de 2026."
+  },
+  "portada": {
+    "tituloPagina": "Festes amb Marta | Cumpleaños infantiles en Menorca"
+  }
 }

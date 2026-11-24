@@ -2,11 +2,23 @@
 // En producción: VITE_API_URL apunta al backend en Render
 const BASE = import.meta.env.VITE_API_URL ?? ''
 
+export class ApiError extends Error {
+  constructor(status, datos) {
+    super(`Error ${status}`)
+    this.status = status
+    this.datos = datos
+  }
+}
+
 export async function api(path, options = {}) {
   const res = await fetch(`${BASE}/api${path}`, {
-    headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options
+    ...options,
+    headers: { 'Content-Type': 'application/json', ...options.headers }
   })
-  if (!res.ok) throw new Error(`Error ${res.status}`)
-  return res.status === 204 ? null : res.json()
+  let datos = null
+  if (res.status !== 204) {
+    try { datos = await res.json() } catch { datos = null }
+  }
+  if (!res.ok) throw new ApiError(res.status, datos)
+  return datos
 }

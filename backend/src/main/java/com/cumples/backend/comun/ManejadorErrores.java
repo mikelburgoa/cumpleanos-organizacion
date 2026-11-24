@@ -61,7 +61,7 @@ public class ManejadorErrores {
         if (mensaje != null && mensaje.matches("^[a-z_]+$")) return mensaje;
         return switch (anotacion == null ? "" : anotacion) {
             case "NotBlank", "NotNull" -> "obligatorio";
-            case "Size" -> "demasiado_largo";
+            case "Size" -> "longitud_invalida";
             case "Email" -> "email_invalido";
             case "Pattern" -> "formato_invalido";
             case "Future" -> "fecha_pasada";

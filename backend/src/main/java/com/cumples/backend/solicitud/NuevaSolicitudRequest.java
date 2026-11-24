@@ -17,8 +17,8 @@ import jakarta.validation.constraints.Size;
 public record NuevaSolicitudRequest(
         @NotNull @Future LocalDate fecha,
         @NotNull Franja franja,
-        @Size(max = 2000) String mensaje,
-        @NotBlank @Size(max = 100) String nombre,
+        @NotBlank @Size(min = 8, max = 1200) String mensaje,
+        @NotBlank @Size(min = 2, max = 100) String nombre,
         @Email @Size(max = 254) String email,
         @Pattern(regexp = "^[+0-9 ()-]{6,20}$") String telefono,
         @AssertTrue Boolean aceptaPrivacidad,
