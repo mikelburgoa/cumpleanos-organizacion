@@ -26,9 +26,11 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
             "/api/auth/login", "login");
 
     private final LimitadorPeticiones limitador;
+    private final IpCliente ipCliente;
 
-    public FiltroLimiteSolicitudes(LimitadorPeticiones limitador) {
+    public FiltroLimiteSolicitudes(LimitadorPeticiones limitador, IpCliente ipCliente) {
         this.limitador = limitador;
+        this.ipCliente = ipCliente;
     }
 
     private static final String PREFIJO_OPINION = "/api/public/opiniones/invitacion/";
@@ -49,9 +51,7 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain cadena)
             throws ServletException, IOException {
-        // getRemoteAddr() ya tiene en cuenta X-Forwarded-For gracias a
-        // server.forward-headers-strategy (ver application.properties)
-        if (!limitador.permitir(accion(req), req.getRemoteAddr())) {
+        if (!limitador.permitir(accion(req), ipCliente.de(req))) {
             res.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             res.setHeader("Retry-After", String.valueOf(LimitadorPeticiones.VENTANA.toSeconds()));
             res.setContentType(MediaType.APPLICATION_JSON_VALUE);

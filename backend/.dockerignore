@@ -1,0 +1,7 @@
+# Nunca meter secretos ni compilados locales en la imagen
+target
+src/main/resources/application-local.properties
+*.log
+.idea
+.vscode
+HELP.md

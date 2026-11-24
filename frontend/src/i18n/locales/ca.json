@@ -234,7 +234,8 @@
       "demasiadas": "Has enviat diverses sol·licituds seguides. Espera uns minuts o escriu-me per WhatsApp.",
       "general": "No he pogut guardar la teva sol·licitud. Torna-ho a provar d'aquí a un moment."
     },
-    "obligatorios": "Camps obligatoris"
+    "obligatorios": "Camps obligatoris",
+    "despertando": "Despertant el servidor… La primera visita pot trigar fins a un minut."
   },
   "privacidad": {
     "tituloPagina": "Política de privadesa | Festes amb Marta",

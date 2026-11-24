@@ -33,6 +33,8 @@ const mes = ref(new Date(Number(hoy.value.slice(0, 4)), Number(hoy.value.slice(5
 const ocupadosPorMes = reactive({}) // '2026-12' -> Set de fechas
 const cargando = ref(false)
 const errorCarga = ref(false)
+// El plan gratis de Render "duerme" el backend: la primera visita puede tardar ~1 minuto
+const lento = ref(false)
 const fechaPendiente = ref(leerPendiente())
 
 const anio = computed(() => mes.value.getFullYear())
@@ -96,6 +98,7 @@ async function cargarMes(forzar = false) {
   if (!forzar && ocupadosPorMes[clave]) return
   cargando.value = true
   errorCarga.value = false
+  const aviso = setTimeout(() => { lento.value = true }, 3000)
   try {
     const datos = await obtenerDisponibilidad(clave)
     ocupadosPorMes[clave] = new Set(datos.ocupados)
@@ -103,6 +106,8 @@ async function cargarMes(forzar = false) {
   } catch {
     errorCarga.value = true
   } finally {
+    clearTimeout(aviso)
+    lento.value = false
     cargando.value = false
   }
 }
@@ -239,6 +244,7 @@ watch(locale, () => { document.title = t('reserva.tituloPagina') }, { immediate:
           </div>
         </div>
 
+        <p v-if="lento" class="aviso-lento" role="status">{{ t('reserva.despertando') }}</p>
         <p v-if="errorCarga" :class="estilos.formError" role="alert">
           {{ t('reserva.errorCarga') }}
           <button type="button" class="reintentar" @click="cargarMes(true)">{{ t('reserva.reintentar') }}</button>
@@ -400,5 +406,6 @@ watch(locale, () => { document.title = t('reserva.tituloPagina') }, { immediate:
 </template>
 
 <style scoped>
+.aviso-lento { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
 .reintentar { margin-left: 8px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 </style>

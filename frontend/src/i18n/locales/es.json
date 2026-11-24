@@ -234,7 +234,8 @@
       "demasiadas": "Has enviado varias solicitudes seguidas. Espera unos minutos o escríbeme por WhatsApp.",
       "general": "No he podido guardar tu solicitud. Inténtalo de nuevo en un momento."
     },
-    "obligatorios": "Campos obligatorios"
+    "obligatorios": "Campos obligatorios",
+    "despertando": "Despertando el servidor… La primera visita puede tardar hasta un minuto."
   },
   "privacidad": {
     "tituloPagina": "Política de privacidad | Festes amb Marta",
