@@ -10,9 +10,11 @@
     "cerrarMenu": "Tancar menú",
     "idioma": "Idioma"
   },
-  "marca": { "lugar": "MENORCA · ILLES BALEARS" },
+  "marca": {
+    "lugar": "MENORCA · ILLES BALEARS"
+  },
   "hero": {
-    "disponibles": "Queden {n} dissabtes lliures al {mes}",
+    "disponibles": "Queda {n} dissabte lliure {enMes} | Queden {n} dissabtes lliures {enMes}",
     "tituloInicio": "La festa que",
     "tituloDestacado": "recordaran",
     "tituloFin": "sempre.",
@@ -22,10 +24,31 @@
     "pie": "Celebracions fetes amb estima, a Menorca",
     "lateral": "MOMENTS QUE ES QUEDEN"
   },
-  "meses": ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"],
+  "meses": [
+    "gener",
+    "febrer",
+    "març",
+    "abril",
+    "maig",
+    "juny",
+    "juliol",
+    "agost",
+    "setembre",
+    "octubre",
+    "novembre",
+    "desembre"
+  ],
   "tematicas": {
     "label": "Temàtiques disponibles",
-    "lista": ["Pirates", "Sirenes", "Dinosaures", "Safari", "Unicorns", "Superherois", "Fons del mar"]
+    "lista": [
+      "Pirates",
+      "Sirenes",
+      "Dinosaures",
+      "Safari",
+      "Unicorns",
+      "Superherois",
+      "Fons del mar"
+    ]
   },
   "queHago": {
     "antetitulo": "LA VOSTRA CELEBRACIÓ, SENSE ESTRÈS",
@@ -36,24 +59,65 @@
       "antetitulo": "SOBRE MI",
       "titulo": "Hola, sóc la Marta.",
       "texto": "Vaig començar organitzant els aniversaris dels meus nebots i vaig descobrir que crear-los un dia màgic era el meu. Ara faig una sola festa al dia per dedicar-me de veritat a cada família.",
-      "datos": ["Monitora de lleure titulada", "Castellano y català", "Tota Menorca"]
+      "datos": [
+        "Monitora de lleure titulada",
+        "Castellano y català",
+        "Tota Menorca"
+      ]
     },
-    "una": { "numero": "1", "linea1": "festa al dia.", "linea2": "La vostra té tota la meva atenció." },
-    "juegos": { "titulo": "Jocs i animació", "texto": "Rialles, moviment i un pla pensat per a la seva edat." },
-    "decoracion": { "antetitulo": "01 / A LA VOSTRA MIDA", "titulo": "Decoració a mida", "texto": "Globus orgànics, taula dolça i photocall amb una història pròpia." },
-    "merienda": { "titulo": "Berenar i pastís", "texto": "Producte local i opcions sense gluten o sense lactosa.", "alt": "Taula dolça preparada per a una festa" },
-    "lugar": { "antetitulo": "El lloc el tries tu", "titulo": "On vulgueu.", "texto": "Casa, jardí, local o platja. Em desplaço per tota Menorca." }
+    "una": {
+      "numero": "1",
+      "linea1": "festa al dia.",
+      "linea2": "La vostra té tota la meva atenció."
+    },
+    "juegos": {
+      "titulo": "Jocs i animació",
+      "texto": "Rialles, moviment i un pla pensat per a la seva edat."
+    },
+    "decoracion": {
+      "antetitulo": "01 / A LA VOSTRA MIDA",
+      "titulo": "Decoració a mida",
+      "texto": "Globus orgànics, taula dolça i photocall amb una història pròpia."
+    },
+    "merienda": {
+      "titulo": "Berenar i pastís",
+      "texto": "Producte local i opcions sense gluten o sense lactosa.",
+      "alt": "Taula dolça preparada per a una festa"
+    },
+    "lugar": {
+      "antetitulo": "El lloc el tries tu",
+      "titulo": "On vulgueu.",
+      "texto": "Casa, jardí, local o platja. Em desplaço per tota Menorca."
+    }
   },
   "aMedida": {
     "antetitulo": "FÀCIL PER A VOSALTRES, ESPECIAL PER A ELLS",
     "titulo": "Cada festa és diferent, perquè cada petit ho és.",
     "pasos": [
-      { "titulo": "M'ho expliques", "texto": "Data, edat, quants sereu i què l'apassiona." },
-      { "titulo": "Et proposo", "texto": "Pressupost tancat en 24 hores." },
-      { "titulo": "Ho celebrem", "texto": "Jo munto, animo i recullo." }
+      {
+        "titulo": "M'ho expliques",
+        "texto": "Data, edat, quants sereu i què l'apassiona."
+      },
+      {
+        "titulo": "Et proposo",
+        "texto": "Pressupost tancat en 24 hores."
+      },
+      {
+        "titulo": "Ho celebrem",
+        "texto": "Jo munto, animo i recullo."
+      }
     ],
     "incluyeTitulo": "Què pot incloure",
-    "incluye": ["Decoració temàtica", "Taula dolça", "Pastís", "Jocs i animació", "Manualitats", "Pintacares", "Photocall", "Records per als convidats"],
+    "incluye": [
+      "Decoració temàtica",
+      "Taula dolça",
+      "Pastís",
+      "Jocs i animació",
+      "Manualitats",
+      "Pintacares",
+      "Photocall",
+      "Records per als convidats"
+    ],
     "boton": "Dissenyar la nostra festa"
   },
   "opiniones": {
@@ -86,5 +150,19 @@
     "avisoLegal": "Avís legal",
     "hechoCon": "Fet amb estima a Menorca",
     "arriba": "Tornar a dalt"
-  }
+  },
+  "enMeses": [
+    "al gener",
+    "al febrer",
+    "al març",
+    "a l'abril",
+    "al maig",
+    "al juny",
+    "al juliol",
+    "a l'agost",
+    "al setembre",
+    "a l'octubre",
+    "al novembre",
+    "al desembre"
+  ]
 }

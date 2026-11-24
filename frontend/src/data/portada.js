@@ -9,9 +9,6 @@ export const IMAGENES = {
   familia: foto('photo-1511895426328-dc8714191300')
 }
 
-// Se calculará desde el calendario real
-export const DISPONIBILIDAD = { sabadosLibres: 4, mes: 11 } // mes: 0 = enero
-
 // Las opiniones se muestran tal como las escribió la familia (no se traducen).
 // La sección solo aparece si hay al menos MIN_OPINIONES.
 export const MIN_OPINIONES = 2

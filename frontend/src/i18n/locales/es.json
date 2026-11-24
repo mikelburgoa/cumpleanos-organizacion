@@ -10,9 +10,11 @@
     "cerrarMenu": "Cerrar menú",
     "idioma": "Idioma"
   },
-  "marca": { "lugar": "MENORCA · ILLES BALEARS" },
+  "marca": {
+    "lugar": "MENORCA · ILLES BALEARS"
+  },
   "hero": {
-    "disponibles": "Quedan {n} sábados libres en {mes}",
+    "disponibles": "Queda {n} sábado libre {enMes} | Quedan {n} sábados libres {enMes}",
     "tituloInicio": "La fiesta que",
     "tituloDestacado": "recordarán",
     "tituloFin": "siempre.",
@@ -22,10 +24,31 @@
     "pie": "Celebraciones hechas con cariño, en Menorca",
     "lateral": "MOMENTOS QUE SE QUEDAN"
   },
-  "meses": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  "meses": [
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre"
+  ],
   "tematicas": {
     "label": "Temáticas disponibles",
-    "lista": ["Piratas", "Sirenas", "Dinosaurios", "Safari", "Unicornios", "Superhéroes", "Fondo del mar"]
+    "lista": [
+      "Piratas",
+      "Sirenas",
+      "Dinosaurios",
+      "Safari",
+      "Unicornios",
+      "Superhéroes",
+      "Fondo del mar"
+    ]
   },
   "queHago": {
     "antetitulo": "TU CELEBRACIÓN, SIN ESTRÉS",
@@ -36,24 +59,65 @@
       "antetitulo": "SOBRE MÍ",
       "titulo": "Hola, soy Marta.",
       "texto": "Empecé organizando los cumples de mis sobrinos y descubrí que crearles un día mágico era lo mío. Ahora hago una fiesta al día para dedicarme de verdad a cada familia.",
-      "datos": ["Monitora de ocio titulada", "Castellano y català", "Toda Menorca"]
+      "datos": [
+        "Monitora de ocio titulada",
+        "Castellano y català",
+        "Toda Menorca"
+      ]
     },
-    "una": { "numero": "1", "linea1": "fiesta al día.", "linea2": "La vuestra tiene toda mi atención." },
-    "juegos": { "titulo": "Juegos y animación", "texto": "Risas, movimiento y un plan pensado para su edad." },
-    "decoracion": { "antetitulo": "01 / A VUESTRA MEDIDA", "titulo": "Decoración a medida", "texto": "Globos orgánicos, mesa dulce y photocall con una historia propia." },
-    "merienda": { "titulo": "Merienda y tarta", "texto": "Producto local y opciones sin gluten o sin lactosa.", "alt": "Mesa dulce preparada para una fiesta" },
-    "lugar": { "antetitulo": "El lugar lo eliges tú", "titulo": "Donde queráis.", "texto": "Casa, jardín, local o playa. Me desplazo por toda Menorca." }
+    "una": {
+      "numero": "1",
+      "linea1": "fiesta al día.",
+      "linea2": "La vuestra tiene toda mi atención."
+    },
+    "juegos": {
+      "titulo": "Juegos y animación",
+      "texto": "Risas, movimiento y un plan pensado para su edad."
+    },
+    "decoracion": {
+      "antetitulo": "01 / A VUESTRA MEDIDA",
+      "titulo": "Decoración a medida",
+      "texto": "Globos orgánicos, mesa dulce y photocall con una historia propia."
+    },
+    "merienda": {
+      "titulo": "Merienda y tarta",
+      "texto": "Producto local y opciones sin gluten o sin lactosa.",
+      "alt": "Mesa dulce preparada para una fiesta"
+    },
+    "lugar": {
+      "antetitulo": "El lugar lo eliges tú",
+      "titulo": "Donde queráis.",
+      "texto": "Casa, jardín, local o playa. Me desplazo por toda Menorca."
+    }
   },
   "aMedida": {
     "antetitulo": "FÁCIL PARA VOSOTROS, ESPECIAL PARA ELLOS",
     "titulo": "Cada fiesta es distinta, porque cada peque lo es.",
     "pasos": [
-      { "titulo": "Me cuentas", "texto": "Fecha, edad, cuántos seréis y qué le apasiona." },
-      { "titulo": "Te propongo", "texto": "Presupuesto cerrado en 24 horas." },
-      { "titulo": "Lo celebramos", "texto": "Yo monto, animo y recojo." }
+      {
+        "titulo": "Me cuentas",
+        "texto": "Fecha, edad, cuántos seréis y qué le apasiona."
+      },
+      {
+        "titulo": "Te propongo",
+        "texto": "Presupuesto cerrado en 24 horas."
+      },
+      {
+        "titulo": "Lo celebramos",
+        "texto": "Yo monto, animo y recojo."
+      }
     ],
     "incluyeTitulo": "Qué puede incluir",
-    "incluye": ["Decoración temática", "Mesa dulce", "Tarta", "Juegos y animación", "Manualidades", "Pintacaras", "Photocall", "Recuerdos para invitados"],
+    "incluye": [
+      "Decoración temática",
+      "Mesa dulce",
+      "Tarta",
+      "Juegos y animación",
+      "Manualidades",
+      "Pintacaras",
+      "Photocall",
+      "Recuerdos para invitados"
+    ],
     "boton": "Diseñar nuestra fiesta"
   },
   "opiniones": {
@@ -86,5 +150,19 @@
     "avisoLegal": "Aviso legal",
     "hechoCon": "Hecho con cariño en Menorca",
     "arriba": "Volver arriba"
-  }
+  },
+  "enMeses": [
+    "en enero",
+    "en febrero",
+    "en marzo",
+    "en abril",
+    "en mayo",
+    "en junio",
+    "en julio",
+    "en agosto",
+    "en septiembre",
+    "en octubre",
+    "en noviembre",
+    "en diciembre"
+  ]
 }

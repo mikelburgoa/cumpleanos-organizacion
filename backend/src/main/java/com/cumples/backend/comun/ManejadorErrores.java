@@ -1,0 +1,72 @@
+package com.cumples.backend.comun;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+/**
+ * Respuestas de error uniformes y sin detalles internos (nada de trazas ni
+ * mensajes de Hibernate): solo códigos que el frontend traduce a ES/CA.
+ */
+@RestControllerAdvice
+public class ManejadorErrores {
+
+    private static final Logger log = LoggerFactory.getLogger(ManejadorErrores.class);
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> validacion(MethodArgumentNotValidException e) {
+        Map<String, String> campos = new LinkedHashMap<>();
+        for (FieldError fe : e.getBindingResult().getFieldErrors()) {
+            String campo = fe.getField().equals("contactoPresente") ? "contacto" : fe.getField();
+            campos.putIfAbsent(campo, codigo(fe.getCode(), fe.getDefaultMessage()));
+        }
+        e.getBindingResult().getGlobalErrors()
+                .forEach(ge -> campos.putIfAbsent(ge.getObjectName(), ge.getCode()));
+        return ResponseEntity.badRequest().body(Map.<String, Object>of("error", "validacion", "campos", campos));
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MissingServletRequestParameterException.class})
+    public ResponseEntity<Map<String, Object>> malFormada(Exception e) {
+        return ResponseEntity.badRequest().body(Map.<String, Object>of("error", "peticion_mal_formada"));
+    }
+
+    @ExceptionHandler(PeticionInvalidaException.class)
+    public ResponseEntity<Map<String, Object>> invalida(PeticionInvalidaException e) {
+        return ResponseEntity.badRequest().body(Map.<String, Object>of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(ConflictoException.class)
+    public ResponseEntity<Map<String, Object>> conflicto(ConflictoException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.<String, Object>of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, Object>> inesperado(Exception e) {
+        log.error("Error no controlado", e);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.<String, Object>of("error", "error_interno"));
+    }
+
+    /** "NotBlank" → "obligatorio", etc. Si la anotación trae un código propio, se usa ese. */
+    private static String codigo(String anotacion, String mensaje) {
+        if (mensaje != null && mensaje.matches("^[a-z_]+$")) return mensaje;
+        return switch (anotacion == null ? "" : anotacion) {
+            case "NotBlank", "NotNull" -> "obligatorio";
+            case "Size" -> "demasiado_largo";
+            case "Email" -> "email_invalido";
+            case "Pattern" -> "formato_invalido";
+            case "Future" -> "fecha_pasada";
+            case "AssertTrue" -> "debe_aceptarse";
+            default -> "invalido";
+        };
+    }
+}

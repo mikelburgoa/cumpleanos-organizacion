@@ -1,17 +1,24 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SelectorIdioma from '../layout/SelectorIdioma.vue'
-import { DISPONIBILIDAD } from '../../data/portada'
 import { enlaceWhatsapp } from '../../data/sitio'
+import { api } from '../../services/api'
 
 const { t, tm, rt } = useI18n()
 const menuAbierto = ref(false)
 const cerrarMenu = () => { menuAbierto.value = false }
 
-const textoDisponibles = computed(() =>
-  t('hero.disponibles', { n: DISPONIBILIDAD.sabadosLibres, mes: rt(tm('meses')[DISPONIBILIDAD.mes]) })
-)
+// Sábados libres reales, desde el backend. Si falla o no queda ninguno, no se muestra la etiqueta.
+const resumen = ref(null)
+onMounted(async () => {
+  try { resumen.value = await api('/public/disponibilidad/sabados') } catch { resumen.value = null }
+})
+const textoDisponibles = computed(() => {
+  if (!resumen.value || resumen.value.sabadosLibres < 1) return null
+  const n = resumen.value.sabadosLibres
+  return t('hero.disponibles', { n, enMes: rt(tm('enMeses')[resumen.value.mesIndice]) }, n)
+})
 const whatsapp = computed(() => enlaceWhatsapp(t('contacto.whatsappMensaje')))
 </script>
 
@@ -38,7 +45,7 @@ const whatsapp = computed(() => enlaceWhatsapp(t('contacto.whatsappMensaje')))
       </nav>
     </header>
     <div class="hero-content">
-      <p class="availability"><i aria-hidden="true" /> {{ textoDisponibles }}</p>
+      <p v-if="textoDisponibles" class="availability"><i aria-hidden="true" /> {{ textoDisponibles }}</p>
       <h1>{{ t('hero.tituloInicio') }}<br /> <em>{{ t('hero.tituloDestacado') }}</em> {{ t('hero.tituloFin') }}</h1>
       <p class="hero-copy">{{ t('hero.texto') }}</p>
       <div class="hero-actions">

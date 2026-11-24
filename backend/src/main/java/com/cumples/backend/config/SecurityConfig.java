@@ -29,7 +29,7 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 // Público
-                .requestMatchers("/api/health").permitAll()
+                .requestMatchers("/api/health", "/error").permitAll()
                 .requestMatchers("/api/public/**").permitAll()
                 // Panel de la organizadora
                 .requestMatchers("/api/admin/**").authenticated()
