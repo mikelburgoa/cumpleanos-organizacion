@@ -5,6 +5,7 @@ import java.time.Instant;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,11 +21,14 @@ public class SolicitudService {
     private final SolicitudRepository solicitudes;
     private final DisponibilidadService disponibilidad;
     private final Clock reloj;
+    private final ApplicationEventPublisher eventos;
 
-    public SolicitudService(SolicitudRepository solicitudes, DisponibilidadService disponibilidad, Clock reloj) {
+    public SolicitudService(SolicitudRepository solicitudes, DisponibilidadService disponibilidad, Clock reloj,
+                            ApplicationEventPublisher eventos) {
         this.solicitudes = solicitudes;
         this.disponibilidad = disponibilidad;
         this.reloj = reloj;
+        this.eventos = eventos;
     }
 
     @Transactional
@@ -40,7 +44,7 @@ public class SolicitudService {
         if (!disponibilidad.estaLibre(r.fecha())) {
             throw new ConflictoException("dia_ocupado");
         }
-        solicitudes.save(new Solicitud(
+        Solicitud guardada = solicitudes.save(new Solicitud(
                 r.fecha(),
                 r.franja(),
                 limpiar(r.mensaje()),
@@ -49,6 +53,9 @@ public class SolicitudService {
                 limpiar(r.telefono()),
                 r.idioma() == null ? "es" : r.idioma(),
                 Instant.now(reloj)));
+        // El aviso por email se envía cuando la transacción se confirma (ver AvisoNuevaSolicitud)
+        eventos.publishEvent(new SolicitudCreadaEvent(guardada.getId(), guardada.getFechaEvento(), guardada.getFranja(),
+                guardada.getNombre(), guardada.getEmail(), guardada.getTelefono(), guardada.getIdioma(), guardada.getMensaje()));
         // No registramos datos personales en los logs (RGPD)
         log.info("Nueva solicitud para el {}", r.fecha());
     }
