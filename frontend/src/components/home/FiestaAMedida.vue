@@ -6,24 +6,24 @@ const { t, tm, rt } = useI18n()
 
 <template>
   <section id="tu-fiesta" class="custom-party section-pad">
-    <div class="custom-heading">
+    <div v-revelar class="custom-heading">
       <p class="eyebrow aqua">{{ t('aMedida.antetitulo') }}</p>
       <h2>{{ t('aMedida.titulo') }}</h2>
     </div>
     <div class="steps-row">
-      <article v-for="(paso, i) in tm('aMedida.pasos')" :key="i" class="step">
+      <article v-for="(paso, i) in tm('aMedida.pasos')" :key="i" v-revelar="i" class="step">
         <span>{{ String(i + 1).padStart(2, '0') }}</span>
         <h3>{{ rt(paso.titulo) }}</h3>
         <p>{{ rt(paso.texto) }}</p>
       </article>
     </div>
-    <div class="included">
+    <div v-revelar class="included">
       <h3>{{ t('aMedida.incluyeTitulo') }}</h3>
       <ul class="included-tags">
         <li v-for="(pieza, i) in tm('aMedida.incluye')" :key="i"><span>{{ rt(pieza) }}</span></li>
       </ul>
     </div>
-    <div class="custom-cta-wrap">
+    <div v-revelar class="custom-cta-wrap">
       <a class="button button-yellow custom-cta" href="#contacto">{{ t('aMedida.boton') }} <span aria-hidden="true">↗</span></a>
     </div>
   </section>

@@ -22,10 +22,10 @@ const siguiente = () => { actual.value = (actual.value + 1) % total.value }
 <template>
   <!-- Solo se muestra cuando ya hay suficientes opiniones reales y aprobadas -->
   <section v-if="total >= MIN_OPINIONES" id="opiniones" class="testimonial section-pad">
-    <div class="family-photo" role="img" :aria-label="t('opiniones.fotoAlt')" :style="{ backgroundImage: `url(${IMAGENES.familia})` }">
+    <div v-revelar class="family-photo" role="img" :aria-label="t('opiniones.fotoAlt')" :style="{ backgroundImage: `url(${IMAGENES.familia})` }">
       <span>{{ t('opiniones.fotoPie') }}</span>
     </div>
-    <div class="quote-panel">
+    <div v-revelar="2" class="quote-panel">
       <p class="eyebrow">{{ t('opiniones.antetitulo') }}</p>
       <div class="stars" role="img" :aria-label="t('opiniones.estrellas', { n: opinion.estrellas })">{{ '★'.repeat(opinion.estrellas) }}</div>
       <!-- Las opiniones se muestran tal como las escribió la familia (no se traducen) y Vue escapa el texto -->

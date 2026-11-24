@@ -17,7 +17,7 @@ const texto = (f, campo) => (locale.value === 'ca' ? f[`${campo}Ca`] : f[`${camp
 <template>
   <!-- Sin fotos subidas desde el panel, la sección no se muestra -->
   <section v-if="fotos.length" class="recent-section section-pad" aria-labelledby="titulo-recientes">
-    <div class="recent-heading">
+    <div v-revelar class="recent-heading">
       <div>
         <p class="eyebrow">{{ t('recientes.antetitulo') }}</p>
         <h2 id="titulo-recientes">{{ t('recientes.titulo') }}</h2>
@@ -25,7 +25,7 @@ const texto = (f, campo) => (locale.value === 'ca' ? f[`${campo}Ca`] : f[`${camp
       <a :href="CONTACTO.instagram" target="_blank" rel="noopener noreferrer">{{ t('recientes.instagram') }} <span aria-hidden="true">↗</span></a>
     </div>
     <div class="recent-grid">
-      <figure v-for="(f, i) in fotos" :key="i" class="recent-card">
+      <figure v-for="(f, i) in fotos" :key="i" v-revelar="i % 3" class="recent-card">
         <img
           class="recent-foto"
           :src="f.url"

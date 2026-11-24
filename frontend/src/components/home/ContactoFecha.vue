@@ -8,7 +8,7 @@ const whatsapp = enlaceWhatsapp()
 
 <template>
   <section id="contacto" class="contact section-pad">
-    <div class="contact-card">
+    <div v-revelar class="contact-card">
       <div class="contact-sun" aria-hidden="true" />
       <div class="contact-copy">
         <p class="eyebrow aqua">{{ t('contacto.antetitulo') }}</p>

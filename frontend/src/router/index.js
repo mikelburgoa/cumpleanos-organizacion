@@ -16,12 +16,18 @@ const router = createRouter({
     { path: '/admin', name: 'admin', component: () => import('../views/admin/AdminPanelView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/opiniones', name: 'admin-opiniones', component: () => import('../views/admin/AdminOpinionesView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/fotos', name: 'admin-fotos', component: () => import('../views/admin/AdminFotosView.vue'), meta: { requiereAdmin: true } },
-    // Cualquier otra ruta, a la portada
-    { path: '/:pathMatch(.*)*', redirect: '/' }
+    // Cualquier otra ruta: página de error 404
+    { path: '/:pathMatch(.*)*', name: 'no-encontrado', component: () => import('../views/NoEncontradoView.vue') }
   ],
   scrollBehavior(to, from, guardada) {
     if (guardada) return guardada
-    if (to.hash) return { el: to.hash, behavior: 'smooth', top: 0 }
+    if (to.hash) {
+      // top: hueco para que la cabecera fija no tape el título de la sección
+      const destino = { el: to.hash, behavior: 'smooth', top: 84 }
+      // Si venimos de otra página, esperamos a que la portada se pinte (algunas secciones cargan datos)
+      if (from.path !== to.path) return new Promise((ok) => setTimeout(() => ok(destino), 350))
+      return destino
+    }
     return { top: 0 }
   }
 })

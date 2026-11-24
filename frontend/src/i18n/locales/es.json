@@ -338,5 +338,13 @@
       }
     ],
     "actualizacion": "Última actualización: noviembre de 2026."
+  },
+  "noEncontrado": {
+    "tituloPagina": "Página no encontrada | Festes amb Marta",
+    "antetitulo": "ERROR 404",
+    "titulo": "Esta página se ha ido de fiesta",
+    "texto": "Puede que el enlace esté mal escrito o que la página ya no exista. Desde aquí puedes volver al inicio o consultar directamente tu fecha.",
+    "inicio": "Volver al inicio",
+    "presupuesto": "Consultar una fecha"
   }
 }

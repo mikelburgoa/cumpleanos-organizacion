@@ -1,0 +1,44 @@
+/* ===== Cabecera fija ===== */
+/* El "hueco" ocupa el sitio de la cabecera en la página; la cabecera real va fija encima */
+.cabecera-hueco{height:100px}
+.cabecera-hueco--pagina{background:var(--night)}
+.cabecera-fija{position:fixed;top:0;left:0;right:0;z-index:50;color:var(--cream);transition:background-color .3s,box-shadow .3s}
+.cabecera-solida{background:rgba(7,33,58,.97);box-shadow:0 6px 24px rgba(4,22,39,.18)}
+@media(min-width:901px){
+  .cabecera-fija .nav-wrap{transition:height .3s}
+  .cabecera-encogida .nav-wrap{height:76px}
+}
+@media(max-width:900px){.cabecera-hueco{height:84px}}
+@media(max-width:640px){.cabecera-hueco{height:76px}}
+/* Al saltar a una sección, que el título no quede tapado por la cabecera */
+section[id],article[id]{scroll-margin-top:84px}
+
+/* ===== Botón "volver arriba" ===== */
+.boton-subir{position:fixed;right:24px;bottom:24px;z-index:40;width:52px;height:52px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--yellow);color:var(--night);font-size:20px;cursor:pointer;box-shadow:0 8px 24px rgba(7,33,58,.25);transition:transform .2s,background .2s}
+.boton-subir:hover{background:#f7ce68;transform:translateY(-3px)}
+.boton-subir:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.subir-enter-active,.subir-leave-active{transition:opacity .25s,transform .25s}
+.subir-enter-from,.subir-leave-to{opacity:0;transform:translateY(12px)}
+@media(max-width:640px){.boton-subir{right:16px;bottom:16px;width:46px;height:46px;font-size:18px}}
+
+/* ===== Animaciones al hacer scroll (directiva v-revelar) ===== */
+.revelar{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--retraso,0ms)}
+.revelar.revelado{opacity:1;transform:none}
+
+/* Entrada de la portada al cargar */
+@keyframes entrar{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-content>*{animation:entrar .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-content>:nth-child(2){animation-delay:.12s}
+.hero-content>:nth-child(3){animation-delay:.24s}
+.hero-content>:nth-child(4){animation-delay:.36s}
+.hero-content>:nth-child(5){animation-delay:.48s}
+
+/* ===== Página 404 ===== */
+.no-encontrado{min-height:calc(100svh - 100px);display:grid;place-items:center;padding:80px max(7vw,24px);background:var(--cream);text-align:center}
+.no-encontrado-caja{max-width:640px}
+.no-encontrado-numero{display:block;font:400 clamp(110px,20vw,220px)/.85 'Young Serif',serif;letter-spacing:-.08em;color:var(--yellow);margin-bottom:22px}
+.no-encontrado h1{font:400 clamp(36px,5vw,58px)/1.05 'Young Serif',serif;letter-spacing:-.045em;color:var(--navy);margin:0 0 18px}
+.no-encontrado p:not(.eyebrow){font-size:15px;line-height:1.75;color:var(--muted);margin:0 auto 32px;max-width:480px}
+.no-encontrado-acciones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.no-encontrado .button-borde{border:1px solid rgba(11,46,79,.3);color:var(--navy)}
+.no-encontrado .button-borde:hover{border-color:var(--navy);transform:translateY(-2px)}
