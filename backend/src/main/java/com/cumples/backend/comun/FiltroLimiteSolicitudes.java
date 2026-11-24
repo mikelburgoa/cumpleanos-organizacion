@@ -31,9 +31,19 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
         this.limitador = limitador;
     }
 
+    private static final String PREFIJO_OPINION = "/api/public/opiniones/invitacion/";
+
+    /** Qué acción limitar para esta petición, o null si no se limita. */
+    private static String accion(HttpServletRequest req) {
+        if (!"POST".equals(req.getMethod())) return null;
+        String uri = req.getRequestURI();
+        if (uri.startsWith(PREFIJO_OPINION)) return "opinion";
+        return RUTAS.get(uri);
+    }
+
     @Override
     protected boolean shouldNotFilter(HttpServletRequest req) {
-        return !"POST".equals(req.getMethod()) || !RUTAS.containsKey(req.getRequestURI());
+        return accion(req) == null;
     }
 
     @Override
@@ -41,7 +51,7 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
             throws ServletException, IOException {
         // getRemoteAddr() ya tiene en cuenta X-Forwarded-For gracias a
         // server.forward-headers-strategy (ver application.properties)
-        if (!limitador.permitir(RUTAS.get(req.getRequestURI()), req.getRemoteAddr())) {
+        if (!limitador.permitir(accion(req), req.getRemoteAddr())) {
             res.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             res.setHeader("Retry-After", String.valueOf(LimitadorPeticiones.VENTANA.toSeconds()));
             res.setContentType(MediaType.APPLICATION_JSON_VALUE);

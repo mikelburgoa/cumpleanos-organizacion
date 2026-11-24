@@ -1,12 +1,12 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { adminApi, cerrarSesion, sesionActual } from '../../services/auth'
+import { adminApi } from '../../services/auth'
+import AdminCabecera from '../../components/admin/AdminCabecera.vue'
 import { useNoIndexar } from './noIndexar'
 
 useNoIndexar()
 const router = useRouter()
-const sesion = sesionActual()
 
 // ---------- Utilidades de formato ----------
 const dosCifras = (n) => String(n).padStart(2, '0')
@@ -35,11 +35,13 @@ const ESTADOS = [
 const ESTADO_SINGULAR = { NUEVA: 'Nueva', CONTACTADA: 'Contactada', CONFIRMADA: 'Confirmada', REALIZADA: 'Realizada', DESCARTADA: 'Descartada' }
 
 /** Enlace de WhatsApp a partir del teléfono (si son 9 cifras, se asume España). */
-function enlaceWhatsapp(telefono, nombre) {
+function enlaceWhatsappTexto(telefono, texto) {
   let cifras = telefono.replace(/\D/g, '')
   if (cifras.length === 9) cifras = `34${cifras}`
-  const texto = `Hola ${nombre}, soy Marta de Festes amb Marta. Te escribo por tu solicitud de cumpleaños.`
   return `https://wa.me/${cifras}?text=${encodeURIComponent(texto)}`
+}
+function enlaceWhatsapp(telefono, nombre) {
+  return enlaceWhatsappTexto(telefono, `Hola ${nombre}, soy Marta de Festes amb Marta. Te escribo por tu solicitud de cumpleaños.`)
 }
 
 // ---------- Errores y avisos ----------
@@ -143,9 +145,26 @@ async function desbloquear(d) {
   }
 }
 
-function salir() {
-  cerrarSesion()
-  router.replace('/admin/login')
+// ---------- Pedir opinión (solo fiestas realizadas) ----------
+const invitaciones = reactive({}) // id de solicitud -> { enlace, whatsapp }
+
+async function pedirOpinion(s) {
+  try {
+    const inv = await adminApi('/opiniones/invitaciones', { method: 'POST', body: JSON.stringify({ nombre: s.nombre, solicitudId: s.id }) })
+    const texto = `Hola ${s.nombre}, ¡gracias por confiar en mí para la fiesta! Si te apetece, aquí puedes dejar tu opinión (solo tardas un minuto): ${inv.enlace}`
+    invitaciones[s.id] = {
+      enlace: inv.enlace,
+      whatsapp: s.telefono ? enlaceWhatsappTexto(s.telefono, texto) : null,
+      email: s.email ? `mailto:${s.email}?subject=${encodeURIComponent('Tu opinión sobre la fiesta')}&body=${encodeURIComponent(texto)}` : null
+    }
+    mostrar('Enlace creado. Envíaselo a la familia: solo funciona una vez y caduca en 30 días.')
+  } catch (e) {
+    await manejar(e, 'No se ha podido crear el enlace.')
+  }
+}
+
+async function copiar(texto) {
+  try { await navigator.clipboard.writeText(texto); mostrar('Enlace copiado.') } catch { mostrar('No se ha podido copiar; selecciónalo a mano.', true) }
 }
 
 const totalPendientes = computed(() => (resumen.NUEVA ?? 0) + (resumen.CONTACTADA ?? 0))
@@ -155,17 +174,7 @@ onMounted(() => { cargarSolicitudes(); cargarDias() })
 
 <template>
   <div class="panel">
-    <header class="panel-cabecera">
-      <div>
-        <p class="eyebrow aqua">PANEL PRIVADO</p>
-        <h1>Hola, {{ sesion?.nombre }}</h1>
-        <p class="panel-sub">{{ totalPendientes }} solicitudes por gestionar</p>
-      </div>
-      <nav class="panel-acciones" aria-label="Acciones del panel">
-        <RouterLink to="/presupuesto" target="_blank" rel="noopener noreferrer">Ver calendario público ↗</RouterLink>
-        <button type="button" @click="salir">Cerrar sesión</button>
-      </nav>
-    </header>
+    <AdminCabecera :subtitulo="`${totalPendientes} solicitudes por gestionar`" />
 
     <p v-if="aviso" :class="['aviso', { 'aviso-error': avisoError }]" role="status">
       {{ aviso }} <button type="button" aria-label="Cerrar aviso" @click="aviso = ''">×</button>
@@ -213,7 +222,17 @@ onMounted(() => { cargarSolicitudes(); cargarDias() })
               <select :id="`estado-${s.id}`" :value="s.estado" @change="cambiarEstado(s, $event.target.value)">
                 <option v-for="e in ESTADOS" :key="e.valor" :value="e.valor">{{ ESTADO_SINGULAR[e.valor] }}</option>
               </select>
+              <button v-if="s.estado === 'REALIZADA'" type="button" class="pedir-opinion" @click="pedirOpinion(s)">Pedir opinión</button>
               <button type="button" class="eliminar" @click="eliminar(s)">Eliminar</button>
+            </div>
+            <div v-if="invitaciones[s.id]" class="invitacion">
+              <label :for="`enlace-${s.id}`">Enlace para opinar (solo se muestra ahora)</label>
+              <input :id="`enlace-${s.id}`" :value="invitaciones[s.id].enlace" readonly @focus="$event.target.select()" />
+              <div class="contacto">
+                <button type="button" @click="copiar(invitaciones[s.id].enlace)">Copiar</button>
+                <a v-if="invitaciones[s.id].whatsapp" :href="invitaciones[s.id].whatsapp" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+                <a v-if="invitaciones[s.id].email" :href="invitaciones[s.id].email">Enviar por email</a>
+              </div>
             </div>
           </li>
         </ul>
@@ -248,14 +267,6 @@ onMounted(() => { cargarSolicitudes(); cargarDias() })
 
 <style scoped>
 .panel { min-height: 100vh; background: #f6f4ee; color: var(--navy); }
-.panel-cabecera { background: var(--night); color: var(--cream); padding: 32px max(5vw, 20px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
-.panel-cabecera .eyebrow { margin: 0 0 10px; }
-h1 { margin: 0; font: 400 clamp(34px, 5vw, 52px)/1 'Young Serif', serif; letter-spacing: -.04em; }
-.panel-sub { margin: 10px 0 0; color: rgba(253,252,249,.75); font-size: 14px; }
-.panel-acciones { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; }
-.panel-acciones a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
-.panel-acciones button { min-height: 42px; padding: 0 16px; border: 1px solid rgba(253,252,249,.5); background: transparent; color: var(--cream); border-radius: 3px; cursor: pointer; font: inherit; }
-
 .aviso { margin: 20px max(5vw, 20px) 0; padding: 12px 14px; border-radius: 3px; background: #ddf2e3; color: #1e5b33; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
 .aviso-error { background: #f8deda; color: #84251a; }
 .aviso button { border: 0; background: none; font-size: 20px; cursor: pointer; color: inherit; min-width: 32px; min-height: 32px; }
@@ -290,6 +301,11 @@ h3 { margin: 0; font: 400 22px/1.15 'Young Serif', serif; }
 .contacto a:first-child { background: #ddf2e3; color: #1e6b3a; }
 .tarjeta-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px solid rgba(11,46,79,.1); padding-top: 12px; margin-top: 4px; font-size: 13px; }
 .tarjeta-pie select { min-height: 40px; padding: 0 10px; border: 1px solid rgba(11,46,79,.25); border-radius: 3px; font: 14px 'Onest', sans-serif; color: var(--navy); background: #fff; }
+.pedir-opinion { margin-left: auto; min-height: 40px; padding: 0 12px; border: 1px solid var(--teal); border-radius: 3px; background: #fff; color: var(--teal); font: 600 13px 'Onest', sans-serif; cursor: pointer; }
+.pedir-opinion + .eliminar { margin-left: 0; }
+.invitacion { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #f3f8f9; border-radius: 4px; font-size: 13px; }
+.invitacion input { min-height: 40px; padding: 0 10px; border: 1px solid rgba(11,46,79,.25); border-radius: 3px; font: 13px 'Onest', sans-serif; color: var(--navy); background: #fff; }
+.invitacion button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 3px; background: var(--navy); color: var(--cream); font: 600 13px 'Onest', sans-serif; cursor: pointer; }
 .eliminar { margin-left: auto; min-height: 40px; padding: 0 12px; border: 0; background: none; color: #a32218; text-decoration: underline; cursor: pointer; font: inherit; }
 
 .form-dia { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }

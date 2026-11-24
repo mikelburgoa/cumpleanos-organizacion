@@ -11,10 +11,10 @@ export class ApiError extends Error {
 }
 
 export async function api(path, options = {}) {
-  const res = await fetch(`${BASE}/api${path}`, {
-    ...options,
-    headers: { 'Content-Type': 'application/json', ...options.headers }
-  })
+  // Con FormData (subida de archivos) el navegador pone él mismo el Content-Type con su "boundary"
+  const esFormulario = options.body instanceof FormData
+  const headers = { ...(esFormulario ? {} : { 'Content-Type': 'application/json' }), ...options.headers }
+  const res = await fetch(`${BASE}/api${path}`, { ...options, headers })
   let datos = null
   if (res.status !== 204) {
     try { datos = await res.json() } catch { datos = null }

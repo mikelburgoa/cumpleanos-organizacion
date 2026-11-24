@@ -1,0 +1,17 @@
+.panel { min-height: 100vh; background: #f6f4ee; color: var(--navy); }
+.panel .aviso { margin: 20px max(5vw, 20px) 0; padding: 12px 14px; border-radius: 3px; background: #ddf2e3; color: #1e5b33; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.panel .aviso-error { background: #f8deda; color: #84251a; }
+.panel .aviso button { border: 0; background: none; font-size: 20px; cursor: pointer; color: inherit; min-width: 32px; min-height: 32px; }
+.panel .bloque { background: #fff; border: 1px solid rgba(11,46,79,.1); border-radius: 5px; padding: 24px; }
+.panel h2 { margin: 0 0 16px; font: 400 28px/1.1 'Young Serif', serif; }
+.panel .ayuda { margin: -6px 0 16px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.panel .vacio { color: var(--muted); font-size: 14px; padding: 20px 0; }
+.panel .campo { display: flex; flex-direction: column; gap: 6px; }
+.panel .campo label { font-size: 12px; font-weight: 600; }
+.panel .campo input, .panel .campo textarea, .panel .campo select { min-height: 42px; padding: 8px 10px; border: 1px solid rgba(11,46,79,.25); border-radius: 3px; font: 14px 'Onest', sans-serif; color: var(--navy); background: #fff; }
+.panel .boton { min-height: 44px; padding: 0 16px; border: 0; border-radius: 3px; background: var(--navy); color: var(--cream); font: 700 13px 'Onest', sans-serif; cursor: pointer; }
+.panel .boton:disabled { opacity: .6; cursor: wait; }
+.panel .boton-sec { min-height: 38px; padding: 0 12px; border: 1px solid rgba(11,46,79,.25); border-radius: 3px; background: #fff; color: var(--navy); font: 600 13px 'Onest', sans-serif; cursor: pointer; }
+.panel .boton-peligro { border: 0; background: none; color: #a32218; text-decoration: underline; cursor: pointer; font: 13px 'Onest', sans-serif; min-height: 38px; }
+.panel .cuerpo { padding: 24px max(5vw, 20px) 60px; display: grid; gap: 24px; }
+.panel button:focus-visible, .panel a:focus-visible, .panel input:focus-visible, .panel select:focus-visible, .panel textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }

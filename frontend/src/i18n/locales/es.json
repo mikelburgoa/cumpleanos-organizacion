@@ -267,5 +267,38 @@
   },
   "portada": {
     "tituloPagina": "Festes amb Marta | Cumpleaños infantiles en Menorca"
+  },
+  "opinar": {
+    "tituloPagina": "Tu opinión | Festes amb Marta",
+    "antetitulo": "TU OPINIÓN",
+    "saludo": "Hola, {nombre}",
+    "intro": "Gracias por dejarme organizar vuestra fiesta. ¿Me cuentas qué tal fue? Tu opinión ayuda a otras familias a decidirse.",
+    "estrellas": "¿Cuántas estrellas le das?",
+    "estrella": "{n} estrella | {n} estrellas",
+    "texto": "Tu opinión",
+    "textoAyuda": "Por ejemplo: qué fue lo que más os gustó o cómo lo vivieron los peques.",
+    "autor": "¿Cómo quieres que aparezca tu nombre?",
+    "autorAyuda": "Por ejemplo: «Laura y Pau · Fiesta de sirenas en Sant Lluís». Puedes usar solo el nombre de pila.",
+    "consiento": "Acepto que esta opinión y el nombre indicado se publiquen en la web de Festes amb Marta.",
+    "enviar": "Enviar opinión",
+    "enviando": "Enviando…",
+    "cargando": "Cargando…",
+    "noValida": {
+      "titulo": "Este enlace ya no es válido",
+      "texto": "Puede que ya se haya usado o que haya caducado. Si quieres dejar tu opinión, escríbeme y te envío uno nuevo."
+    },
+    "gracias": {
+      "titulo": "¡Muchas gracias!",
+      "texto": "He recibido tu opinión. La publicaré en la web en cuanto la revise."
+    },
+    "volver": "Ir a la web",
+    "errores": {
+      "estrellas": "Elige de 1 a 5 estrellas.",
+      "texto": "Escribe al menos 10 caracteres (máximo 1.000).",
+      "autor": "Escribe un nombre (entre 2 y 100 caracteres).",
+      "consiento": "Necesito tu permiso para publicarla.",
+      "demasiadas": "Demasiados intentos seguidos. Espera unos minutos.",
+      "general": "No se ha podido enviar. Inténtalo de nuevo en un momento."
+    }
   }
 }

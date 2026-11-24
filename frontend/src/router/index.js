@@ -9,9 +9,12 @@ const router = createRouter({
     // Carga diferida: el código de estas páginas solo se descarga al visitarlas
     { path: '/presupuesto', name: 'presupuesto', component: () => import('../views/PresupuestoView.vue') },
     { path: '/privacidad', name: 'privacidad', component: () => import('../views/PrivacidadView.vue') },
+    { path: '/opinion/:token', name: 'opinion', component: () => import('../views/OpinionView.vue') },
     // Panel de administración
     { path: '/admin/login', name: 'admin-login', component: () => import('../views/admin/AdminLoginView.vue') },
     { path: '/admin', name: 'admin', component: () => import('../views/admin/AdminPanelView.vue'), meta: { requiereAdmin: true } },
+    { path: '/admin/opiniones', name: 'admin-opiniones', component: () => import('../views/admin/AdminOpinionesView.vue'), meta: { requiereAdmin: true } },
+    { path: '/admin/fotos', name: 'admin-fotos', component: () => import('../views/admin/AdminFotosView.vue'), meta: { requiereAdmin: true } },
     // Cualquier otra ruta, a la portada
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],

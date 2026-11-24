@@ -267,5 +267,38 @@
   },
   "portada": {
     "tituloPagina": "Festes amb Marta | Aniversaris infantils a Menorca"
+  },
+  "opinar": {
+    "tituloPagina": "La teva opinió | Festes amb Marta",
+    "antetitulo": "LA TEVA OPINIÓ",
+    "saludo": "Hola, {nombre}",
+    "intro": "Gràcies per deixar-me organitzar la vostra festa. M'expliques com va anar? La teva opinió ajuda altres famílies a decidir-se.",
+    "estrellas": "Quantes estrelles hi poses?",
+    "estrella": "{n} estrella | {n} estrelles",
+    "texto": "La teva opinió",
+    "textoAyuda": "Per exemple: què us va agradar més o com ho van viure els petits.",
+    "autor": "Com vols que hi aparegui el teu nom?",
+    "autorAyuda": "Per exemple: «Laura i Pau · Festa de sirenes a Sant Lluís». Pots fer servir només el nom de pila.",
+    "consiento": "Accepto que aquesta opinió i el nom indicat es publiquin al web de Festes amb Marta.",
+    "enviar": "Enviar l'opinió",
+    "enviando": "Enviant…",
+    "cargando": "Carregant…",
+    "noValida": {
+      "titulo": "Aquest enllaç ja no és vàlid",
+      "texto": "Pot ser que ja s'hagi fet servir o que hagi caducat. Si vols deixar la teva opinió, escriu-me i t'enviaré un enllaç nou."
+    },
+    "gracias": {
+      "titulo": "Moltes gràcies!",
+      "texto": "He rebut la teva opinió. La publicaré al web tan aviat com la revisi."
+    },
+    "volver": "Anar al web",
+    "errores": {
+      "estrellas": "Tria d'1 a 5 estrelles.",
+      "texto": "Escriu almenys 10 caràcters (màxim 1.000).",
+      "autor": "Escriu un nom (entre 2 i 100 caràcters).",
+      "consiento": "Necessito el teu permís per publicar-la.",
+      "demasiadas": "Massa intents seguits. Espera uns minuts.",
+      "general": "No s'ha pogut enviar. Torna-ho a provar d'aquí a un moment."
+    }
   }
 }

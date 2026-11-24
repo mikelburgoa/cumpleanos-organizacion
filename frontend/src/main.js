@@ -11,5 +11,6 @@ import '@fontsource/onest/500.css'
 import '@fontsource/onest/600.css'
 import '@fontsource/onest/700.css'
 import './assets/main.css'
+import './assets/panel.css'
 
 createApp(App).use(router).use(i18n).mount('#app')

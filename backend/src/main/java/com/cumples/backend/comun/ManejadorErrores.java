@@ -14,6 +14,8 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 import com.cumples.backend.auth.CredencialesInvalidasException;
 
@@ -38,7 +40,7 @@ public class ManejadorErrores {
         return ResponseEntity.badRequest().body(Map.<String, Object>of("error", "validacion", "campos", campos));
     }
 
-    @ExceptionHandler({HttpMessageNotReadableException.class, MissingServletRequestParameterException.class, MethodArgumentTypeMismatchException.class})
+    @ExceptionHandler({HttpMessageNotReadableException.class, MissingServletRequestParameterException.class, MethodArgumentTypeMismatchException.class, MissingServletRequestPartException.class})
     public ResponseEntity<Map<String, Object>> malFormada(Exception e) {
         return ResponseEntity.badRequest().body(Map.<String, Object>of("error", "peticion_mal_formada"));
     }
@@ -61,6 +63,16 @@ public class ManejadorErrores {
     @ExceptionHandler(NoEncontradoException.class)
     public ResponseEntity<Map<String, Object>> noEncontrado(NoEncontradoException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.<String, Object>of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(ServicioNoDisponibleException.class)
+    public ResponseEntity<Map<String, Object>> noDisponible(ServicioNoDisponibleException e) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.<String, Object>of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, Object>> demasiadoGrande(MaxUploadSizeExceededException e) {
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).body(Map.<String, Object>of("error", "archivo_demasiado_grande"));
     }
 
     @ExceptionHandler(Exception.class)
