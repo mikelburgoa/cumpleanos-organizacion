@@ -244,7 +244,7 @@
     "secciones": [
       {
         "titulo": "Responsable",
-        "texto": "[Nom i cognoms de la responsable, NIF i adreça postal]. Contacte: hola{'@'}festesambmarta.com."
+        "texto": "{nombre}, amb NIF {nif} i domicili a {direccion}. Contacte: {email}."
       },
       {
         "titulo": "Finalitat",
@@ -256,11 +256,15 @@
       },
       {
         "titulo": "Base jurídica i proveïdors",
-        "texto": "La base per tractar aquestes dades és l'aplicació de mesures precontractuals a petició teva i la teva acceptació d'aquesta política. Les dades s'allotgen en servidors de Neon (base de dades) i Render (aplicació), dins la Unió Europea. Per avisar-me de cada sol·licitud s'utilitza el servei de correu Resend, que pot tractar les dades fora de la Unió Europea amb les garanties previstes al RGPD. No es venen ni se cedeixen a tercers per a les seves pròpies finalitats."
+        "texto": "La base per tractar aquestes dades és l'aplicació de mesures precontractuals a petició teva i la teva acceptació d'aquesta política. Les dades s'allotgen en servidors de Neon (base de dades) i Render (aplicació), dins la Unió Europea. Per avisar-me de cada sol·licitud s'utilitza el servei de correu Resend, que pot tractar les dades fora de la Unió Europea amb les garanties previstes al RGPD. No es venen ni se cedeixen a tercers per a les seves pròpies finalitats. Les fotos de la galeria es guarden a Cloudinary."
+      },
+      {
+        "titulo": "Opinions",
+        "texto": "Si et convido a deixar la teva opinió després de la festa, es guarden el nom que vulguis mostrar, la valoració i el text. Només es publiquen després de revisar-les i pots demanar que es retirin quan vulguis escrivint a {email}."
       },
       {
         "titulo": "Els teus drets",
-        "texto": "Pots sol·licitar l'accés, la rectificació, la supressió, la limitació o l'oposició al tractament escrivint a hola{'@'}festesambmarta.com. També pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es)."
+        "texto": "Pots sol·licitar l'accés, la rectificació, la supressió, la limitació o l'oposició al tractament escrivint a {email}. També pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es)."
       }
     ],
     "actualizacion": "Darrera actualització: novembre de 2026."
@@ -300,5 +304,38 @@
       "demasiadas": "Massa intents seguits. Espera uns minuts.",
       "general": "No s'ha pogut enviar. Torna-ho a provar d'aquí a un moment."
     }
+  },
+  "avisoLegal": {
+    "tituloPagina": "Avís legal | Festes amb Marta",
+    "antetitulo": "INFORMACIÓ I TRANSPARÈNCIA",
+    "titulo": "Avís legal",
+    "intro": "Informació sobre qui hi ha darrere d'aquest web i les condicions per fer-lo servir.",
+    "secciones": [
+      {
+        "titulo": "Titular del web",
+        "texto": "En compliment de la Llei 34/2002 de serveis de la societat de la informació (LSSI-CE), s'informa que aquest web pertany a {nombre}, amb NIF {nif} i domicili a {direccion}. Correu de contacte: {email}."
+      },
+      {
+        "titulo": "Activitat",
+        "texto": "Organització i animació de festes d'aniversari infantils a Menorca. Des d'aquest web es pot consultar la disponibilitat i demanar un pressupost. Enviar una sol·licitud no suposa cap contractació: la festa només es confirma després de parlar-ho directament amb la família."
+      },
+      {
+        "titulo": "Propietat intel·lectual",
+        "texto": "Els textos, el disseny i les fotografies d'aquest web pertanyen a la seva titular o s'utilitzen amb permís, i no es poden reproduir sense autorització. Les fotos de festes es publiquen amb el consentiment de les famílies; si hi surts i vols que es retiri, escriu a {email}."
+      },
+      {
+        "titulo": "Responsabilitat",
+        "texto": "Es procura que la informació sigui correcta i estigui al dia, però la disponibilitat i el preu de cada festa es confirmen sempre de manera personal. La titular no es fa responsable del contingut dels webs externs enllaçats, com Instagram o WhatsApp."
+      },
+      {
+        "titulo": "Galetes",
+        "texto": "Aquest web no fa servir galetes de publicitat ni d'analítica. Només guarda al teu navegador l'idioma que tries, per mostrar-te'l la propera vegada, i aquesta informació no surt del teu dispositiu."
+      },
+      {
+        "titulo": "Legislació aplicable",
+        "texto": "Aquest avís legal es regeix per la legislació espanyola."
+      }
+    ],
+    "actualizacion": "Darrera actualització: novembre de 2026."
   }
 }

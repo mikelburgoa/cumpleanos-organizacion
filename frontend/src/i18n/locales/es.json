@@ -244,7 +244,7 @@
     "secciones": [
       {
         "titulo": "Responsable",
-        "texto": "[Nombre y apellidos de la responsable, NIF y dirección postal]. Contacto: hola{'@'}festesambmarta.com."
+        "texto": "{nombre}, con NIF {nif} y domicilio en {direccion}. Contacto: {email}."
       },
       {
         "titulo": "Finalidad",
@@ -256,11 +256,15 @@
       },
       {
         "titulo": "Base jurídica y proveedores",
-        "texto": "La base para tratar estos datos es la aplicación de medidas precontractuales a petición tuya y tu aceptación de esta política. Los datos se alojan en servidores de Neon (base de datos) y Render (aplicación), dentro de la Unión Europea. Para avisarme de cada solicitud se usa el servicio de correo Resend, que puede tratar los datos fuera de la Unión Europea con las garantías previstas en el RGPD. No se venden ni se ceden a terceros para sus propios fines."
+        "texto": "La base para tratar estos datos es la aplicación de medidas precontractuales a petición tuya y tu aceptación de esta política. Los datos se alojan en servidores de Neon (base de datos) y Render (aplicación), dentro de la Unión Europea. Para avisarme de cada solicitud se usa el servicio de correo Resend, que puede tratar los datos fuera de la Unión Europea con las garantías previstas en el RGPD. No se venden ni se ceden a terceros para sus propios fines. Las fotos de la galería se guardan en Cloudinary."
+      },
+      {
+        "titulo": "Opiniones",
+        "texto": "Si te invito a dejar tu opinión tras la fiesta, se guardan el nombre que quieras mostrar, la valoración y el texto. Solo se publican después de revisarlas y puedes pedir que se retiren cuando quieras escribiendo a {email}."
       },
       {
         "titulo": "Tus derechos",
-        "texto": "Puedes solicitar acceso, rectificación, supresión, limitación u oposición al tratamiento escribiendo a hola{'@'}festesambmarta.com. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es)."
+        "texto": "Puedes solicitar acceso, rectificación, supresión, limitación u oposición al tratamiento escribiendo a {email}. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es)."
       }
     ],
     "actualizacion": "Última actualización: noviembre de 2026."
@@ -300,5 +304,38 @@
       "demasiadas": "Demasiados intentos seguidos. Espera unos minutos.",
       "general": "No se ha podido enviar. Inténtalo de nuevo en un momento."
     }
+  },
+  "avisoLegal": {
+    "tituloPagina": "Aviso legal | Festes amb Marta",
+    "antetitulo": "INFORMACIÓN Y TRANSPARENCIA",
+    "titulo": "Aviso legal",
+    "intro": "Información sobre quién está detrás de esta web y las condiciones para usarla.",
+    "secciones": [
+      {
+        "titulo": "Titular de la web",
+        "texto": "En cumplimiento de la Ley 34/2002 de servicios de la sociedad de la información (LSSI-CE), se informa de que esta web pertenece a {nombre}, con NIF {nif} y domicilio en {direccion}. Correo de contacto: {email}."
+      },
+      {
+        "titulo": "Actividad",
+        "texto": "Organización y animación de fiestas de cumpleaños infantiles en Menorca. Desde esta web se puede consultar la disponibilidad y pedir un presupuesto. Enviar una solicitud no supone ninguna contratación: la fiesta solo se confirma después de hablarlo directamente con la familia."
+      },
+      {
+        "titulo": "Propiedad intelectual",
+        "texto": "Los textos, el diseño y las fotografías de esta web pertenecen a su titular o se usan con permiso, y no se pueden reproducir sin autorización. Las fotos de fiestas se publican con el consentimiento de las familias; si apareces en alguna y quieres que se retire, escribe a {email}."
+      },
+      {
+        "titulo": "Responsabilidad",
+        "texto": "Se procura que la información sea correcta y esté al día, pero la disponibilidad y el precio de cada fiesta se confirman siempre de forma personal. La titular no se hace responsable del contenido de las webs externas enlazadas, como Instagram o WhatsApp."
+      },
+      {
+        "titulo": "Cookies",
+        "texto": "Esta web no usa cookies de publicidad ni de analítica. Solo guarda en tu navegador el idioma que eliges, para mostrártelo la próxima vez, y esa información no sale de tu dispositivo."
+      },
+      {
+        "titulo": "Legislación aplicable",
+        "texto": "Este aviso legal se rige por la legislación española."
+      }
+    ],
+    "actualizacion": "Última actualización: noviembre de 2026."
   }
 }

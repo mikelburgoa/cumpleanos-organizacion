@@ -17,7 +17,7 @@ const anio = new Date().getFullYear()
       <div class="footer-social">
         <a :href="CONTACTO.instagram" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
         <RouterLink to="/privacidad">{{ t('pie.privacidad') }}</RouterLink>
-        <a href="#aviso-legal">{{ t('pie.avisoLegal') }}</a>
+        <RouterLink to="/aviso-legal">{{ t('pie.avisoLegal') }}</RouterLink>
       </div>
     </div>
     <div class="footer-bottom">

@@ -8,7 +8,8 @@ const router = createRouter({
     { path: '/', name: 'home', component: HomeView },
     // Carga diferida: el código de estas páginas solo se descarga al visitarlas
     { path: '/presupuesto', name: 'presupuesto', component: () => import('../views/PresupuestoView.vue') },
-    { path: '/privacidad', name: 'privacidad', component: () => import('../views/PrivacidadView.vue') },
+    { path: '/privacidad', name: 'privacidad', component: () => import('../views/TextoLegalView.vue'), meta: { textos: 'privacidad' } },
+    { path: '/aviso-legal', name: 'aviso-legal', component: () => import('../views/TextoLegalView.vue'), meta: { textos: 'avisoLegal' } },
     { path: '/opinion/:token', name: 'opinion', component: () => import('../views/OpinionView.vue') },
     // Panel de administración
     { path: '/admin/login', name: 'admin-login', component: () => import('../views/admin/AdminLoginView.vue') },

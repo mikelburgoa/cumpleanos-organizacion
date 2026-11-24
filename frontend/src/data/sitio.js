@@ -1,9 +1,21 @@
-// Datos de contacto del negocio (de ejemplo: cambiar por los reales)
+// ⚠️ DATOS DE EJEMPLO: cambiarlos por los reales antes de publicar la web.
+// Todo lo que se muestra al público (pie, WhatsApp, privacidad, aviso legal) sale de aquí.
+
 export const CONTACTO = {
   telefonoWhatsapp: '34600000000',
   email: 'hola@festesambmarta.com',
   instagram: 'https://instagram.com'
 }
+
+// Datos que exige la LSSI en el aviso legal y el RGPD en la política de privacidad
+export const TITULAR = {
+  nombre: '[NOMBRE Y APELLIDOS]',
+  nif: '[NIF]',
+  direccion: '[DIRECCIÓN POSTAL], Menorca'
+}
+
+/** Datos para rellenar los textos legales ({nombre}, {nif}, {direccion}, {email}). */
+export const DATOS_LEGALES = { ...TITULAR, email: CONTACTO.email }
 
 export function enlaceWhatsapp(mensaje = '') {
   const base = `https://wa.me/${CONTACTO.telefonoWhatsapp}`
