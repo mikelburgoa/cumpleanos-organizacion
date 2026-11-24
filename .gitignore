@@ -1,0 +1,25 @@
+# Secretos (NUNCA subir)
+.env
+.env.*
+!.env.example
+backend/src/main/resources/application-local.properties
+
+# Backend (Java / Maven)
+backend/target/
+*.class
+*.log
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+
+# Editores / sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Archivos sueltos
+*.zip

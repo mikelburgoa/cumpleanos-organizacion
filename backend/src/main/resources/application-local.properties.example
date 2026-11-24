@@ -1,0 +1,10 @@
+# 1) Copia este archivo como "application-local.properties" (en esta misma carpeta)
+# 2) Rellena los valores con los datos de Neon
+# Este archivo NUNCA se sube a GitHub (está en .gitignore)
+
+# Neon te da algo como:
+#   postgresql://USUARIO:CONTRASEÑA@ep-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require
+# Para Java hay que separarlo así:
+DB_URL=jdbc:postgresql://ep-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require
+DB_USER=USUARIO
+DB_PASSWORD=CONTRASEÑA
