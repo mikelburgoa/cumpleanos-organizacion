@@ -253,7 +253,7 @@
       },
       {
         "titulo": "Datos y conservación",
-        "texto": "Se guardan la fecha elegida, la franja horaria, el mensaje, tu nombre, el medio de contacto que facilites, el idioma y la fecha en que aceptas esta política. La información se conserva solo durante el tiempo necesario para gestionar la solicitud y se elimina o anonimiza cuando deja de ser necesaria, salvo que exista una obligación legal distinta."
+        "texto": "Se guardan la fecha elegida, la franja horaria, el mensaje, tu nombre, el medio de contacto que facilites, el idioma y la fecha en que aceptas esta política. Doce meses después de la fecha de la fiesta (o tres meses después de la solicitud, si no sigue adelante) se borran automáticamente tu nombre, tu contacto y tu mensaje, y solo queda la fecha para estadísticas. Las invitaciones a opinar que no se responden se borran al caducar. Para protegerlos ante fallos, se hace una copia de seguridad cifrada diaria que se conserva 30 días."
       },
       {
         "titulo": "Base jurídica y proveedores",

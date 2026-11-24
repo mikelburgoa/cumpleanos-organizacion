@@ -1,0 +1,67 @@
+# Copia de seguridad diaria de la base de datos de PRODUCCIÓN (festes_prod).
+#
+# 1. pg_dump descarga una copia completa.
+# 2. Se comprueba que el archivo se puede leer (una copia que no se puede restaurar no sirve).
+# 3. Se CIFRA con una contraseña (contiene datos personales de familias).
+# 4. Se guarda en GitHub como "artifact" durante 30 días (pestaña Actions -> la ejecución -> Artifacts).
+#
+# Secretos necesarios (Settings -> Secrets and variables -> Actions):
+#   BACKUP_DATABASE_URL  postgresql://usuario:contraseña@host/festes_prod?sslmode=require
+#   BACKUP_PASSPHRASE    contraseña larga para cifrar (guárdala también en tu gestor de contraseñas:
+#                        sin ella las copias no se pueden abrir)
+#
+# Para restaurar, ver README.md -> "Copias de seguridad".
+name: Copia de seguridad
+
+on:
+  schedule:
+    - cron: '23 2 * * *'   # cada día a las 02:23 UTC (03:23 en Madrid en invierno)
+  workflow_dispatch:        # botón "Run workflow" para lanzarla a mano
+
+permissions:
+  contents: read
+
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    env:
+      BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Comprobar que los secretos están configurados
+        run: |
+          if [ -z "$BACKUP_DATABASE_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::Faltan los secretos BACKUP_DATABASE_URL y/o BACKUP_PASSPHRASE"
+            exit 1
+          fi
+
+      - name: Instalar el cliente de PostgreSQL 18 (misma versión que Neon)
+        run: |
+          sudo apt-get install -y -qq postgresql-common > /dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y > /dev/null
+          sudo apt-get install -y -qq postgresql-client-18 > /dev/null
+          /usr/lib/postgresql/18/bin/pg_dump --version
+
+      - name: Copia, comprobación y cifrado
+        run: |
+          set -euo pipefail
+          umask 077
+          FECHA=$(date -u +%Y-%m-%d_%H%M)
+          echo "FECHA=$FECHA" >> "$GITHUB_ENV"
+          /usr/lib/postgresql/18/bin/pg_dump "$BACKUP_DATABASE_URL" -Fc --no-owner --no-privileges -f copia.dump
+          # Si el archivo está corrupto, pg_restore --list falla y la ejecución sale en rojo
+          /usr/lib/postgresql/18/bin/pg_restore --list copia.dump > /dev/null
+          echo "Tamaño de la copia: $(du -h copia.dump | cut -f1)"
+          # AES-256; la contraseña entra por un descriptor, nunca en la línea de comandos
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
+              --symmetric --cipher-algo AES256 -o "festes_prod-$FECHA.dump.gpg" copia.dump \
+              3<<< "$BACKUP_PASSPHRASE"
+          shred -u copia.dump
+
+      - name: Guardar la copia cifrada (30 días)
+        uses: actions/upload-artifact@v4
+        with:
+          name: festes_prod-${{ env.FECHA }}
+          path: festes_prod-*.dump.gpg
+          retention-days: 30
+          if-no-files-found: error

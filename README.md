@@ -38,7 +38,29 @@ O a mano: `cd backend && .\mvnw.cmd spring-boot:run` y `cd frontend && npm insta
 Las tablas se crean y modifican con **Flyway** (`backend/src/main/resources/db/migration`).
 Para cambiar el esquema se añade un archivo nuevo `V<n>__descripcion.sql`; **nunca** se editan los ya aplicados.
 
-Copia de seguridad: `.\scripts\copia-seguridad.ps1` (necesita `pg_dump`). Las copias van a `copias/`, fuera de Git.
+## Copias de seguridad
+
+- **Producción (automática)**: el workflow `.github/workflows/copia-seguridad.yml` hace cada noche un `pg_dump` de `festes_prod`, lo **cifra** con AES-256 y lo guarda 30 días en GitHub (Actions → "Copia de seguridad" → la ejecución → *Artifacts*). Necesita los secretos `BACKUP_DATABASE_URL` y `BACKUP_PASSPHRASE`.
+- **Local (manual)**: `.\scripts\copia-seguridad.ps1` (necesita `pg_dump`). Las copias van a `copias/`, fuera de Git.
+- **Neon** además permite volver a un momento reciente (*Restore*) durante un margen corto que depende del plan.
+
+### Restaurar una copia de producción
+
+1. Descarga el *artifact* (un `.zip`) y descomprímelo.
+2. Descífralo en **Git Bash** (Git para Windows ya trae `gpg`); te pedirá la contraseña:
+   `gpg -o copia.dump -d festes_prod-AAAA-MM-DD_HHMM.dump.gpg`
+3. Restaura **en una base de datos vacía** (por ejemplo, una nueva en Neon), nunca encima de la buena sin pensarlo:
+   `pg_restore -d "postgresql://usuario:contraseña@host/base_vacia?sslmode=require" --no-owner copia.dump`
+4. Borra `copia.dump` al terminar: contiene datos personales.
+
+## Limpieza automática de datos personales
+
+`privacidad/LimpiezaDatos.java` se ejecuta al arrancar y luego cada 24 h:
+- Anonimiza las solicitudes 12 meses después de la fiesta (3 meses si se descartaron).
+- Borra invitaciones a opinar caducadas sin responder y opiniones rechazadas antiguas.
+- Borra días bloqueados de hace más de 12 meses.
+
+Plazos configurables con `app.limpieza.meses-tras-fiesta` y `app.limpieza.meses-descartadas`.
 
 ## Tests e integración continua
 

@@ -253,7 +253,7 @@
       },
       {
         "titulo": "Dades i conservació",
-        "texto": "Es guarden la data triada, la franja horària, el missatge, el teu nom, el mitjà de contacte que facilitis, l'idioma i la data en què acceptes aquesta política. La informació es conserva només durant el temps necessari per gestionar la sol·licitud i s'elimina o s'anonimitza quan deixa de ser necessària, llevat que hi hagi una obligació legal diferent."
+        "texto": "Es guarden la data triada, la franja horària, el missatge, el teu nom, el mitjà de contacte que facilitis, l'idioma i la data en què acceptes aquesta política. Dotze mesos després de la data de la festa (o tres mesos després de la sol·licitud, si no tira endavant) s'esborren automàticament el teu nom, el teu contacte i el teu missatge, i només en queda la data per a estadístiques. Les invitacions a opinar que no es responen s'esborren quan caduquen. Per protegir-les davant d'errors, es fa una còpia de seguretat xifrada diària que es conserva 30 dies."
       },
       {
         "titulo": "Base jurídica i proveïdors",
