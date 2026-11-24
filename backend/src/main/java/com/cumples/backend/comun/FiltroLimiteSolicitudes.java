@@ -1,6 +1,7 @@
 package com.cumples.backend.comun;
 
 import java.io.IOException;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -13,11 +14,16 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Se ejecuta antes que el controlador y que la validación, así también cuenta
- * los envíos basura de un bot. Responde 429 si se supera el límite.
+ * Limita los envíos por IP en las rutas sensibles: el formulario público (spam) y el
+ * login (fuerza bruta). Se ejecuta antes del controlador y de la validación, así que
+ * también cuenta las peticiones basura. Responde 429 si se supera el límite.
  */
 @Component
 public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
+
+    private static final Map<String, String> RUTAS = Map.of(
+            "/api/public/solicitudes", "solicitud",
+            "/api/auth/login", "login");
 
     private final LimitadorPeticiones limitador;
 
@@ -27,7 +33,7 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest req) {
-        return !("POST".equals(req.getMethod()) && "/api/public/solicitudes".equals(req.getRequestURI()));
+        return !"POST".equals(req.getMethod()) || !RUTAS.containsKey(req.getRequestURI());
     }
 
     @Override
@@ -35,7 +41,7 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
             throws ServletException, IOException {
         // getRemoteAddr() ya tiene en cuenta X-Forwarded-For gracias a
         // server.forward-headers-strategy (ver application.properties)
-        if (!limitador.permitir("solicitud", req.getRemoteAddr())) {
+        if (!limitador.permitir(RUTAS.get(req.getRequestURI()), req.getRemoteAddr())) {
             res.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             res.setHeader("Retry-After", String.valueOf(LimitadorPeticiones.VENTANA.toSeconds()));
             res.setContentType(MediaType.APPLICATION_JSON_VALUE);

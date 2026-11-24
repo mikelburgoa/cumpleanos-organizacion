@@ -8,3 +8,13 @@
 DB_URL=jdbc:postgresql://ep-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require
 DB_USER=USUARIO
 DB_PASSWORD=CONTRASEÑA
+
+# Clave para firmar los tokens (mín. 32 bytes en Base64). Generar con:
+#   PowerShell (generador criptográfico, no uses Get-Random):
+#   $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
+JWT_SECRETO=CAMBIAR
+
+# Primera administradora (solo se crea si no existe ninguna)
+ADMIN_EMAIL=
+ADMIN_NOMBRE=Marta
+ADMIN_PASSWORD_INICIAL=

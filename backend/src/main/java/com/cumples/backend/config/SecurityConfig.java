@@ -24,20 +24,21 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .cors(Customizer.withDefaults())
-            // API REST sin sesiones ni cookies: CSRF no aplica
+            // API sin cookies: el token viaja en la cabecera Authorization, así que CSRF no aplica
             .csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 // Público
                 .requestMatchers("/api/health", "/error").permitAll()
                 .requestMatchers("/api/public/**").permitAll()
-                // Panel de la organizadora
+                .requestMatchers("/api/auth/login").permitAll()
+                // Panel de la organizadora: token JWT obligatorio
                 .requestMatchers("/api/admin/**").authenticated()
                 // Todo lo demás, cerrado por defecto
                 .anyRequest().denyAll()
             )
-            // Provisional: login básico. Más adelante lo cambiaremos por JWT.
-            .httpBasic(Customizer.withDefaults());
+            // Valida el token JWT (firma, caducidad) en cada petición a /api/admin/**
+            .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));
 
         return http.build();
     }
@@ -48,6 +49,7 @@ public class SecurityConfig {
         config.setAllowedOrigins(Arrays.stream(allowedOrigins.split(",")).map(String::trim).toList());
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", config);

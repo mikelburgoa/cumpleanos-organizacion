@@ -1,0 +1,41 @@
+import { api, ApiError } from './api'
+
+// El token se guarda en sessionStorage: sobrevive a recargar la página pero se borra
+// al cerrar la pestaña. Es un equilibrio razonable para un panel de una sola persona;
+// la clave es que la web no tenga fallos XSS (Vue escapa todo el texto por defecto).
+const CLAVE = 'sesionAdmin'
+
+function leer() {
+  try { return JSON.parse(sessionStorage.getItem(CLAVE)) } catch { return null }
+}
+
+export function sesionActual() {
+  const s = leer()
+  if (!s || !s.token || new Date(s.expiraEn) <= new Date()) return null
+  return s
+}
+
+export async function iniciarSesion(email, password) {
+  const sesion = await api('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+  sessionStorage.setItem(CLAVE, JSON.stringify(sesion))
+  return sesion
+}
+
+export function cerrarSesion() {
+  try { sessionStorage.removeItem(CLAVE) } catch { /* nada */ }
+}
+
+/** Llamada a la API de administración con el token. Si caduca (401), se cierra la sesión. */
+export async function adminApi(path, options = {}) {
+  const s = sesionActual()
+  if (!s) throw new ApiError(401, null)
+  try {
+    return await api(`/admin${path}`, {
+      ...options,
+      headers: { Authorization: `Bearer ${s.token}`, ...options.headers }
+    })
+  } catch (e) {
+    if (e.status === 401) cerrarSesion()
+    throw e
+  }
+}

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, computed, watch, nextTick } from 'vue'
+import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import estilos from '../assets/reserva.module.css'
 import CabeceraSitio from '../components/layout/CabeceraSitio.vue'
@@ -107,6 +107,15 @@ async function cargarMes(forzar = false) {
   }
 }
 watch(claveMes, () => cargarMes(), { immediate: true })
+
+// Si el visitante vuelve a esta pestaña tras un rato, refrescamos: puede que se hayan ocupado días
+function alVolver() {
+  if (document.visibilityState !== 'visible') return
+  Object.keys(ocupadosPorMes).forEach((k) => delete ocupadosPorMes[k])
+  cargarMes(true)
+}
+onMounted(() => document.addEventListener('visibilitychange', alVolver))
+onUnmounted(() => document.removeEventListener('visibilitychange', alVolver))
 
 // ---------- Panel "Háblame" ----------
 const dialogo = ref(null)

@@ -13,6 +13,9 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+import com.cumples.backend.auth.CredencialesInvalidasException;
 
 /**
  * Respuestas de error uniformes y sin detalles internos (nada de trazas ni
@@ -35,7 +38,7 @@ public class ManejadorErrores {
         return ResponseEntity.badRequest().body(Map.<String, Object>of("error", "validacion", "campos", campos));
     }
 
-    @ExceptionHandler({HttpMessageNotReadableException.class, MissingServletRequestParameterException.class})
+    @ExceptionHandler({HttpMessageNotReadableException.class, MissingServletRequestParameterException.class, MethodArgumentTypeMismatchException.class})
     public ResponseEntity<Map<String, Object>> malFormada(Exception e) {
         return ResponseEntity.badRequest().body(Map.<String, Object>of("error", "peticion_mal_formada"));
     }
@@ -48,6 +51,16 @@ public class ManejadorErrores {
     @ExceptionHandler(ConflictoException.class)
     public ResponseEntity<Map<String, Object>> conflicto(ConflictoException e) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.<String, Object>of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ResponseEntity<Map<String, Object>> credenciales(CredencialesInvalidasException e) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.<String, Object>of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(NoEncontradoException.class)
+    public ResponseEntity<Map<String, Object>> noEncontrado(NoEncontradoException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.<String, Object>of("error", e.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)
