@@ -669,4 +669,6 @@
 @media (max-width: 640px) {
   .fieldRow { grid-template-columns: 1fr; gap: 17px; }
   .dialogInner { padding: 28px 20px max(22px, env(safe-area-inset-bottom)); }
+  /* En móvil, hoja de ancho completo pegada abajo (el ajuste de ancho de arriba es solo para escritorio) */
+  .dialog { width: 100%; max-width: none; max-height: 92dvh; }
 }
