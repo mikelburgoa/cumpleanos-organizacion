@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#07213A"/><circle cx="44" cy="22" r="14" fill="#F2C14E"/><path d="M8 46c8-6 16-6 24 0s16 6 24 0" fill="none" stroke="#5EC4C9" stroke-width="4" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Festes amb Marta">
+  <title>Festes amb Marta</title>
+  <rect x="0" y="0" width="120" height="120" rx="14" fill="#07213A"/>
+  <path d="M34 76 A26 26 0 0 1 86 76 Z" fill="#F2C14E"/>
+  <rect x="24" y="82" width="72" height="6" fill="#5EC4C9"/>
+  <rect x="38" y="94" width="44" height="6" fill="#5EC4C9" opacity=".55"/>
+  <rect x="34" y="24" width="52" height="2" fill="#FDFCF9"/>
+  <path d="M38 26 h12 l-6 12 Z" fill="#FDFCF9"/>
+  <path d="M54 26 h12 l-6 12 Z" fill="#5EC4C9"/>
+  <path d="M70 26 h12 l-6 12 Z" fill="#FDFCF9"/>
+</svg>

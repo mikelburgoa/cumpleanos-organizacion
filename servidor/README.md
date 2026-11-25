@@ -4,6 +4,8 @@ Guía para montar **Festes amb Marta** en un servidor Linux propio dentro de Vir
 blindarlo y ponerlo a prueba. Es un entorno de **prácticas**: la web real sigue en
 Cloudflare + Render + Neon y esto no la toca.
 
+> 📋 **¿Ya está montado y solo quieres usarlo?** → [USO-DIARIO.md](USO-DIARIO.md)
+
 ```
 Tu PC (Windows) ──► VM Ubuntu Server
                      ├─ ufw (cortafuegos): solo 22, 80, 443

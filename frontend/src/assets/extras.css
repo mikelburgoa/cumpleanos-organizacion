@@ -46,3 +46,15 @@ section[id],article[id]{scroll-margin-top:76px}
 /* ===== Estrellas de las opiniones ===== */
 /* Amarillo sobre crema no se lee bien (contraste 1,6:1); sobre azul noche sí (más de 9:1) */
 .stars{display:inline-block;background:var(--night);color:var(--yellow);padding:7px 10px 7px 14px;border-radius:999px;line-height:1;font-size:16px}
+
+/* ===== Logo (símbolo geométrico + nombre en Onest SemiBold, como en el sistema de diseño) ===== */
+.brand{flex-direction:row;align-items:center;gap:12px}
+.brand-simbolo{width:40px;height:40px;flex:none}
+.brand .brand-texto{display:flex;flex-direction:column;gap:7px;font:600 22px/1.05 'Onest',sans-serif;letter-spacing:-.03em;color:inherit}
+.footer-brand{display:flex;align-items:center;gap:18px;font-family:'Onest',sans-serif;font-weight:600;letter-spacing:-.045em}
+.footer-simbolo{width:clamp(44px,5vw,64px);height:auto;flex:none}
+@media(max-width:640px){
+  .brand{gap:10px}
+  .brand-simbolo{width:34px;height:34px}
+  .brand .brand-texto{font-size:18px;gap:5px}
+}

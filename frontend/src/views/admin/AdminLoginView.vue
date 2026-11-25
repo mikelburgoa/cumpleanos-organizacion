@@ -40,6 +40,7 @@ async function entrar() {
 <template>
   <main class="login">
     <form class="login-card" novalidate @submit.prevent="entrar">
+      <img src="/logo/festes-simbolo.svg" alt="" width="48" height="48" class="login-simbolo" />
       <p class="eyebrow">PANEL PRIVADO</p>
       <h1>Festes amb Marta</h1>
       <label for="login-email">Email</label>
@@ -57,7 +58,8 @@ async function entrar() {
 .login { min-height: 100vh; display: grid; place-items: center; background: var(--night); padding: 24px; }
 .login-card { width: min(100%, 400px); background: var(--cream); padding: 40px 34px; border-radius: 5px; display: flex; flex-direction: column; gap: 10px; }
 .login-card .eyebrow { margin: 0; }
-h1 { margin: 0 0 18px; font: 400 38px/1 'Young Serif', serif; letter-spacing: -.04em; color: var(--navy); }
+h1 { margin: 0 0 18px; font: 600 34px/1 'Onest', sans-serif; letter-spacing: -.03em; color: var(--navy); }
+.login-simbolo { margin-bottom: 8px; }
 label { font-size: 12px; font-weight: 600; color: var(--navy); margin-top: 6px; }
 input { min-height: 46px; padding: 10px 12px; border: 1px solid rgba(11,46,79,.25); border-radius: 3px; font: 15px 'Onest', sans-serif; color: var(--navy); background: #fff; }
 input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,127,134,.15); }

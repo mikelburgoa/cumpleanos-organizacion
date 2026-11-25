@@ -33,7 +33,9 @@ const { enlace } = useEnlaces()
     <div :class="['cabecera-fija', { 'cabecera-solida': solida, 'cabecera-encogida': desplazado }]">
     <header class="nav-wrap">
       <RouterLink class="brand" :to="enlace('portada', portada ? 'inicio' : '')" @click="cerrarMenu">
-        Festes amb Marta<span>{{ t('marca.lugar') }}</span>
+        <!-- Símbolo como imagen (decorativo: el nombre ya está en texto, que se traduce y se lee bien) -->
+        <img class="brand-simbolo" src="/logo/festes-simbolo.svg" alt="" width="40" height="40" />
+        <span class="brand-texto">Festes amb Marta<span>{{ t('marca.lugar') }}</span></span>
       </RouterLink>
       <button
         class="menu-toggle"
