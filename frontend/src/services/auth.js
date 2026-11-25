@@ -28,6 +28,16 @@ export async function cambiarPassword(actual, nueva) {
   return sesion
 }
 
+/** "¿Has olvidado la contraseña?": la respuesta es la misma exista o no el email. */
+export function solicitarRecuperacion(email) {
+  return api('/auth/recuperar', { method: 'POST', body: JSON.stringify({ email }) })
+}
+
+/** Cambia la contraseña con el enlace recibido por email (no inicia sesión). */
+export function restablecerPassword(token, nueva) {
+  return api('/auth/restablecer', { method: 'POST', body: JSON.stringify({ token, nueva }) })
+}
+
 export function cerrarSesion() {
   try { sessionStorage.removeItem(CLAVE) } catch { /* nada */ }
 }

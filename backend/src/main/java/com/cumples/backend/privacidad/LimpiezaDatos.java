@@ -13,6 +13,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.cumples.backend.auth.RestablecimientoPasswordRepository;
 import com.cumples.backend.calendario.DiaBloqueadoRepository;
 import com.cumples.backend.opinion.OpinionRepository;
 import com.cumples.backend.solicitud.SolicitudRepository;
@@ -34,23 +35,26 @@ public class LimpiezaDatos {
     private final SolicitudRepository solicitudes;
     private final OpinionRepository opiniones;
     private final DiaBloqueadoRepository dias;
+    private final RestablecimientoPasswordRepository enlaces;
     private final Clock reloj;
     private final int mesesTrasFiesta;
     private final int mesesDescartadas;
 
     public LimpiezaDatos(SolicitudRepository solicitudes, OpinionRepository opiniones, DiaBloqueadoRepository dias,
-                         Clock reloj,
+                         RestablecimientoPasswordRepository enlaces, Clock reloj,
                          @Value("${app.limpieza.meses-tras-fiesta:12}") int mesesTrasFiesta,
                          @Value("${app.limpieza.meses-descartadas:3}") int mesesDescartadas) {
         this.solicitudes = solicitudes;
         this.opiniones = opiniones;
         this.dias = dias;
+        this.enlaces = enlaces;
         this.reloj = reloj;
         this.mesesTrasFiesta = mesesTrasFiesta;
         this.mesesDescartadas = mesesDescartadas;
     }
 
-    public record Resultado(int solicitudesAnonimizadas, int invitacionesBorradas, int rechazadasBorradas, int diasBorrados) { }
+    public record Resultado(int solicitudesAnonimizadas, int invitacionesBorradas, int rechazadasBorradas, int diasBorrados,
+                            int enlacesBorrados) { }
 
     @Scheduled(initialDelayString = "PT2M", fixedDelayString = "PT24H")
     @Transactional
@@ -65,12 +69,13 @@ public class LimpiezaDatos {
                 solicitudes.anonimizarAntiguas(ANONIMO, limiteFiestas, limiteDescartadas),
                 opiniones.borrarInvitacionesCaducadas(ahora),
                 opiniones.borrarRechazadasAntiguas(limiteDescartadas),
-                dias.borrarAnterioresA(limiteFiestas));
+                dias.borrarAnterioresA(limiteFiestas),
+                enlaces.borrarCaducados(ahora));
 
         // Solo números, nunca datos personales en el log
         log.info("Limpieza de datos: {} solicitudes anonimizadas, {} invitaciones caducadas borradas, "
-                + "{} opiniones rechazadas borradas, {} días bloqueados antiguos borrados",
-                r.solicitudesAnonimizadas(), r.invitacionesBorradas(), r.rechazadasBorradas(), r.diasBorrados());
+                + "{} opiniones rechazadas borradas, {} días bloqueados antiguos borrados, {} enlaces de contraseña caducados borrados",
+                r.solicitudesAnonimizadas(), r.invitacionesBorradas(), r.rechazadasBorradas(), r.diasBorrados(), r.enlacesBorrados());
         return r;
     }
 }

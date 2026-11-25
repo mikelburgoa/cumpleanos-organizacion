@@ -48,7 +48,7 @@ public class SecurityConfig {
                 // Público
                 .requestMatchers("/api/health", "/api/ping", "/error").permitAll()
                 .requestMatchers("/api/public/**").permitAll()
-                .requestMatchers("/api/auth/login").permitAll()
+                .requestMatchers("/api/auth/login", "/api/auth/recuperar", "/api/auth/restablecer").permitAll()
                 // Panel de la organizadora: token JWT obligatorio
                 .requestMatchers("/api/admin/**").authenticated()
                 // Todo lo demás, cerrado por defecto

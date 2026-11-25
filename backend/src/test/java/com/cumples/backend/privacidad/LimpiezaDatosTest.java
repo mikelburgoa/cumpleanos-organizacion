@@ -12,6 +12,7 @@ import java.time.ZoneId;
 
 import org.junit.jupiter.api.Test;
 
+import com.cumples.backend.auth.RestablecimientoPasswordRepository;
 import com.cumples.backend.calendario.DiaBloqueadoRepository;
 import com.cumples.backend.opinion.OpinionRepository;
 import com.cumples.backend.solicitud.SolicitudRepository;
@@ -28,7 +29,7 @@ class LimpiezaDatosTest {
         OpinionRepository opiniones = mock(OpinionRepository.class);
         DiaBloqueadoRepository dias = mock(DiaBloqueadoRepository.class);
 
-        new LimpiezaDatos(solicitudes, opiniones, dias, RELOJ, 12, 3).ejecutar();
+        new LimpiezaDatos(solicitudes, opiniones, dias, mock(RestablecimientoPasswordRepository.class), RELOJ, 12, 3).ejecutar();
 
         Instant hace3Meses = LocalDate.of(2027, 3, 15).atStartOfDay(MADRID).toInstant();
         // Fiestas de hace más de 12 meses y descartadas de hace más de 3
@@ -41,7 +42,8 @@ class LimpiezaDatosTest {
     @Test
     void losPlazosSeConfiguran() {
         SolicitudRepository solicitudes = mock(SolicitudRepository.class);
-        new LimpiezaDatos(solicitudes, mock(OpinionRepository.class), mock(DiaBloqueadoRepository.class), RELOJ, 24, 1)
+        new LimpiezaDatos(solicitudes, mock(OpinionRepository.class), mock(DiaBloqueadoRepository.class),
+                mock(RestablecimientoPasswordRepository.class), RELOJ, 24, 1)
                 .ejecutar();
         verify(solicitudes).anonimizarAntiguas(eq(LimpiezaDatos.ANONIMO), eq(LocalDate.of(2025, 6, 15)), any());
     }

@@ -34,6 +34,8 @@ const router = createRouter({
     { path: '/opinion/:token', name: 'opinion', component: () => import('../views/OpinionView.vue') },
     // Panel de administración
     { path: '/admin/login', name: 'admin-login', component: () => import('../views/admin/AdminLoginView.vue') },
+    { path: '/admin/recuperar', name: 'admin-recuperar', component: () => import('../views/admin/AdminRecuperarView.vue') },
+    { path: '/admin/restablecer', name: 'admin-restablecer', component: () => import('../views/admin/AdminRestablecerView.vue') },
     { path: '/admin', name: 'admin', component: () => import('../views/admin/AdminPanelView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/opiniones', name: 'admin-opiniones', component: () => import('../views/admin/AdminOpinionesView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/fotos', name: 'admin-fotos', component: () => import('../views/admin/AdminFotosView.vue'), meta: { requiereAdmin: true } },
