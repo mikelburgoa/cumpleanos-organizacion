@@ -42,3 +42,7 @@ section[id],article[id]{scroll-margin-top:84px}
 .no-encontrado-acciones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .no-encontrado .button-borde{border:1px solid rgba(11,46,79,.3);color:var(--navy)}
 .no-encontrado .button-borde:hover{border-color:var(--navy);transform:translateY(-2px)}
+
+/* ===== Estrellas de las opiniones ===== */
+/* Amarillo sobre crema no se lee bien (contraste 1,6:1); sobre azul noche sí (más de 9:1) */
+.stars{display:inline-block;background:var(--night);color:var(--yellow);padding:7px 10px 7px 14px;border-radius:999px;line-height:1;font-size:16px}
