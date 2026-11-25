@@ -47,7 +47,12 @@ async function guardar() {
   } catch (e) {
     if (e.status === 401) { router.replace({ path: '/admin/login', query: { volver: '/admin/cuenta' } }); return }
     avisoError.value = true
-    aviso.value = MENSAJES[e.datos?.error] ?? 'No se ha podido cambiar la contraseña. Inténtalo de nuevo.'
+    // Sin status = la respuesta no llegó (servidor reiniciándose, sin conexión…): el cambio pudo aplicarse igualmente
+    if (e.status === undefined) {
+      aviso.value = 'No se ha podido conectar con el servidor. Puede que el cambio se haya aplicado: cierra sesión y prueba a entrar con la contraseña nueva antes de repetirlo.'
+    } else {
+      aviso.value = MENSAJES[e.datos?.error] ?? `No se ha podido cambiar la contraseña (error ${e.status}). Inténtalo de nuevo.`
+    }
   } finally {
     enviando.value = false
   }
