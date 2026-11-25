@@ -8,7 +8,7 @@ export function useNoIndexar() {
     meta.name = 'robots'
     meta.content = 'noindex, nofollow'
     document.head.appendChild(meta)
-    document.title = 'Panel | Festes amb Marta'
+    document.title = 'Panel | Festes Illes'
   })
   onUnmounted(() => meta?.remove())
 }

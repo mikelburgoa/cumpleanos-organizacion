@@ -1,4 +1,4 @@
-# Festes amb Marta en un servidor propio (laboratorio en máquina virtual).
+# Festes Illes en un servidor propio (laboratorio en máquina virtual).
 #
 #   Internet / tu PC ──► Caddy (:80, :443) ──┬──► archivos de la web (Vue compilado)
 #                                             └──► /api ──► backend (Spring Boot) ──► db (PostgreSQL)

@@ -7,8 +7,8 @@ describe('enlace de WhatsApp', () => {
   })
 
   it('codifica el mensaje (espacios, tildes, ñ, ¿?)', () => {
-    const url = new URL(enlaceWhatsapp('¿Hola Marta? Mañana & más'))
-    expect(url.searchParams.get('text')).toBe('¿Hola Marta? Mañana & más')
+    const url = new URL(enlaceWhatsapp('¿Hola Mikel? Mañana & más'))
+    expect(url.searchParams.get('text')).toBe('¿Hola Mikel? Mañana & más')
   })
 
   it('el número lleva prefijo de país y solo cifras', () => {

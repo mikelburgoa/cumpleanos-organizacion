@@ -57,10 +57,10 @@
     "nota": "Me ocupo de cada detalle para que ese día podáis estar donde de verdad importa: celebrando con vuestro peque.",
     "sobreMi": {
       "antetitulo": "SOBRE MÍ",
-      "titulo": "Hola, soy Marta.",
+      "titulo": "Hola, soy Mikel.",
       "texto": "Empecé organizando los cumples de mis sobrinos y descubrí que crearles un día mágico era lo mío. Ahora hago una fiesta al día para dedicarme de verdad a cada familia.",
       "datos": [
-        "Monitora de ocio titulada",
+        "Monitor de ocio titulado",
         "Castellano y català",
         "Toda Menorca"
       ]
@@ -140,7 +140,7 @@
     "texto": "Los sábados vuelan. Mira qué días quedan libres y te paso presupuesto en 24 horas.",
     "boton": "Ver fechas libres y pedir presupuesto",
     "whatsapp": "Escribir por WhatsApp",
-    "whatsappMensaje": "Hola Marta, he visto tu web y me gustaría organizar un cumpleaños. ¿Me cuentas cómo funciona?",
+    "whatsappMensaje": "Hola Mikel, he visto tu web y me gustaría organizar un cumpleaños. ¿Me cuentas cómo funciona?",
     "nota1": "Una fecha.",
     "nota2": "Todos los detalles."
   },
@@ -166,7 +166,7 @@
     "en diciembre"
   ],
   "reserva": {
-    "tituloPagina": "Fechas libres y presupuesto | Festes amb Marta",
+    "tituloPagina": "Fechas libres y presupuesto | Festes Illes",
     "antetitulo": "UN DÍA, UNA FIESTA, TODO VUESTRO",
     "titulo": "Elige vuestro día",
     "subtitulo": "Hago una sola fiesta al día, así que el día entero es vuestro.",
@@ -217,7 +217,7 @@
     "enviar": "Enviar",
     "enviando": "Enviando…",
     "whatsapp": "¿Prefieres escribirme por WhatsApp?",
-    "whatsappMensaje": "Hola Marta, he visto en tu web que el {fecha} está libre y me gustaría organizar un cumpleaños ese día.",
+    "whatsappMensaje": "Hola Mikel, he visto en tu web que el {fecha} está libre y me gustaría organizar un cumpleaños ese día.",
     "exito": {
       "antetitulo": "FECHA PENDIENTE",
       "titulo": "¡Recibido!",
@@ -238,10 +238,10 @@
     "despertando": "Despertando el servidor… La primera visita puede tardar hasta un minuto."
   },
   "privacidad": {
-    "tituloPagina": "Política de privacidad | Festes amb Marta",
+    "tituloPagina": "Política de privacidad | Festes Illes",
     "antetitulo": "INFORMACIÓN Y TRANSPARENCIA",
     "titulo": "Política de privacidad",
-    "intro": "Esta información explica cómo se usan los datos que compartes al solicitar una fecha o un presupuesto para una celebración con Festes amb Marta.",
+    "intro": "Esta información explica cómo se usan los datos que compartes al solicitar una fecha o un presupuesto para una celebración con Festes Illes.",
     "secciones": [
       {
         "titulo": "Responsable",
@@ -271,10 +271,10 @@
     "actualizacion": "Última actualización: noviembre de 2026."
   },
   "portada": {
-    "tituloPagina": "Festes amb Marta | Cumpleaños infantiles en Menorca"
+    "tituloPagina": "Festes Illes | Cumpleaños infantiles en Menorca"
   },
   "opinar": {
-    "tituloPagina": "Tu opinión | Festes amb Marta",
+    "tituloPagina": "Tu opinión | Festes Illes",
     "antetitulo": "TU OPINIÓN",
     "saludo": "Hola, {nombre}",
     "intro": "Gracias por dejarme organizar vuestra fiesta. ¿Me cuentas qué tal fue? Tu opinión ayuda a otras familias a decidirse.",
@@ -284,7 +284,7 @@
     "textoAyuda": "Por ejemplo: qué fue lo que más os gustó o cómo lo vivieron los peques.",
     "autor": "¿Cómo quieres que aparezca tu nombre?",
     "autorAyuda": "Por ejemplo: «Laura y Pau · Fiesta de sirenas en Sant Lluís». Puedes usar solo el nombre de pila.",
-    "consiento": "Acepto que esta opinión y el nombre indicado se publiquen en la web de Festes amb Marta.",
+    "consiento": "Acepto que esta opinión y el nombre indicado se publiquen en la web de Festes Illes.",
     "enviar": "Enviar opinión",
     "enviando": "Enviando…",
     "cargando": "Cargando…",
@@ -307,7 +307,7 @@
     }
   },
   "avisoLegal": {
-    "tituloPagina": "Aviso legal | Festes amb Marta",
+    "tituloPagina": "Aviso legal | Festes Illes",
     "antetitulo": "INFORMACIÓN Y TRANSPARENCIA",
     "titulo": "Aviso legal",
     "intro": "Información sobre quién está detrás de esta web y las condiciones para usarla.",
@@ -326,7 +326,7 @@
       },
       {
         "titulo": "Responsabilidad",
-        "texto": "Se procura que la información sea correcta y esté al día, pero la disponibilidad y el precio de cada fiesta se confirman siempre de forma personal. La titular no se hace responsable del contenido de las webs externas enlazadas, como Instagram o WhatsApp."
+        "texto": "Se procura que la información sea correcta y esté al día, pero la disponibilidad y el precio de cada fiesta se confirman siempre de forma personal. El titular no se hace responsable del contenido de las webs externas enlazadas, como Instagram o WhatsApp."
       },
       {
         "titulo": "Cookies",
@@ -340,7 +340,7 @@
     "actualizacion": "Última actualización: noviembre de 2026."
   },
   "noEncontrado": {
-    "tituloPagina": "Página no encontrada | Festes amb Marta",
+    "tituloPagina": "Página no encontrada | Festes Illes",
     "antetitulo": "ERROR 404",
     "titulo": "Esta página se ha ido de fiesta",
     "texto": "Puede que el enlace esté mal escrito o que la página ya no exista. Desde aquí puedes volver al inicio o consultar directamente tu fecha.",
@@ -350,8 +350,8 @@
   "seo": {
     "portada": "Cumpleaños infantiles a medida en Menorca: decoración, juegos, merienda y animación, organizados de principio a fin. Una sola fiesta al día. Consulta si tu fecha está libre.",
     "presupuesto": "Mira en el calendario qué días quedan libres y pide presupuesto para el cumpleaños de tu peque en Menorca. Respuesta en menos de 24 horas.",
-    "privacidad": "Cómo se tratan los datos que compartes al pedir presupuesto en Festes amb Marta.",
-    "avisoLegal": "Información legal de Festes amb Marta, cumpleaños infantiles en Menorca.",
-    "noEncontrado": "Esta página no existe. Vuelve al inicio de Festes amb Marta."
+    "privacidad": "Cómo se tratan los datos que compartes al pedir presupuesto en Festes Illes.",
+    "avisoLegal": "Información legal de Festes Illes, cumpleaños infantiles en Menorca.",
+    "noEncontrado": "Esta página no existe. Vuelve al inicio de Festes Illes."
   }
 }

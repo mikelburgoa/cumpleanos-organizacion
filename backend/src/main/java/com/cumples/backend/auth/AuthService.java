@@ -24,7 +24,7 @@ import com.cumples.backend.comun.PeticionInvalidaException;
 public class AuthService {
 
     private static final Logger log = LoggerFactory.getLogger(AuthService.class);
-    static final String EMISOR = "festes-amb-marta";
+    static final String EMISOR = "festes-illes";
 
     private final AdminUsuarioRepository admins;
     private final PasswordEncoder encoder;

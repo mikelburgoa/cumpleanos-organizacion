@@ -1,4 +1,4 @@
-# Festes amb Marta
+# Festes Illes
 
 Web para una organizadora de cumpleaños infantiles en Menorca (castellano y catalán).
 

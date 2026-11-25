@@ -31,7 +31,7 @@ public class AdminInicial implements ApplicationRunner {
 
     public AdminInicial(AdminUsuarioRepository admins, PasswordEncoder encoder, Clock reloj,
                         @Value("${app.admin.email:}") String email,
-                        @Value("${app.admin.nombre:Marta}") String nombre,
+                        @Value("${app.admin.nombre:Mikel}") String nombre,
                         @Value("${app.admin.password-inicial:}") String password,
                         @Value("${app.admin.password-reset:}") String passwordReset) {
         this.admins = admins;

@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { sesionActual, adminApi, cerrarSesion } from '../src/services/auth'
 
 const guardar = (expiraEn) =>
-  sessionStorage.setItem('sesionAdmin', JSON.stringify({ token: 'abc', expiraEn, nombre: 'Marta' }))
+  sessionStorage.setItem('sesionAdmin', JSON.stringify({ token: 'abc', expiraEn, nombre: 'Mikel' }))
 
 beforeEach(() => cerrarSesion())
 
@@ -18,7 +18,7 @@ describe('sesión del panel', () => {
 
   it('una sesión vigente sí vale', () => {
     guardar(new Date(Date.now() + 3600_000).toISOString())
-    expect(sesionActual()?.nombre).toBe('Marta')
+    expect(sesionActual()?.nombre).toBe('Mikel')
   })
 
   it('las llamadas del panel llevan el token', async () => {

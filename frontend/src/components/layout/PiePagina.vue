@@ -11,7 +11,7 @@ const { enlace } = useEnlaces()
 <template>
   <footer class="footer">
     <div class="footer-top">
-      <RouterLink class="footer-brand" :to="enlace('portada')"><img class="footer-simbolo" src="/logo/festes-simbolo.svg" alt="" width="64" height="64" />Festes amb Marta</RouterLink>
+      <RouterLink class="footer-brand" :to="enlace('portada')"><img class="footer-simbolo" src="/logo/festes-illes-simbolo.svg" alt="" width="64" height="64" />Festes Illes</RouterLink>
       <div class="footer-contact">
         <span>{{ t('pie.celebramos') }}</span>
         <a :href="`mailto:${CONTACTO.email}`">{{ CONTACTO.email }} <span aria-hidden="true">↗</span></a>
@@ -23,7 +23,7 @@ const { enlace } = useEnlaces()
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {{ anio }} Festes amb Marta</span>
+      <span>© {{ anio }} Festes Illes</span>
       <span>{{ t('pie.hechoCon') }}</span>
       <a href="#top">{{ t('pie.arriba') }} <span aria-hidden="true">↑</span></a>
     </div>

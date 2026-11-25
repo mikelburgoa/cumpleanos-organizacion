@@ -41,7 +41,7 @@ function enlaceWhatsappTexto(telefono, texto) {
   return `https://wa.me/${cifras}?text=${encodeURIComponent(texto)}`
 }
 function enlaceWhatsapp(telefono, nombre) {
-  return enlaceWhatsappTexto(telefono, `Hola ${nombre}, soy Marta de Festes amb Marta. Te escribo por tu solicitud de cumpleaños.`)
+  return enlaceWhatsappTexto(telefono, `Hola ${nombre}, soy Mikel de Festes Illes. Te escribo por tu solicitud de cumpleaños.`)
 }
 
 // ---------- Errores y avisos ----------

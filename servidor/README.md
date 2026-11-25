@@ -1,6 +1,6 @@
 # Servidor propio en una máquina virtual (laboratorio)
 
-Guía para montar **Festes amb Marta** en un servidor Linux propio dentro de VirtualBox,
+Guía para montar **Festes Illes** en un servidor Linux propio dentro de VirtualBox,
 blindarlo y ponerlo a prueba. Es un entorno de **prácticas**: la web real sigue en
 Cloudflare + Render + Neon y esto no la toca.
 

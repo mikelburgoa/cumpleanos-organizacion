@@ -4,4 +4,4 @@ Allow: /
 Disallow: /admin
 Disallow: /opinion/
 
-Sitemap: https://festes-amb-marta.pages.dev/sitemap.xml
+Sitemap: https://festes-illes.pages.dev/sitemap.xml

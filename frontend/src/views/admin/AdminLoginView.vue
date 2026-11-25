@@ -40,9 +40,9 @@ async function entrar() {
 <template>
   <main class="login">
     <form class="login-card" novalidate @submit.prevent="entrar">
-      <img src="/logo/festes-simbolo.svg" alt="" width="48" height="48" class="login-simbolo" />
+      <img src="/logo/festes-illes-simbolo.svg" alt="" width="48" height="48" class="login-simbolo" />
       <p class="eyebrow">PANEL PRIVADO</p>
-      <h1>Festes amb Marta</h1>
+      <h1>Festes Illes</h1>
       <label for="login-email">Email</label>
       <input id="login-email" v-model="email" type="email" autocomplete="username" maxlength="254" required />
       <label for="login-password">Contraseña</label>

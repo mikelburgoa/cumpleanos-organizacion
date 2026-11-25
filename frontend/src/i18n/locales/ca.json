@@ -57,10 +57,10 @@
     "nota": "M'ocupo de cada detall perquè aquell dia pugueu ser on de veritat importa: celebrant-ho amb el vostre petit.",
     "sobreMi": {
       "antetitulo": "SOBRE MI",
-      "titulo": "Hola, sóc la Marta.",
+      "titulo": "Hola, sóc en Mikel.",
       "texto": "Vaig començar organitzant els aniversaris dels meus nebots i vaig descobrir que crear-los un dia màgic era el meu. Ara faig una sola festa al dia per dedicar-me de veritat a cada família.",
       "datos": [
-        "Monitora de lleure titulada",
+        "Monitor de lleure titulat",
         "Castellano y català",
         "Tota Menorca"
       ]
@@ -140,7 +140,7 @@
     "texto": "Els dissabtes volen. Mira quins dies queden lliures i et passo pressupost en 24 hores.",
     "boton": "Veure dates lliures i demanar pressupost",
     "whatsapp": "Escriure per WhatsApp",
-    "whatsappMensaje": "Hola Marta, he vist la teva web i m'agradaria organitzar un aniversari. Em contes com funciona?",
+    "whatsappMensaje": "Hola Mikel, he vist la teva web i m'agradaria organitzar un aniversari. Em contes com funciona?",
     "nota1": "Una data.",
     "nota2": "Tots els detalls."
   },
@@ -166,7 +166,7 @@
     "al desembre"
   ],
   "reserva": {
-    "tituloPagina": "Dates lliures i pressupost | Festes amb Marta",
+    "tituloPagina": "Dates lliures i pressupost | Festes Illes",
     "antetitulo": "UN DIA, UNA FESTA, TOT VOSTRE",
     "titulo": "Trieu el vostre dia",
     "subtitulo": "Faig una sola festa al dia, així que el dia sencer és vostre.",
@@ -217,7 +217,7 @@
     "enviar": "Enviar",
     "enviando": "Enviant…",
     "whatsapp": "Prefereixes escriure'm per WhatsApp?",
-    "whatsappMensaje": "Hola Marta, he vist a la teva web que el {fecha} està lliure i m'agradaria organitzar-hi un aniversari.",
+    "whatsappMensaje": "Hola Mikel, he vist a la teva web que el {fecha} està lliure i m'agradaria organitzar-hi un aniversari.",
     "exito": {
       "antetitulo": "DATA PENDENT",
       "titulo": "Rebut!",
@@ -238,10 +238,10 @@
     "despertando": "Despertant el servidor… La primera visita pot trigar fins a un minut."
   },
   "privacidad": {
-    "tituloPagina": "Política de privadesa | Festes amb Marta",
+    "tituloPagina": "Política de privadesa | Festes Illes",
     "antetitulo": "INFORMACIÓ I TRANSPARÈNCIA",
     "titulo": "Política de privadesa",
-    "intro": "Aquesta informació explica com es fan servir les dades que comparteixes en sol·licitar una data o un pressupost per a una celebració amb Festes amb Marta.",
+    "intro": "Aquesta informació explica com es fan servir les dades que comparteixes en sol·licitar una data o un pressupost per a una celebració amb Festes Illes.",
     "secciones": [
       {
         "titulo": "Responsable",
@@ -271,10 +271,10 @@
     "actualizacion": "Darrera actualització: novembre de 2026."
   },
   "portada": {
-    "tituloPagina": "Festes amb Marta | Aniversaris infantils a Menorca"
+    "tituloPagina": "Festes Illes | Aniversaris infantils a Menorca"
   },
   "opinar": {
-    "tituloPagina": "La teva opinió | Festes amb Marta",
+    "tituloPagina": "La teva opinió | Festes Illes",
     "antetitulo": "LA TEVA OPINIÓ",
     "saludo": "Hola, {nombre}",
     "intro": "Gràcies per deixar-me organitzar la vostra festa. M'expliques com va anar? La teva opinió ajuda altres famílies a decidir-se.",
@@ -284,7 +284,7 @@
     "textoAyuda": "Per exemple: què us va agradar més o com ho van viure els petits.",
     "autor": "Com vols que hi aparegui el teu nom?",
     "autorAyuda": "Per exemple: «Laura i Pau · Festa de sirenes a Sant Lluís». Pots fer servir només el nom de pila.",
-    "consiento": "Accepto que aquesta opinió i el nom indicat es publiquin al web de Festes amb Marta.",
+    "consiento": "Accepto que aquesta opinió i el nom indicat es publiquin al web de Festes Illes.",
     "enviar": "Enviar l'opinió",
     "enviando": "Enviant…",
     "cargando": "Carregant…",
@@ -307,7 +307,7 @@
     }
   },
   "avisoLegal": {
-    "tituloPagina": "Avís legal | Festes amb Marta",
+    "tituloPagina": "Avís legal | Festes Illes",
     "antetitulo": "INFORMACIÓ I TRANSPARÈNCIA",
     "titulo": "Avís legal",
     "intro": "Informació sobre qui hi ha darrere d'aquest web i les condicions per fer-lo servir.",
@@ -322,11 +322,11 @@
       },
       {
         "titulo": "Propietat intel·lectual",
-        "texto": "Els textos, el disseny i les fotografies d'aquest web pertanyen a la seva titular o s'utilitzen amb permís, i no es poden reproduir sense autorització. Les fotos de festes es publiquen amb el consentiment de les famílies; si hi surts i vols que es retiri, escriu a {email}."
+        "texto": "Els textos, el disseny i les fotografies d'aquest web pertanyen al seu titular o s'utilitzen amb permís, i no es poden reproduir sense autorització. Les fotos de festes es publiquen amb el consentiment de les famílies; si hi surts i vols que es retiri, escriu a {email}."
       },
       {
         "titulo": "Responsabilitat",
-        "texto": "Es procura que la informació sigui correcta i estigui al dia, però la disponibilitat i el preu de cada festa es confirmen sempre de manera personal. La titular no es fa responsable del contingut dels webs externs enllaçats, com Instagram o WhatsApp."
+        "texto": "Es procura que la informació sigui correcta i estigui al dia, però la disponibilitat i el preu de cada festa es confirmen sempre de manera personal. El titular no es fa responsable del contingut dels webs externs enllaçats, com Instagram o WhatsApp."
       },
       {
         "titulo": "Galetes",
@@ -340,7 +340,7 @@
     "actualizacion": "Darrera actualització: novembre de 2026."
   },
   "noEncontrado": {
-    "tituloPagina": "Pàgina no trobada | Festes amb Marta",
+    "tituloPagina": "Pàgina no trobada | Festes Illes",
     "antetitulo": "ERROR 404",
     "titulo": "Aquesta pàgina se n'ha anat de festa",
     "texto": "Pot ser que l'enllaç estigui mal escrit o que la pàgina ja no existeixi. Des d'aquí pots tornar a l'inici o consultar directament la teva data.",
@@ -350,8 +350,8 @@
   "seo": {
     "portada": "Aniversaris infantils a mida a Menorca: decoració, jocs, berenar i animació, organitzats de principi a fi. Una sola festa al dia. Consulta si la teva data està lliure.",
     "presupuesto": "Mira al calendari quins dies queden lliures i demana pressupost per a l'aniversari del teu petit a Menorca. Resposta en menys de 24 hores.",
-    "privacidad": "Com es tracten les dades que comparteixes en demanar pressupost a Festes amb Marta.",
-    "avisoLegal": "Informació legal de Festes amb Marta, aniversaris infantils a Menorca.",
-    "noEncontrado": "Aquesta pàgina no existeix. Torna a l'inici de Festes amb Marta."
+    "privacidad": "Com es tracten les dades que comparteixes en demanar pressupost a Festes Illes.",
+    "avisoLegal": "Informació legal de Festes Illes, aniversaris infantils a Menorca.",
+    "noEncontrado": "Aquesta pàgina no existeix. Torna a l'inici de Festes Illes."
   }
 }

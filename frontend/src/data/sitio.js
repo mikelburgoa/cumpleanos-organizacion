@@ -3,11 +3,11 @@
 
 // Dirección pública de la web. Si se cambia a un dominio propio, actualizar también:
 // index.html (og:url, og:image, datos estructurados), public/robots.txt y public/sitemap.xml
-export const URL_SITIO = 'https://festes-amb-marta.pages.dev'
+export const URL_SITIO = 'https://festes-illes.pages.dev'
 
 export const CONTACTO = {
   telefonoWhatsapp: '34622274783',
-  email: 'hola@festesambmarta.com',
+  email: 'hola@festesilles.com',
   instagram: 'https://instagram.com'
 }
 

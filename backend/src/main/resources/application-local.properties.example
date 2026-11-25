@@ -16,7 +16,7 @@ JWT_SECRETO=CAMBIAR
 
 # Primera administradora (solo se crea si no existe ninguna)
 ADMIN_EMAIL=
-ADMIN_NOMBRE=Marta
+ADMIN_NOMBRE=Mikel
 ADMIN_PASSWORD_INICIAL=
 
 # Avisos por email (Resend)
