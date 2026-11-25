@@ -7,6 +7,14 @@
     <meta name="description" content="Cumpleaños infantiles de diseño en Menorca, organizados de principio a fin por Marta. Una sola fiesta al día." />
     <meta name="theme-color" content="#07213A" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- La foto grande de la portada va en el CSS, así que el navegador la "descubre" tarde.
+         Con preload empieza a bajarla desde el primer momento (mejora mucho la carga en móvil).
+         Las URL deben coincidir EXACTAMENTE con las de .hero-photo en main.css. -->
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preload" as="image" fetchpriority="high" media="(max-width: 640px)"
+          href="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" />
+    <link rel="preload" as="image" fetchpriority="high" media="(min-width: 641px)"
+          href="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=1920&amp;q=75" />
 
     <!-- Vista previa al compartir el enlace (WhatsApp, Instagram, Facebook, Telegram…).
          Estos programas no ejecutan JavaScript: leen solo estas etiquetas.
