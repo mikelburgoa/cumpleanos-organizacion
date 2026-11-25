@@ -10,12 +10,13 @@ function cabecerasSeguridad(urlApi) {
   const origenApi = urlApi ? new URL(urlApi).origin : ''
   const csp = [
     "default-src 'self'",
-    "script-src 'self'",
+    // Cloudflare Web Analytics (estadísticas sin cookies): su script y el envío de datos
+    "script-src 'self' https://static.cloudflareinsights.com",
     // Vue aplica algunos estilos en línea (por ejemplo, :style); no permite ejecutar código
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https://res.cloudinary.com https://images.unsplash.com",
     "font-src 'self'",
-    `connect-src 'self'${origenApi ? ' ' + origenApi : ''}`,
+    `connect-src 'self' https://cloudflareinsights.com${origenApi ? ' ' + origenApi : ''}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

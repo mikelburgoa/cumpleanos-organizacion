@@ -166,7 +166,7 @@
     "en diciembre"
   ],
   "reserva": {
-    "tituloPagina": "Elige vuestro día | Festes amb Marta",
+    "tituloPagina": "Fechas libres y presupuesto | Festes amb Marta",
     "antetitulo": "UN DÍA, UNA FIESTA, TODO VUESTRO",
     "titulo": "Elige vuestro día",
     "subtitulo": "Hago una sola fiesta al día, así que el día entero es vuestro.",
@@ -346,5 +346,12 @@
     "texto": "Puede que el enlace esté mal escrito o que la página ya no exista. Desde aquí puedes volver al inicio o consultar directamente tu fecha.",
     "inicio": "Volver al inicio",
     "presupuesto": "Consultar una fecha"
+  },
+  "seo": {
+    "portada": "Cumpleaños infantiles a medida en Menorca: decoración, juegos, merienda y animación, organizados de principio a fin. Una sola fiesta al día. Consulta si tu fecha está libre.",
+    "presupuesto": "Mira en el calendario qué días quedan libres y pide presupuesto para el cumpleaños de tu peque en Menorca. Respuesta en menos de 24 horas.",
+    "privacidad": "Cómo se tratan los datos que compartes al pedir presupuesto en Festes amb Marta.",
+    "avisoLegal": "Información legal de Festes amb Marta, cumpleaños infantiles en Menorca.",
+    "noEncontrado": "Esta página no existe. Vuelve al inicio de Festes amb Marta."
   }
 }

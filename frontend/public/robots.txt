@@ -1,0 +1,7 @@
+# Buscadores: pueden ver toda la web menos el panel privado y los enlaces personales para opinar
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /opinion/
+
+Sitemap: https://festes-amb-marta.pages.dev/sitemap.xml

@@ -23,6 +23,26 @@
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="ca_ES" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Datos estructurados para Google: le dice que es un negocio local de cumpleaños en Menorca.
+         No es un script ejecutable (solo datos), así que no choca con la CSP. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "@id": "https://festes-amb-marta.pages.dev/#negocio",
+      "name": "Festes amb Marta",
+      "description": "Organización y animación de cumpleaños infantiles a medida en Menorca. Una sola fiesta al día.",
+      "url": "https://festes-amb-marta.pages.dev/",
+      "image": "https://festes-amb-marta.pages.dev/og-imagen.jpg",
+      "telephone": "+34622274783",
+      "email": "hola@festesambmarta.com",
+      "address": { "@type": "PostalAddress", "addressRegion": "Illes Balears", "addressCountry": "ES" },
+      "areaServed": { "@type": "Place", "name": "Menorca" },
+      "knowsLanguage": ["es", "ca"],
+      "keywords": "cumpleaños infantiles Menorca, fiestas infantiles Menorca, animación infantil Menorca, festes d'aniversari Menorca"
+    }
+    </script>
   </head>
   <body>
     <div id="app"></div>

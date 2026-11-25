@@ -166,7 +166,7 @@
     "al desembre"
   ],
   "reserva": {
-    "tituloPagina": "Tria el vostre dia | Festes amb Marta",
+    "tituloPagina": "Dates lliures i pressupost | Festes amb Marta",
     "antetitulo": "UN DIA, UNA FESTA, TOT VOSTRE",
     "titulo": "Trieu el vostre dia",
     "subtitulo": "Faig una sola festa al dia, així que el dia sencer és vostre.",
@@ -346,5 +346,12 @@
     "texto": "Pot ser que l'enllaç estigui mal escrit o que la pàgina ja no existeixi. Des d'aquí pots tornar a l'inici o consultar directament la teva data.",
     "inicio": "Tornar a l'inici",
     "presupuesto": "Consultar una data"
+  },
+  "seo": {
+    "portada": "Aniversaris infantils a mida a Menorca: decoració, jocs, berenar i animació, organitzats de principi a fi. Una sola festa al dia. Consulta si la teva data està lliure.",
+    "presupuesto": "Mira al calendari quins dies queden lliures i demana pressupost per a l'aniversari del teu petit a Menorca. Resposta en menys de 24 hores.",
+    "privacidad": "Com es tracten les dades que comparteixes en demanar pressupost a Festes amb Marta.",
+    "avisoLegal": "Informació legal de Festes amb Marta, aniversaris infantils a Menorca.",
+    "noEncontrado": "Aquesta pàgina no existeix. Torna a l'inici de Festes amb Marta."
   }
 }

@@ -5,11 +5,11 @@ import { sesionActual } from '../services/auth'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', name: 'home', component: HomeView },
+    { path: '/', name: 'home', component: HomeView, meta: { seo: 'portada' } },
     // Carga diferida: el código de estas páginas solo se descarga al visitarlas
-    { path: '/presupuesto', name: 'presupuesto', component: () => import('../views/PresupuestoView.vue') },
-    { path: '/privacidad', name: 'privacidad', component: () => import('../views/TextoLegalView.vue'), meta: { textos: 'privacidad' } },
-    { path: '/aviso-legal', name: 'aviso-legal', component: () => import('../views/TextoLegalView.vue'), meta: { textos: 'avisoLegal' } },
+    { path: '/presupuesto', name: 'presupuesto', component: () => import('../views/PresupuestoView.vue'), meta: { seo: 'presupuesto' } },
+    { path: '/privacidad', name: 'privacidad', component: () => import('../views/TextoLegalView.vue'), meta: { textos: 'privacidad', seo: 'privacidad' } },
+    { path: '/aviso-legal', name: 'aviso-legal', component: () => import('../views/TextoLegalView.vue'), meta: { textos: 'avisoLegal', seo: 'avisoLegal' } },
     { path: '/opinion/:token', name: 'opinion', component: () => import('../views/OpinionView.vue') },
     // Panel de administración
     { path: '/admin/login', name: 'admin-login', component: () => import('../views/admin/AdminLoginView.vue') },
@@ -18,7 +18,7 @@ const router = createRouter({
     { path: '/admin/fotos', name: 'admin-fotos', component: () => import('../views/admin/AdminFotosView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/cuenta', name: 'admin-cuenta', component: () => import('../views/admin/AdminCuentaView.vue'), meta: { requiereAdmin: true } },
     // Cualquier otra ruta: página de error 404
-    { path: '/:pathMatch(.*)*', name: 'no-encontrado', component: () => import('../views/NoEncontradoView.vue') }
+    { path: '/:pathMatch(.*)*', name: 'no-encontrado', component: () => import('../views/NoEncontradoView.vue'), meta: { seo: 'noEncontrado' } }
   ],
   scrollBehavior(to, from, guardada) {
     if (guardada) return guardada
