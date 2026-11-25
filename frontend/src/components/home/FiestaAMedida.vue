@@ -1,11 +1,13 @@
 <script setup>
+import { useEnlaces } from '../../composables/enlaces'
 import { useI18n } from 'vue-i18n'
 
 const { t, tm, rt } = useI18n()
+const { ancla } = useEnlaces()
 </script>
 
 <template>
-  <section id="tu-fiesta" class="custom-party section-pad">
+  <section :id="ancla('tuFiesta')" class="custom-party section-pad">
     <div v-revelar class="custom-heading">
       <p class="eyebrow aqua">{{ t('aMedida.antetitulo') }}</p>
       <h2>{{ t('aMedida.titulo') }}</h2>
@@ -24,7 +26,7 @@ const { t, tm, rt } = useI18n()
       </ul>
     </div>
     <div v-revelar class="custom-cta-wrap">
-      <a class="button button-yellow custom-cta" href="#contacto">{{ t('aMedida.boton') }} <span aria-hidden="true">↗</span></a>
+      <a class="button button-yellow custom-cta" :href="`#${ancla('contacto')}`">{{ t('aMedida.boton') }} <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </template>

@@ -1,4 +1,5 @@
 <script setup>
+import { useEnlaces } from '../composables/enlaces'
 import { watch, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CabeceraSitio from '../components/layout/CabeceraSitio.vue'
@@ -16,6 +17,7 @@ onMounted(() => {
   document.head.appendChild(meta)
 })
 onUnmounted(() => meta?.remove())
+const { enlace } = useEnlaces()
 </script>
 
 <template>
@@ -27,8 +29,8 @@ onUnmounted(() => meta?.remove())
       <h1>{{ t('noEncontrado.titulo') }}</h1>
       <p>{{ t('noEncontrado.texto') }}</p>
       <div class="no-encontrado-acciones">
-        <RouterLink class="button button-yellow" to="/">{{ t('noEncontrado.inicio') }} <span aria-hidden="true">↗</span></RouterLink>
-        <RouterLink class="button button-borde" to="/presupuesto">{{ t('noEncontrado.presupuesto') }} <span aria-hidden="true">↗</span></RouterLink>
+        <RouterLink class="button button-yellow" :to="enlace('portada')">{{ t('noEncontrado.inicio') }} <span aria-hidden="true">↗</span></RouterLink>
+        <RouterLink class="button button-borde" :to="enlace('presupuesto')">{{ t('noEncontrado.presupuesto') }} <span aria-hidden="true">↗</span></RouterLink>
       </div>
     </div>
   </main>

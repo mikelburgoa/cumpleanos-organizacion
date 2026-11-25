@@ -1,4 +1,5 @@
 <script setup>
+import { useEnlaces } from '../composables/enlaces'
 import { ref, reactive, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -67,6 +68,7 @@ async function enviar() {
     enviando.value = false
   }
 }
+const { enlace } = useEnlaces()
 </script>
 
 <template>
@@ -77,13 +79,13 @@ async function enviar() {
     <template v-else-if="estado === 'invalida'">
       <h1>{{ t('opinar.noValida.titulo') }}</h1>
       <p>{{ t('opinar.noValida.texto') }}</p>
-      <RouterLink to="/" class="enlace-volver">{{ t('opinar.volver') }}</RouterLink>
+      <RouterLink :to="enlace('portada')" class="enlace-volver">{{ t('opinar.volver') }}</RouterLink>
     </template>
 
     <template v-else-if="estado === 'gracias'">
       <h1>{{ t('opinar.gracias.titulo') }}</h1>
       <p>{{ t('opinar.gracias.texto') }}</p>
-      <RouterLink to="/" class="enlace-volver">{{ t('opinar.volver') }}</RouterLink>
+      <RouterLink :to="enlace('portada')" class="enlace-volver">{{ t('opinar.volver') }}</RouterLink>
     </template>
 
     <template v-else>

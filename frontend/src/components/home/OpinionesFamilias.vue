@@ -1,4 +1,5 @@
 <script setup>
+import { useEnlaces } from '../../composables/enlaces'
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { IMAGENES, MIN_OPINIONES } from '../../data/portada'
@@ -17,11 +18,12 @@ const opinion = computed(() => opiniones.value[actual.value])
 const dosDigitos = (n) => String(n).padStart(2, '0')
 const anterior = () => { actual.value = (actual.value - 1 + total.value) % total.value }
 const siguiente = () => { actual.value = (actual.value + 1) % total.value }
+const { ancla } = useEnlaces()
 </script>
 
 <template>
   <!-- Solo se muestra cuando ya hay suficientes opiniones reales y aprobadas -->
-  <section v-if="total >= MIN_OPINIONES" id="opiniones" class="testimonial section-pad">
+  <section v-if="total >= MIN_OPINIONES" :id="ancla('opiniones')" class="testimonial section-pad">
     <div v-revelar class="family-photo" role="img" :aria-label="t('opiniones.fotoAlt')" :style="{ backgroundImage: `url(${IMAGENES.familia})` }">
       <span>{{ t('opiniones.fotoPie') }}</span>
     </div>

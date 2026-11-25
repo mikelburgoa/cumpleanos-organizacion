@@ -3,7 +3,7 @@
 .cabecera-hueco{height:100px}
 .cabecera-hueco--pagina{background:var(--night)}
 .cabecera-fija{position:fixed;top:0;left:0;right:0;z-index:50;color:var(--cream);transition:background-color .3s,box-shadow .3s}
-.cabecera-solida{background:rgba(7,33,58,.97);box-shadow:0 6px 24px rgba(4,22,39,.18)}
+.cabecera-solida{background:var(--night);box-shadow:0 6px 24px rgba(4,22,39,.18)}
 @media(min-width:901px){
   .cabecera-fija .nav-wrap{transition:height .3s}
   .cabecera-encogida .nav-wrap{height:76px}
@@ -11,7 +11,7 @@
 @media(max-width:900px){.cabecera-hueco{height:84px}}
 @media(max-width:640px){.cabecera-hueco{height:76px}}
 /* Al saltar a una sección, que el título no quede tapado por la cabecera */
-section[id],article[id]{scroll-margin-top:84px}
+section[id],article[id]{scroll-margin-top:76px}
 
 /* ===== Botón "volver arriba" ===== */
 .boton-subir{position:fixed;right:24px;bottom:24px;z-index:40;width:52px;height:52px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--yellow);color:var(--night);font-size:20px;cursor:pointer;box-shadow:0 8px 24px rgba(7,33,58,.25);transition:transform .2s,background .2s}

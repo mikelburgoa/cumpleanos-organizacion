@@ -1,12 +1,14 @@
 <script setup>
+import { useEnlaces } from '../../composables/enlaces'
 import { useI18n } from 'vue-i18n'
 import { IMAGENES } from '../../data/portada'
 
 const { t, tm, rt } = useI18n()
+const { ancla } = useEnlaces()
 </script>
 
 <template>
-  <section id="que-hago" class="what section-pad">
+  <section :id="ancla('queHago')" class="what section-pad">
     <div v-revelar class="section-heading">
       <p class="eyebrow">{{ t('queHago.antetitulo') }}</p>
       <h2>{{ t('queHago.tituloInicio') }} <span>{{ t('queHago.tituloDestacado') }}</span></h2>
@@ -14,7 +16,7 @@ const { t, tm, rt } = useI18n()
     </div>
 
     <div class="bento">
-      <article v-revelar id="sobre-mi" class="about-card">
+      <article v-revelar :id="ancla('sobreMi')" class="about-card">
         <div class="about-card-copy">
           <p class="eyebrow light">{{ t('queHago.sobreMi.antetitulo') }}</p>
           <h3>{{ t('queHago.sobreMi.titulo') }}</h3>

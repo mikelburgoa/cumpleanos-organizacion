@@ -1,4 +1,5 @@
 <script setup>
+import { useEnlaces } from '../../composables/enlaces'
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CabeceraSitio from '../layout/CabeceraSitio.vue'
@@ -16,10 +17,11 @@ const textoDisponibles = computed(() => {
   const n = resumen.value.sabadosLibres
   return t('hero.disponibles', { n, enMes: rt(tm('enMeses')[resumen.value.mesIndice]) }, n)
 })
+const { ancla } = useEnlaces()
 </script>
 
 <template>
-  <section id="inicio" class="hero">
+  <section :id="ancla('inicio')" class="hero">
     <div class="hero-photo" aria-hidden="true" />
     <CabeceraSitio portada />
     <div class="hero-content">
@@ -27,8 +29,8 @@ const textoDisponibles = computed(() => {
       <h1>{{ t('hero.tituloInicio') }}<br /> <em>{{ t('hero.tituloDestacado') }}</em> {{ t('hero.tituloFin') }}</h1>
       <p class="hero-copy">{{ t('hero.texto') }}</p>
       <div class="hero-actions">
-        <a class="button button-yellow" href="#contacto">{{ t('hero.consultar') }} <span aria-hidden="true">↗</span></a>
-        <a class="button button-outline" href="#tu-fiesta">{{ t('hero.comoFunciona') }} <span aria-hidden="true">↓</span></a>
+        <a class="button button-yellow" :href="`#${ancla('contacto')}`">{{ t('hero.consultar') }} <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" :href="`#${ancla('tuFiesta')}`">{{ t('hero.comoFunciona') }} <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-caption"><span>01 — 03</span><span>{{ t('hero.pie') }}</span></div>
     </div>

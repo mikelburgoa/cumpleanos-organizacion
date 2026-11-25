@@ -1,4 +1,5 @@
 <script setup>
+import { useEnlaces } from '../composables/enlaces'
 import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import estilos from '../assets/reserva.module.css'
@@ -223,6 +224,7 @@ async function enviar() {
 
 // Título de la pestaña en el idioma actual
 watch(locale, () => { document.title = t('reserva.tituloPagina') }, { immediate: true })
+const { enlace } = useEnlaces()
 </script>
 
 <template>
@@ -390,7 +392,7 @@ watch(locale, () => { document.title = t('reserva.tituloPagina') }, { immediate:
                 :aria-invalid="Boolean(errores.privacidad)"
                 :aria-describedby="errores.privacidad ? 'error-privacidad' : undefined"
               />
-              <label for="campo-privacidad">{{ t('reserva.privacidadAntes') }} <RouterLink to="/privacidad" target="_blank" rel="noopener noreferrer">{{ t('reserva.privacidadEnlace') }}</RouterLink>.</label>
+              <label for="campo-privacidad">{{ t('reserva.privacidadAntes') }} <RouterLink :to="enlace('privacidad')" target="_blank" rel="noopener noreferrer">{{ t('reserva.privacidadEnlace') }}</RouterLink>.</label>
             </div>
             <p v-if="errores.privacidad" id="error-privacidad" :class="estilos.error" role="alert">{{ errores.privacidad }}</p>
           </div>

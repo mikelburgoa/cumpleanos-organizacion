@@ -1,4 +1,5 @@
 <script setup>
+import { useEnlaces } from '../../composables/enlaces'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SelectorIdioma from './SelectorIdioma.vue'
@@ -19,18 +20,19 @@ onUnmounted(() => window.removeEventListener('scroll', alDesplazar))
 const solida = computed(() => !props.portada || desplazado.value || menuAbierto.value)
 
 const secciones = [
-  { hash: '#que-hago', texto: 'nav.queHago' },
-  { hash: '#sobre-mi', texto: 'nav.sobreMi' },
-  { hash: '#tu-fiesta', texto: 'nav.tuFiesta' },
-  { hash: '#opiniones', texto: 'nav.opiniones' }
+  { ancla: 'queHago', texto: 'nav.queHago' },
+  { ancla: 'sobreMi', texto: 'nav.sobreMi' },
+  { ancla: 'tuFiesta', texto: 'nav.tuFiesta' },
+  { ancla: 'opiniones', texto: 'nav.opiniones' }
 ]
+const { enlace } = useEnlaces()
 </script>
 
 <template>
   <div :class="['cabecera-hueco', { 'cabecera-hueco--pagina': !portada }]">
     <div :class="['cabecera-fija', { 'cabecera-solida': solida, 'cabecera-encogida': desplazado }]">
     <header class="nav-wrap">
-      <RouterLink class="brand" :to="{ path: '/', hash: portada ? '#inicio' : '' }" @click="cerrarMenu">
+      <RouterLink class="brand" :to="enlace('portada', portada ? 'inicio' : '')" @click="cerrarMenu">
         Festes amb Marta<span>{{ t('marca.lugar') }}</span>
       </RouterLink>
       <button
@@ -42,9 +44,9 @@ const secciones = [
         @click="menuAbierto = !menuAbierto"
       ><span /><span /></button>
       <nav id="menu-principal" :class="['nav-links', { 'is-open': menuAbierto }]" :aria-label="t('nav.label')">
-        <RouterLink v-for="s in secciones" :key="s.hash" :to="{ path: '/', hash: s.hash }" @click="cerrarMenu">{{ t(s.texto) }}</RouterLink>
+        <RouterLink v-for="s in secciones" :key="s.ancla" :to="enlace('portada', s.ancla)" @click="cerrarMenu">{{ t(s.texto) }}</RouterLink>
         <SelectorIdioma />
-        <RouterLink class="nav-cta" to="/presupuesto" @click="cerrarMenu">{{ t('nav.reservar') }} <span aria-hidden="true">↗</span></RouterLink>
+        <RouterLink class="nav-cta" :to="enlace('presupuesto')" @click="cerrarMenu">{{ t('nav.reservar') }} <span aria-hidden="true">↗</span></RouterLink>
       </nav>
     </header>
     </div>
