@@ -1,0 +1,78 @@
+# Festes amb Marta en un servidor propio (laboratorio en máquina virtual).
+#
+#   Internet / tu PC ──► Caddy (:80, :443) ──┬──► archivos de la web (Vue compilado)
+#                                             └──► /api ──► backend (Spring Boot) ──► db (PostgreSQL)
+#
+# Solo Caddy publica puertos. El backend y la base de datos viven en una red interna
+# de Docker: desde fuera no se puede llegar a ellos directamente.
+#
+# Arrancar (desde la raíz del repositorio):
+#   docker compose -f servidor/docker-compose.yml --env-file servidor/.env up -d --build
+
+name: festes
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NOMBRE}
+      POSTGRES_USER: ${DB_USUARIO}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - datos-db:/var/lib/postgresql   # los datos sobreviven a reinicios y actualizaciones
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USUARIO} -d ${DB_NOMBRE}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [interna]
+
+  backend:
+    build: ../backend            # el mismo Dockerfile que usa Render
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${DB_NOMBRE}
+      DB_USER: ${DB_USUARIO}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRETO: ${JWT_SECRETO}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_NOMBRE: ${ADMIN_NOMBRE}
+      ADMIN_PASSWORD_INICIAL: ${ADMIN_PASSWORD_INICIAL}
+      CORS_ORIGINS: https://${SITIO}
+      URL_WEB: https://${SITIO}
+      URL_PANEL: https://${SITIO}/admin
+      # Caddy pone esta cabecera con la IP real (y machaca la que mande el cliente)
+      CABECERA_IP_CLIENTE: X-Real-IP
+      # Opcionales: sin ellos no se mandan emails ni se pueden subir fotos (el resto funciona)
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_AVISOS: ${EMAIL_AVISOS:-}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+    networks: [interna]
+
+  web:
+    build:
+      context: ..                # necesita frontend/ y servidor/Caddyfile
+      dockerfile: servidor/Dockerfile.web
+    restart: unless-stopped
+    depends_on: [backend]
+    environment:
+      SITIO: ${SITIO}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - datos-caddy:/data        # certificados de Caddy
+    networks: [interna]
+
+volumes:
+  datos-db:
+  datos-caddy:
+
+networks:
+  interna:

@@ -1,0 +1,3 @@
+# Los scripts de Linux siempre con saltos de línea LF (si no, bash falla con "\r")
+*.sh text eol=lf
+servidor/Caddyfile text eol=lf

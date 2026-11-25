@@ -1,0 +1,47 @@
+# SITIO viene del archivo .env (por ejemplo festes.lab).
+# "tls internal": Caddy crea su propia autoridad de certificados. En un laboratorio sin
+# dominio real es lo que toca; el navegador avisará la primera vez (ver la guía).
+{$SITIO} {
+	tls internal
+
+	# La API: Caddy pone la IP real del visitante en X-Real-IP, sobrescribiendo cualquier
+	# valor que mande el cliente, así el límite antispam del backend no se puede engañar
+	handle /api/* {
+		reverse_proxy backend:8080 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+
+	# La web: si la ruta no es un archivo, se sirve index.html (Vue decide qué página es)
+	handle {
+		root * /srv
+		@cloudflare path /_headers
+		respond @cloudflare 404
+		try_files {path} /index.html
+		file_server
+	}
+
+	# Mismas cabeceras de seguridad que en Cloudflare (sin Web Analytics, que aquí no hay)
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com https://images.unsplash.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+
+	@admin path /admin* /opinion/*
+	header @admin X-Robots-Tag "noindex, nofollow"
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# Registro de accesos (útil para la parte de incidentes: ver quién intenta qué)
+	log {
+		output stdout
+		format json
+	}
+}
