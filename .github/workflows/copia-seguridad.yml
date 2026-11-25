@@ -34,6 +34,8 @@ jobs:
             echo "::error::Faltan los secretos BACKUP_DATABASE_URL y/o BACKUP_PASSPHRASE"
             exit 1
           fi
+          # Huella de la contraseña (no la revela): sirve para comprobar que es la misma que tienes guardada
+          echo "Huella de BACKUP_PASSPHRASE: $(printf '%s' "$BACKUP_PASSPHRASE" | sha256sum | cut -c1-12) (longitud ${#BACKUP_PASSPHRASE})"
 
       - name: Instalar el cliente de PostgreSQL 18 (misma versión que Neon)
         run: |
