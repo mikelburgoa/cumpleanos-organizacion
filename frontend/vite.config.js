@@ -64,6 +64,12 @@ export default defineConfig(({ mode }) => {
         }
       }
     ],
+    // Tests (Vitest): simulan un navegador con jsdom
+    test: {
+      environment: 'jsdom',
+      include: ['tests/**/*.test.js'],
+      restoreMocks: true
+    },
     server: {
       port: 5173,
       proxy: {
