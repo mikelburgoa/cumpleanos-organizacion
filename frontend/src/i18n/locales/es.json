@@ -140,7 +140,7 @@
     "texto": "Los sábados vuelan. Mira qué días quedan libres y te paso presupuesto en 24 horas.",
     "boton": "Ver fechas libres y pedir presupuesto",
     "whatsapp": "Escribir por WhatsApp",
-    "whatsappMensaje": "Hola Marta, quiero consultar una fecha",
+    "whatsappMensaje": "Hola Marta, he visto tu web y me gustaría organizar un cumpleaños. ¿Me cuentas cómo funciona?",
     "nota1": "Una fecha.",
     "nota2": "Todos los detalles."
   },
@@ -217,7 +217,7 @@
     "enviar": "Enviar",
     "enviando": "Enviando…",
     "whatsapp": "¿Prefieres escribirme por WhatsApp?",
-    "whatsappMensaje": "Hola Marta, me interesa el {fecha}.",
+    "whatsappMensaje": "Hola Marta, he visto en tu web que el {fecha} está libre y me gustaría organizar un cumpleaños ese día.",
     "exito": {
       "antetitulo": "FECHA PENDIENTE",
       "titulo": "¡Recibido!",

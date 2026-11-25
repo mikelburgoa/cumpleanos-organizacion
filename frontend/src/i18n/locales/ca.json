@@ -140,7 +140,7 @@
     "texto": "Els dissabtes volen. Mira quins dies queden lliures i et passo pressupost en 24 hores.",
     "boton": "Veure dates lliures i demanar pressupost",
     "whatsapp": "Escriure per WhatsApp",
-    "whatsappMensaje": "Hola Marta, vull consultar una data",
+    "whatsappMensaje": "Hola Marta, he vist la teva web i m'agradaria organitzar un aniversari. Em contes com funciona?",
     "nota1": "Una data.",
     "nota2": "Tots els detalls."
   },
@@ -217,7 +217,7 @@
     "enviar": "Enviar",
     "enviando": "Enviant…",
     "whatsapp": "Prefereixes escriure'm per WhatsApp?",
-    "whatsappMensaje": "Hola Marta, m'interessa el {fecha}.",
+    "whatsappMensaje": "Hola Marta, he vist a la teva web que el {fecha} està lliure i m'agradaria organitzar-hi un aniversari.",
     "exito": {
       "antetitulo": "DATA PENDENT",
       "titulo": "Rebut!",

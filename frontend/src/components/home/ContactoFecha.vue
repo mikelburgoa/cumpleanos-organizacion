@@ -1,9 +1,11 @@
 <script setup>
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { enlaceWhatsapp } from '../../data/sitio'
 
 const { t } = useI18n()
-const whatsapp = enlaceWhatsapp()
+// Mensaje ya escrito en el idioma de la web (la familia solo tiene que darle a enviar)
+const whatsapp = computed(() => enlaceWhatsapp(t('contacto.whatsappMensaje')))
 </script>
 
 <template>
