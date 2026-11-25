@@ -11,12 +11,18 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
+import org.springframework.security.oauth2.core.OAuth2Error;
+import org.springframework.security.oauth2.core.OAuth2TokenValidator;
+import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 
+import com.cumples.backend.admin.AdminUsuarioRepository;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 
 /**
@@ -43,11 +49,23 @@ public class ConfiguracionJwt {
     }
 
     @Bean
-    JwtDecoder jwtDecoder(SecretKey claveJwt) {
+    JwtDecoder jwtDecoder(SecretKey claveJwt, AdminUsuarioRepository admins) {
         NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(claveJwt).macAlgorithm(MacAlgorithm.HS256).build();
-        // Además de firma y caducidad, comprobamos que el token lo emitimos nosotros
-        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(AuthService.EMISOR));
+        // Además de firma y caducidad: que lo emitimos nosotros, que la cuenta existe y que
+        // no se ha cambiado la contraseña después de emitirlo
+        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(
+                JwtValidators.createDefaultWithIssuer(AuthService.EMISOR), cuentaVigente(admins)));
         return decoder;
+    }
+
+    private static OAuth2TokenValidator<Jwt> cuentaVigente(AdminUsuarioRepository admins) {
+        OAuth2Error error = new OAuth2Error("invalid_token", "Sesión cerrada", null);
+        return jwt -> {
+            Long id;
+            try { id = Long.valueOf(jwt.getSubject()); } catch (RuntimeException e) { return OAuth2TokenValidatorResult.failure(error); }
+            boolean vale = admins.findById(id).map(a -> a.tokenVigente(jwt.getIssuedAt())).orElse(false);
+            return vale ? OAuth2TokenValidatorResult.success() : OAuth2TokenValidatorResult.failure(error);
+        };
     }
 
     /** BCrypt con coste 12: lento a propósito para que probar contraseñas sea caro. */

@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.cumples.backend.admin.AdminUsuario;
 import com.cumples.backend.admin.AdminUsuarioRepository;
+import com.cumples.backend.comun.PeticionInvalidaException;
 
 @Service
 public class AuthService {
@@ -70,6 +71,36 @@ public class AuthService {
         }
 
         admin.registrarAcceso(ahora);
+        log.info("Acceso correcto de la cuenta id {}", admin.getId());
+        return emitir(admin, ahora);
+    }
+
+    /**
+     * Cambia la contraseña. Pide la actual (por si alguien encuentra la sesión abierta) y cuenta
+     * los fallos para el bloqueo. Devuelve una sesión nueva: las anteriores dejan de valer.
+     */
+    @Transactional(noRollbackFor = PeticionInvalidaException.class)
+    public Sesion cambiarPassword(Long adminId, String actual, String nueva) {
+        Instant ahora = Instant.now(reloj);
+        AdminUsuario admin = admins.findById(adminId).orElseThrow(CredencialesInvalidasException::new);
+
+        if (admin.estaBloqueado(ahora)) throw new PeticionInvalidaException("cuenta_bloqueada");
+        if (actual == null || actual.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > ReglasPassword.BYTES_MAXIMOS
+                || !encoder.matches(actual, admin.getPasswordHash())) {
+            admin.registrarFallo(ahora);
+            log.warn("Contraseña actual incorrecta al intentar cambiarla (cuenta id {})", admin.getId());
+            throw new PeticionInvalidaException("password_actual_incorrecta");
+        }
+        String problema = ReglasPassword.problema(nueva);
+        if (problema != null) throw new PeticionInvalidaException(problema);
+        if (encoder.matches(nueva, admin.getPasswordHash())) throw new PeticionInvalidaException("password_igual");
+
+        admin.cambiarPassword(encoder.encode(nueva), ahora);
+        log.info("Contraseña cambiada (cuenta id {}); las sesiones anteriores quedan cerradas", admin.getId());
+        return emitir(admin, admin.getCredencialesCambiadasEn());
+    }
+
+    private Sesion emitir(AdminUsuario admin, Instant ahora) {
         Instant expira = ahora.plus(duracion);
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer(EMISOR)
@@ -81,7 +112,6 @@ public class AuthService {
                 .build();
         String token = jwtEncoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims))
                 .getTokenValue();
-        log.info("Acceso correcto de la cuenta id {}", admin.getId());
         return new Sesion(token, expira, admin.getNombre());
     }
 

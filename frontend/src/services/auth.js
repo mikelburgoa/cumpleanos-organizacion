@@ -21,6 +21,13 @@ export async function iniciarSesion(email, password) {
   return sesion
 }
 
+/** Cambia la contraseña y guarda la sesión nueva que devuelve el servidor (las anteriores dejan de valer). */
+export async function cambiarPassword(actual, nueva) {
+  const sesion = await adminApi('/cuenta/password', { method: 'POST', body: JSON.stringify({ actual, nueva }) })
+  sessionStorage.setItem(CLAVE, JSON.stringify(sesion))
+  return sesion
+}
+
 export function cerrarSesion() {
   try { sessionStorage.removeItem(CLAVE) } catch { /* nada */ }
 }

@@ -43,6 +43,10 @@ public class AdminUsuario {
     @Column(name = "creado_en", nullable = false)
     private Instant creadoEn;
 
+    /** Los tokens emitidos antes de este momento ya no valen (se guarda al segundo, como los tokens). */
+    @Column(name = "credenciales_cambiadas_en")
+    private Instant credencialesCambiadasEn;
+
     protected AdminUsuario() { }
 
     public AdminUsuario(String email, String nombre, String passwordHash, Instant ahora) {
@@ -70,9 +74,23 @@ public class AdminUsuario {
         ultimoAcceso = ahora;
     }
 
+    /** Nueva contraseña: desbloquea la cuenta e invalida las sesiones anteriores. */
+    public void cambiarPassword(String nuevoHash, Instant ahora) {
+        this.passwordHash = nuevoHash;
+        this.intentosFallidos = 0;
+        this.bloqueadoHasta = null;
+        this.credencialesCambiadasEn = ahora.truncatedTo(java.time.temporal.ChronoUnit.SECONDS);
+    }
+
+    /** ¿Sigue valiendo un token emitido en ese momento? */
+    public boolean tokenVigente(Instant emitidoEn) {
+        return credencialesCambiadasEn == null || (emitidoEn != null && !emitidoEn.isBefore(credencialesCambiadasEn));
+    }
+
     public Long getId() { return id; }
     public String getEmail() { return email; }
     public String getNombre() { return nombre; }
     public String getPasswordHash() { return passwordHash; }
     public Instant getUltimoAcceso() { return ultimoAcceso; }
+    public Instant getCredencialesCambiadasEn() { return credencialesCambiadasEn; }
 }

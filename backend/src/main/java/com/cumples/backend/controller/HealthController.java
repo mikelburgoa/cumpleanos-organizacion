@@ -17,6 +17,16 @@ public class HealthController {
         this.jdbc = jdbc;
     }
 
+    /**
+     * Para el monitor externo (UptimeRobot): mantiene despierto el backend en Render y avisa si
+     * se cae. NO toca la base de datos a propósito: si la consultáramos cada 5 minutos, Neon no
+     * podría "dormirse" nunca y gastaríamos las horas de cómputo del plan gratis.
+     */
+    @GetMapping("/ping")
+    public Map<String, String> ping() {
+        return Map.of("status", "ok");
+    }
+
     // Comprueba que el backend está vivo y que llega a la base de datos de Neon
     @GetMapping("/health")
     public Map<String, String> health() {

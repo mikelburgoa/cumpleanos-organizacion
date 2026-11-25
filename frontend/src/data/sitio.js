@@ -2,7 +2,7 @@
 // Todo lo que se muestra al público (pie, WhatsApp, privacidad, aviso legal) sale de aquí.
 
 export const CONTACTO = {
-  telefonoWhatsapp: '34600000000',
+  telefonoWhatsapp: '34622274783',
   email: 'hola@festesambmarta.com',
   instagram: 'https://instagram.com'
 }

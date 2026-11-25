@@ -23,7 +23,8 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
 
     private static final Map<String, String> RUTAS = Map.of(
             "/api/public/solicitudes", "solicitud",
-            "/api/auth/login", "login");
+            "/api/auth/login", "login",
+            "/api/admin/cuenta/password", "password");
 
     private final LimitadorPeticiones limitador;
     private final IpCliente ipCliente;

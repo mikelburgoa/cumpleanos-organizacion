@@ -16,6 +16,7 @@ const router = createRouter({
     { path: '/admin', name: 'admin', component: () => import('../views/admin/AdminPanelView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/opiniones', name: 'admin-opiniones', component: () => import('../views/admin/AdminOpinionesView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/fotos', name: 'admin-fotos', component: () => import('../views/admin/AdminFotosView.vue'), meta: { requiereAdmin: true } },
+    { path: '/admin/cuenta', name: 'admin-cuenta', component: () => import('../views/admin/AdminCuentaView.vue'), meta: { requiereAdmin: true } },
     // Cualquier otra ruta: página de error 404
     { path: '/:pathMatch(.*)*', name: 'no-encontrado', component: () => import('../views/NoEncontradoView.vue') }
   ],

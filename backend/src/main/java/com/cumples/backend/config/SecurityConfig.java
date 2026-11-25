@@ -46,7 +46,7 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 // Público
-                .requestMatchers("/api/health", "/error").permitAll()
+                .requestMatchers("/api/health", "/api/ping", "/error").permitAll()
                 .requestMatchers("/api/public/**").permitAll()
                 .requestMatchers("/api/auth/login").permitAll()
                 // Panel de la organizadora: token JWT obligatorio

@@ -24,6 +24,7 @@ function salir() {
         <RouterLink to="/admin" exact-active-class="activa">Solicitudes</RouterLink>
         <RouterLink to="/admin/opiniones" active-class="activa">Opiniones</RouterLink>
         <RouterLink to="/admin/fotos" active-class="activa">Fotos</RouterLink>
+        <RouterLink to="/admin/cuenta" active-class="activa">Mi cuenta</RouterLink>
       </nav>
       <div class="panel-acciones">
         <RouterLink to="/" target="_blank" rel="noopener noreferrer">Ver web ↗</RouterLink>
