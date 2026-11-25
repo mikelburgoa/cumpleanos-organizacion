@@ -26,7 +26,8 @@
 .login input { min-height: 46px; padding: 10px 12px; border: 1px solid rgba(11,46,79,.25); border-radius: 3px; font: 15px 'Onest', sans-serif; color: var(--navy); background: #fff; }
 .login input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,127,134,.15); }
 .login button { margin-top: 14px; min-height: 50px; border: 0; border-radius: 3px; background: var(--yellow); color: var(--night); font: 700 14px 'Onest', sans-serif; cursor: pointer; }
-.login button:disabled { opacity: .7; cursor: wait; }
+.login button:disabled { opacity: .55; cursor: not-allowed; }
+.login button[aria-busy="true"] { cursor: wait; }
 .login button:focus-visible, .login-volver:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .login-error { margin: 6px 0 0; padding: 10px 12px; background: #f8deda; color: #84251a; font-size: 13px; line-height: 1.5; border-radius: 3px; }
 .login-volver { align-self: center; margin-top: 10px; font-size: 13px; color: var(--muted); }

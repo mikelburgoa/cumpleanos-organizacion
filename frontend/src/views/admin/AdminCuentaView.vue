@@ -18,7 +18,12 @@ const avisoError = ref(false)
 const bytes = (s) => new TextEncoder().encode(s).length
 // Comprobaciones en vivo (el servidor vuelve a comprobarlo todo)
 const requisitos = computed(() => [
-  { ok: campos.nueva.length >= MINIMO, texto: `Al menos ${MINIMO} caracteres` },
+  {
+    ok: campos.nueva.length >= MINIMO,
+    texto: campos.nueva.length >= MINIMO || campos.nueva.length === 0
+      ? `Al menos ${MINIMO} caracteres`
+      : `Al menos ${MINIMO} caracteres (te ${MINIMO - campos.nueva.length === 1 ? 'falta 1' : `faltan ${MINIMO - campos.nueva.length}`})`
+  },
   { ok: campos.nueva.length > 0 && bytes(campos.nueva) <= 72, texto: 'No demasiado larga (máximo unos 70 caracteres)' },
   { ok: campos.nueva.length > 0 && campos.nueva === campos.nueva.trim(), texto: 'Sin espacios al principio ni al final' },
   { ok: campos.repetida.length > 0 && campos.nueva === campos.repetida, texto: 'Las dos nuevas coinciden' }
@@ -93,7 +98,7 @@ async function guardar() {
           <label class="ver"><input v-model="verPassword" type="checkbox" /> Mostrar contraseñas</label>
 
           <ul id="pw-requisitos" class="requisitos" aria-live="polite">
-            <li v-for="r in requisitos" :key="r.texto" :class="{ ok: r.ok }">
+            <li v-for="(r, i) in requisitos" :key="i" :class="{ ok: r.ok }">
               <span aria-hidden="true">{{ r.ok ? '✓' : '○' }}</span> {{ r.texto }}<span class="sr-only">{{ r.ok ? ' (cumplido)' : ' (pendiente)' }}</span>
             </li>
           </ul>

@@ -48,7 +48,7 @@ async function entrar() {
       <label for="login-password">Contraseña</label>
       <input id="login-password" v-model="password" type="password" autocomplete="current-password" maxlength="72" required />
       <p v-if="error" class="login-error" role="alert">{{ error }}</p>
-      <button type="submit" :disabled="enviando">{{ enviando ? 'Entrando…' : 'Entrar' }}</button>
+      <button type="submit" :aria-busy="enviando" :disabled="enviando">{{ enviando ? 'Entrando…' : 'Entrar' }}</button>
       <RouterLink to="/admin/recuperar" class="login-volver">¿Has olvidado la contraseña?</RouterLink>
       <RouterLink to="/" class="login-volver">← Volver a la web</RouterLink>
     </form>

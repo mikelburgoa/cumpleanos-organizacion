@@ -23,7 +23,12 @@ onMounted(() => {
 
 const bytes = (s) => new TextEncoder().encode(s).length
 const requisitos = computed(() => [
-  { ok: campos.nueva.length >= MINIMO, texto: `Al menos ${MINIMO} caracteres` },
+  {
+    ok: campos.nueva.length >= MINIMO,
+    texto: campos.nueva.length >= MINIMO || campos.nueva.length === 0
+      ? `Al menos ${MINIMO} caracteres`
+      : `Al menos ${MINIMO} caracteres (te ${MINIMO - campos.nueva.length === 1 ? 'falta 1' : `faltan ${MINIMO - campos.nueva.length}`})`
+  },
   { ok: campos.nueva.length > 0 && bytes(campos.nueva) <= 72, texto: 'No demasiado larga (máximo unos 70 caracteres)' },
   { ok: campos.nueva.length > 0 && campos.nueva === campos.nueva.trim(), texto: 'Sin espacios al principio ni al final' },
   { ok: campos.repetida.length > 0 && campos.nueva === campos.repetida, texto: 'Las dos coinciden' }
@@ -81,10 +86,10 @@ async function guardar() {
         <input id="res-repetida" v-model="campos.repetida" :type="ver ? 'text' : 'password'" autocomplete="new-password" maxlength="200" />
         <label class="login-ver"><input v-model="ver" type="checkbox" /> Mostrar contraseñas</label>
         <ul id="res-requisitos" class="login-requisitos" aria-live="polite">
-          <li v-for="r in requisitos" :key="r.texto" :class="{ ok: r.ok }">{{ r.ok ? '✓' : '○' }} {{ r.texto }}</li>
+          <li v-for="(r, i) in requisitos" :key="i" :class="{ ok: r.ok }">{{ r.ok ? '✓' : '○' }} {{ r.texto }}</li>
         </ul>
         <p v-if="error" class="login-error" role="alert">{{ error }}</p>
-        <button type="submit" :disabled="!valida || enviando">{{ enviando ? 'Guardando…' : 'Guardar contraseña' }}</button>
+        <button type="submit" :aria-busy="enviando" :disabled="!valida || enviando">{{ enviando ? 'Guardando…' : 'Guardar contraseña' }}</button>
       </form>
 
       <RouterLink to="/admin/login" class="login-volver">← Volver a entrar</RouterLink>

@@ -39,7 +39,7 @@ async function pedir() {
           <label for="rec-email">Email</label>
           <input id="rec-email" v-model="email" type="email" autocomplete="username" maxlength="254" required />
           <p v-if="error" class="login-error" role="alert">{{ error }}</p>
-          <button type="submit" :disabled="enviando">{{ enviando ? 'Enviando…' : 'Enviar el enlace' }}</button>
+          <button type="submit" :aria-busy="enviando" :disabled="enviando">{{ enviando ? 'Enviando…' : 'Enviar el enlace' }}</button>
         </form>
       </template>
 
