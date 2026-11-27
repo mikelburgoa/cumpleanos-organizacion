@@ -179,7 +179,7 @@ onMounted(cargar)
 
       <section aria-labelledby="titulo-galeria">
         <h2 id="titulo-galeria" class="sr-only">Galería</h2>
-        <p v-if="!fotos.length" class="bloque vacio">Aún no hay fotos.</p>
+        <div v-if="!fotos.length" class="bloque"><p class="vacio sin-margen">Aún no hay fotos.</p></div>
         <ul v-else class="rejilla">
           <li v-for="(f, i) in fotos" :key="f.id" :class="['foto', { oculta: !f.visible }]">
             <div class="foto-imagen">
@@ -225,6 +225,7 @@ onMounted(cargar)
 </template>
 
 <style scoped>
+.sin-margen { margin: 0; padding: 0; }
 .aviso-config { color: #84251a; background: #f8deda; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .subir { padding: 20px; }

@@ -170,8 +170,8 @@ onMounted(cargar)
     </div>
 
     <p v-if="cargando" class="vacio">Cargando…</p>
-    <div v-else-if="!visibles.length" class="bloque vacio">
-      {{ busqueda ? 'Ninguna solicitud coincide con la búsqueda.' : 'No hay solicitudes en este estado.' }}
+    <div v-else-if="!visibles.length" class="bloque">
+      <p class="vacio sin-margen">{{ busqueda ? 'Ninguna solicitud coincide con la búsqueda.' : 'No hay solicitudes en este estado.' }}</p>
     </div>
 
     <div v-else class="zona">
@@ -245,6 +245,7 @@ onMounted(cargar)
 </template>
 
 <style scoped>
+.sin-margen { margin: 0; padding: 0; }
 .buscar { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; flex: 0 1 300px; }
 .buscar input { min-height: 44px; padding: 0 12px; border: 1px solid rgba(11,46,79,.22); border-radius: 3px; font: 15px 'Onest', sans-serif; color: var(--navy); background: #fff; }
 
