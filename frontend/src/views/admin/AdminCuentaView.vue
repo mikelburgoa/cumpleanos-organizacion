@@ -1,7 +1,7 @@
 <script setup>
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { cambiarPassword } from '../../services/auth'
+import { cambiarPassword, adminApi } from '../../services/auth'
 import AdminMarco from '../../components/admin/AdminMarco.vue'
 import { useNoIndexar } from './noIndexar'
 
@@ -16,6 +16,42 @@ const aviso = ref('')
 const avisoError = ref(false)
 
 const bytes = (s) => new TextEncoder().encode(s).length
+
+// ---------- Actividad reciente (registro de auditoría) ----------
+const actividad = ref([])
+const cargandoActividad = ref(true)
+const verTodo = ref(false)
+const ACCIONES = {
+  ACCESO: 'Inicio de sesión',
+  ACCESO_FALLIDO: 'Intento de acceso fallido',
+  DISPOSITIVO_NUEVO: 'Entrada desde un navegador nuevo',
+  PASSWORD_CAMBIADA: 'Contraseña cambiada',
+  PASSWORD_ACTUAL_INCORRECTA: 'Cambio de contraseña con la actual incorrecta',
+  RECUPERACION_PEDIDA: 'Enlace de recuperación pedido',
+  PASSWORD_RESTABLECIDA: 'Contraseña restablecida por email',
+  SOLICITUD_ESTADO: 'Estado de solicitud cambiado',
+  SOLICITUD_NOTAS: 'Notas de solicitud guardadas',
+  SOLICITUD_ELIMINADA: 'Solicitud eliminada',
+  OPINION_PEDIDA: 'Opinión pedida',
+  OPINION_MODERADA: 'Opinión publicada o retirada',
+  OPINION_ELIMINADA: 'Opinión eliminada',
+  FOTO_SUBIDA: 'Foto subida',
+  FOTO_EDITADA: 'Foto editada',
+  FOTO_ELIMINADA: 'Foto eliminada',
+  DIA_BLOQUEADO: 'Día bloqueado',
+  DIA_LIBERADO: 'Día liberado',
+  PRECIOS_CAMBIADOS: 'Precios cambiados',
+  FAQ_CAMBIADAS: 'Preguntas frecuentes cambiadas'
+}
+// Las que conviene mirar con lupa ante un posible acceso indebido
+const ALERTA = new Set(['ACCESO_FALLIDO', 'DISPOSITIVO_NUEVO', 'PASSWORD_ACTUAL_INCORRECTA', 'RECUPERACION_PEDIDA', 'PASSWORD_RESTABLECIDA'])
+const momento = (i) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(i))
+const visibleActividad = computed(() => (verTodo.value ? actividad.value : actividad.value.slice(0, 15)))
+onMounted(async () => {
+  try { actividad.value = await adminApi('/actividad?limite=200') } catch (e) {
+    if (e.status === 401) router.replace({ path: '/admin/login', query: { volver: '/admin/cuenta' } })
+  } finally { cargandoActividad.value = false }
+})
 // Comprobaciones en vivo (el servidor vuelve a comprobarlo todo)
 const requisitos = computed(() => [
   {
@@ -107,11 +143,39 @@ async function guardar() {
         </form>
       </section>
 
+      <section class="bloque" aria-labelledby="titulo-actividad">
+        <h2 id="titulo-actividad">Actividad reciente</h2>
+        <p class="ayuda">Todo lo que se hace en el panel, con la hora y la IP. Si ves un acceso o un cambio que no reconoces, cambia la contraseña. Se guarda 12 meses.</p>
+        <p v-if="cargandoActividad" class="vacio">Cargando…</p>
+        <p v-else-if="!actividad.length" class="vacio">Aún no hay actividad registrada.</p>
+        <div v-else class="tabla-envoltorio">
+          <table class="actividad">
+            <thead><tr><th scope="col">Cuándo</th><th scope="col">Qué</th><th scope="col">Detalle</th><th scope="col">IP</th></tr></thead>
+            <tbody>
+              <tr v-for="a in visibleActividad" :key="a.id" :class="{ alerta: ALERTA.has(a.accion) }">
+                <td class="cuando">{{ momento(a.momento) }}</td>
+                <td>{{ ACCIONES[a.accion] ?? a.accion }}</td>
+                <td>{{ a.detalle }}</td>
+                <td class="ip">{{ a.ip }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button v-if="actividad.length > 15 && !verTodo" type="button" class="boton-sec ver-todo" @click="verTodo = true">Ver todo ({{ actividad.length }})</button>
+      </section>
     </div>
   </AdminMarco>
 </template>
 
 <style scoped>
+.tabla-envoltorio { overflow-x: auto; }
+.actividad { width: 100%; border-collapse: collapse; font-size: 13px; }
+.actividad th { text-align: left; padding: 8px 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid rgba(11,46,79,.12); }
+.actividad td { padding: 9px 10px; border-bottom: 1px solid rgba(11,46,79,.06); vertical-align: top; }
+.actividad .cuando, .actividad .ip { white-space: nowrap; color: var(--muted); }
+.actividad .ip { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.actividad tr.alerta td:nth-child(2) { color: #84251a; font-weight: 600; }
+.ver-todo { margin-top: 12px; }
 .formulario { display: flex; flex-direction: column; gap: 14px; max-width: 420px; }
 .ver { display: flex; gap: 8px; align-items: center; font-size: 13px; cursor: pointer; }
 .requisitos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: #5d7485; }

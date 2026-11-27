@@ -61,6 +61,36 @@ public class AvisosCuenta {
         email.enviar(ev.email(), "Tu contraseña se ha cambiado", texto, html);
     }
 
+    private static final java.time.format.DateTimeFormatter MOMENTO =
+            java.time.format.DateTimeFormatter.ofPattern("EEEE d 'de' MMMM 'a las' HH:mm", java.util.Locale.of("es", "ES"))
+                    .withZone(java.time.ZoneId.of("Europe/Madrid"));
+
+    @Async
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    public void entradaNueva(Dispositivos.EntradaNueva ev) {
+        String cuando = MOMENTO.format(ev.momento());
+        String ip = ev.ip() == null ? "desconocida" : ev.ip();
+        String texto = """
+                Hola %s,
+
+                Se ha entrado en el panel de Festes Illes desde un navegador que no conocíamos:
+
+                Cuándo: %s
+                Navegador: %s
+                IP: %s
+
+                Si has sido tú (otro ordenador, otro navegador o has borrado los datos del navegador), no tienes que hacer nada.
+                Si NO has sido tú, cambia la contraseña ya desde «Mi cuenta» (eso cierra todas las sesiones abiertas).
+
+                Panel: %s
+                """.formatted(ev.nombre(), cuando, ev.navegador(), ip, urlPanel);
+        String html = plantilla("AVISO DE SEGURIDAD", "Nuevo inicio de sesión",
+                "Se ha entrado en tu panel el " + cuando + " desde " + ev.navegador() + " (IP " + ip + ").",
+                urlPanel, "Ir al panel",
+                "Si has sido tú, no tienes que hacer nada. Si NO has sido tú, cambia la contraseña ya desde «Mi cuenta»: se cerrarán todas las sesiones abiertas.");
+        email.enviar(ev.email(), "Nuevo inicio de sesión en tu panel", texto, html);
+    }
+
     private static String plantilla(String antetitulo, String titulo, String texto, String url, String boton, String nota) {
         return """
                 <div style="font-family:Arial,sans-serif;color:#0B2E4F;max-width:520px">

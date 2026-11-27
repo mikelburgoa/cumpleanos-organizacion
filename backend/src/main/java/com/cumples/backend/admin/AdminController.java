@@ -35,10 +35,13 @@ public class AdminController {
     private final GestionDiasService dias;
 
     private final com.cumples.backend.calendario.FestivosService festivos;
+    private final com.cumples.backend.auditoria.RegistroActividad registro;
 
     public AdminController(GestionSolicitudesService solicitudes, GestionDiasService dias,
-                           com.cumples.backend.calendario.FestivosService festivos) {
+                           com.cumples.backend.calendario.FestivosService festivos,
+                           com.cumples.backend.auditoria.RegistroActividad registro) {
         this.festivos = festivos;
+        this.registro = registro;
         this.solicitudes = solicitudes;
         this.dias = dias;
     }
@@ -65,19 +68,24 @@ public class AdminController {
     @PatchMapping("/solicitudes/{id}/estado")
     public GestionSolicitudesService.SolicitudDto cambiarEstado(@PathVariable Long id, @Valid @RequestBody CambioEstado cambio,
                                                                @AuthenticationPrincipal Jwt jwt) {
-        return solicitudes.cambiarEstado(id, cambio.estado(), jwt.getSubject());
+        var r = solicitudes.cambiarEstado(id, cambio.estado(), jwt.getSubject());
+        registro.registrar(jwt, "SOLICITUD_ESTADO", "Solicitud #" + id + " → " + cambio.estado());
+        return r;
     }
 
     @PutMapping("/solicitudes/{id}/notas")
     public GestionSolicitudesService.SolicitudDto cambiarNotas(@PathVariable Long id, @Valid @RequestBody Notas n,
                                                                @AuthenticationPrincipal Jwt jwt) {
-        return solicitudes.cambiarNotas(id, n.notas(), jwt.getSubject());
+        var r = solicitudes.cambiarNotas(id, n.notas(), jwt.getSubject());
+        registro.registrar(jwt, "SOLICITUD_NOTAS", "Solicitud #" + id);
+        return r;
     }
 
     @DeleteMapping("/solicitudes/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         solicitudes.eliminar(id, jwt.getSubject());
+        registro.registrar(jwt, "SOLICITUD_ELIMINADA", "Solicitud #" + id);
     }
 
     // ---------- Días bloqueados ----------
@@ -98,7 +106,9 @@ public class AdminController {
     @PostMapping("/dias-bloqueados")
     @ResponseStatus(HttpStatus.CREATED)
     public GestionDiasService.DiaDto bloquear(@Valid @RequestBody NuevoBloqueo b, @AuthenticationPrincipal Jwt jwt) {
-        return dias.bloquear(b.fecha(), b.motivo(), jwt.getSubject());
+        var r = dias.bloquear(b.fecha(), b.motivo(), jwt.getSubject());
+        registro.registrar(jwt, "DIA_BLOQUEADO", b.fecha().toString());
+        return r;
     }
 
     @DeleteMapping("/dias-bloqueados/{fecha}")
@@ -106,6 +116,7 @@ public class AdminController {
     public void desbloquear(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha,
                             @AuthenticationPrincipal Jwt jwt) {
         dias.desbloquear(fecha, jwt.getSubject());
+        registro.registrar(jwt, "DIA_LIBERADO", fecha.toString());
     }
 
     public record CambioEstado(@NotNull EstadoSolicitud estado) { }

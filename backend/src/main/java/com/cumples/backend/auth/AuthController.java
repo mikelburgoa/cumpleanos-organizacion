@@ -15,15 +15,34 @@ public class AuthController {
 
     private final AuthService auth;
     private final RecuperacionService recuperacion;
+    private final Dispositivos dispositivos;
+    private final com.cumples.backend.auditoria.RegistroActividad registro;
+    private final com.cumples.backend.comun.IpCliente ipCliente;
 
-    public AuthController(AuthService auth, RecuperacionService recuperacion) {
+    public AuthController(AuthService auth, RecuperacionService recuperacion, Dispositivos dispositivos,
+                          com.cumples.backend.auditoria.RegistroActividad registro, com.cumples.backend.comun.IpCliente ipCliente) {
         this.auth = auth;
         this.recuperacion = recuperacion;
+        this.dispositivos = dispositivos;
+        this.registro = registro;
+        this.ipCliente = ipCliente;
     }
 
     @PostMapping("/login")
-    public AuthService.Sesion login(@Valid @RequestBody Credenciales c) {
-        return auth.login(c.email(), c.password());
+    public AuthService.Sesion login(@Valid @RequestBody Credenciales c, jakarta.servlet.http.HttpServletRequest req) {
+        AuthService.Acceso acceso;
+        try {
+            acceso = auth.login(c.email(), c.password());
+        } catch (CredencialesInvalidasException e) {
+            registro.registrar((Long) null, "ACCESO_FALLIDO", null); // no guardamos el email probado
+            throw e;
+        }
+        registro.registrar(acceso.adminId(), "ACCESO", null);
+        String userAgent = req.getHeader("User-Agent");
+        if (dispositivos.comprobar(acceso, c.dispositivo(), userAgent, ipCliente.de(req))) {
+            registro.registrar(acceso.adminId(), "DISPOSITIVO_NUEVO", Dispositivos.describir(userAgent));
+        }
+        return acceso.sesion();
     }
 
     /** Siempre la misma respuesta, exista o no el email. */
@@ -31,13 +50,15 @@ public class AuthController {
     @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.ACCEPTED)
     public java.util.Map<String, String> recuperar(@Valid @RequestBody Recuperar r) {
         recuperacion.solicitar(r.email());
+        registro.registrar((Long) null, "RECUPERACION_PEDIDA", null);
         return java.util.Map.of("estado", "enviado_si_existe");
     }
 
     @PostMapping("/restablecer")
     @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
     public void restablecer(@Valid @RequestBody Restablecer r) {
-        recuperacion.restablecer(r.token(), r.nueva());
+        Long adminId = recuperacion.restablecer(r.token(), r.nueva());
+        registro.registrar(adminId, "PASSWORD_RESTABLECIDA", null);
     }
 
     public record Recuperar(@NotBlank @Size(max = 254) String email) { }
@@ -45,6 +66,8 @@ public class AuthController {
     public record Restablecer(@NotBlank @Size(max = 100) String token, @NotBlank @Size(max = 200) String nueva) { }
 
     /** Límites de longitud: BCrypt solo admite 72 bytes y así nadie manda textos enormes. */
+    /** dispositivo: identificador aleatorio del navegador (opcional), para avisar de entradas desde uno nuevo. */
     public record Credenciales(@NotBlank @Size(max = 254) String email,
-                               @NotBlank @Size(max = 72) String password) { }
+                               @NotBlank @Size(max = 72) String password,
+                               @Size(max = 100) String dispositivo) { }
 }

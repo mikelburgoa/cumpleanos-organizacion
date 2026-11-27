@@ -51,7 +51,7 @@ public class AuthService {
 
     /** Devuelve el token o lanza CredencialesInvalidasException. Mismo error para todo caso de fallo. */
     @Transactional(noRollbackFor = CredencialesInvalidasException.class)
-    public Sesion login(String email, String password) {
+    public Acceso login(String email, String password) {
         Instant ahora = Instant.now(reloj);
         AdminUsuario admin = admins.findByEmailIgnoreCase(email == null ? "" : email.strip()).orElse(null);
 
@@ -74,7 +74,7 @@ public class AuthService {
 
         admin.registrarAcceso(ahora);
         log.info("Acceso correcto de la cuenta id {}", admin.getId());
-        return emitir(admin, ahora);
+        return new Acceso(emitir(admin, ahora), admin.getId(), admin.getEmail(), admin.getNombre());
     }
 
     /**
@@ -119,4 +119,7 @@ public class AuthService {
     }
 
     public record Sesion(String token, Instant expiraEn, String nombre) { }
+
+    /** Resultado interno del login: la sesión (lo único que se envía al navegador) y quién ha entrado. */
+    public record Acceso(Sesion sesion, Long adminId, String email, String nombre) { }
 }

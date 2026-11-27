@@ -241,7 +241,19 @@
     "obligatorios": "Campos obligatorios",
     "despertando": "Despertando el servidor… La primera visita puede tardar hasta un minuto.",
     "cerrado": "Cerrado",
-    "festivo": "Festivo"
+    "festivo": "Festivo",
+    "estimacion": {
+      "ninos": "¿Cuántos niños, más o menos?",
+      "ninosAyuda": "Opcional. Sirve para calcular el precio orientativo.",
+      "extras": "Extras",
+      "titulo": "Precio orientativo",
+      "desde": "desde {precio} €",
+      "nota": "Es orientativo: el precio final te lo confirmo al hablarlo.",
+      "sinPrecio": "Para esta franja te paso el precio personalmente.",
+      "resumen": "Niños: {ninos} · Extras: {extras} · Precio orientativo: desde {precio} €",
+      "ninguno": "ninguno",
+      "elige": "Elige una franja para ver el precio orientativo."
+    }
   },
   "privacidad": {
     "tituloPagina": "Política de privacidad | Festes Illes",
@@ -359,5 +371,10 @@
     "privacidad": "Cómo se tratan los datos que compartes al pedir presupuesto en Festes Illes.",
     "avisoLegal": "Información legal de Festes Illes, cumpleaños infantiles en Menorca.",
     "noEncontrado": "Esta página no existe. Vuelve al inicio de Festes Illes."
+  },
+  "faq": {
+    "antetitulo": "PREGUNTAS FRECUENTES",
+    "titulo": "Lo que más me preguntáis",
+    "texto": "¿No encuentras tu duda? Escríbeme y te respondo en menos de 24 horas."
   }
 }

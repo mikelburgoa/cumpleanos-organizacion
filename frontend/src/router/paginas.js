@@ -20,6 +20,7 @@ export const ANCLAS = {
   sobreMi: { es: 'sobre-mi', ca: 'sobre-mi' },
   tuFiesta: { es: 'tu-fiesta', ca: 'la-teva-festa' },
   opiniones: { es: 'opiniones', ca: 'opinions' },
+  preguntas: { es: 'preguntas', ca: 'preguntes' },
   contacto: { es: 'contacto', ca: 'contacte' }
 }
 

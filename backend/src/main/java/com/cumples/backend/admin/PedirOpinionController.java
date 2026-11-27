@@ -16,15 +16,19 @@ import jakarta.validation.constraints.NotNull;
 public class PedirOpinionController {
 
     private final PedirOpinionService servicio;
+    private final com.cumples.backend.auditoria.RegistroActividad registro;
 
-    public PedirOpinionController(PedirOpinionService servicio) {
+    public PedirOpinionController(PedirOpinionService servicio, com.cumples.backend.auditoria.RegistroActividad registro) {
         this.servicio = servicio;
+        this.registro = registro;
     }
 
     @PostMapping("/{id}/pedir-opinion")
     public PedirOpinionService.Resultado pedir(@PathVariable Long id, @Valid @RequestBody Peticion p,
                                                @AuthenticationPrincipal Jwt jwt) {
-        return servicio.pedir(id, p.canal(), jwt.getSubject());
+        var r = servicio.pedir(id, p.canal(), jwt.getSubject());
+        registro.registrar(jwt, "OPINION_PEDIDA", "Solicitud #" + id + " por " + p.canal());
+        return r;
     }
 
     public record Peticion(@NotNull PedirOpinionService.Canal canal) { }

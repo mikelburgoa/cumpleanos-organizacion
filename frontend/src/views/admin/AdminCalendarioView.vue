@@ -2,6 +2,7 @@
 import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { adminApi } from '../../services/auth'
 import AdminMarco from '../../components/admin/AdminMarco.vue'
+import { descargarIcs } from '../../services/calendarioIcs'
 import { useNoIndexar } from './noIndexar'
 import { FRANJAS, ESTADOS, isoDe, hoyIso, fechaLarga, fechaSinAnio, useAvisos } from './utilidades'
 
@@ -119,6 +120,13 @@ async function liberar(fecha) {
   } catch (e) { await manejar(e, 'No se ha podido liberar el día.', CODIGOS) }
 }
 
+// Exportar: las fiestas confirmadas de hoy en adelante, para importarlas en Google Calendar o el móvil
+const confirmadas = computed(() => solicitudes.value.filter((s) => s.estado === 'CONFIRMADA' && s.fecha >= hoy))
+function exportar() {
+  descargarIcs(confirmadas.value)
+  mostrar(`Descargado el archivo con ${confirmadas.value.length} ${confirmadas.value.length === 1 ? 'fiesta' : 'fiestas'}. Ábrelo o impórtalo en Google Calendar (Configuración → Importar).`)
+}
+
 onMounted(cargar)
 </script>
 
@@ -129,6 +137,7 @@ onMounted(cargar)
         <button type="button" class="boton-sec" aria-label="Mes anterior" @click="moverMes(-1)">←</button>
         <button type="button" class="boton-sec" @click="irAHoy">Hoy</button>
         <button type="button" class="boton-sec" aria-label="Mes siguiente" @click="moverMes(1)">→</button>
+        <button type="button" class="boton-sec" :disabled="!confirmadas.length" :title="confirmadas.length ? '' : 'No hay fiestas confirmadas próximas'" @click="exportar">Exportar fiestas (.ics)</button>
       </div>
     </template>
 
@@ -209,8 +218,9 @@ onMounted(cargar)
 </template>
 
 <style scoped>
-.navegar { display: flex; gap: 8px; }
+.navegar { display: flex; gap: 8px; flex-wrap: wrap; }
 .navegar .boton-sec { min-width: 44px; min-height: 44px; font-size: 15px; }
+.navegar .boton-sec:disabled { opacity: .5; cursor: not-allowed; }
 .zona { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 24px; align-items: start; }
 .mes { padding: 16px; overflow-x: auto; }
 .rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; min-width: 520px; }

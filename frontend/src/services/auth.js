@@ -15,8 +15,22 @@ export function sesionActual() {
   return s
 }
 
+/**
+ * Identificador aleatorio de este navegador (no dice nada de ti). El servidor guarda su hash y,
+ * si alguien entra desde un navegador que no lo tiene, te avisa por email.
+ */
+function idDispositivo() {
+  try {
+    let id = localStorage.getItem('dispositivoPanel')
+    if (!id) { id = crypto.randomUUID(); localStorage.setItem('dispositivoPanel', id) }
+    return id
+  } catch {
+    return null // modo privado o almacenamiento bloqueado: el servidor usará el navegador como pista
+  }
+}
+
 export async function iniciarSesion(email, password) {
-  const sesion = await api('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+  const sesion = await api('/auth/login', { method: 'POST', body: JSON.stringify({ email, password, dispositivo: idDispositivo() }) })
   sessionStorage.setItem(CLAVE, JSON.stringify(sesion))
   return sesion
 }

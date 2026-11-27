@@ -6,6 +6,7 @@ import estilos from '../assets/reserva.module.css'
 import CabeceraSitio from '../components/layout/CabeceraSitio.vue'
 import PiePagina from '../components/layout/PiePagina.vue'
 import { obtenerDisponibilidad, enviarSolicitud, CAMPO_FORMULARIO } from '../services/reservas'
+import { obtenerPrecios } from '../services/contenido'
 import { leerPendiente, guardarPendiente } from '../services/pendiente'
 import { enlaceWhatsapp } from '../data/sitio'
 
@@ -141,7 +142,31 @@ const exito = ref(false)
 const enviando = ref(false)
 const errorGeneral = ref('')
 const errores = reactive({})
-const form = reactive({ franja: '', descripcion: '', nombre: '', contacto: '', privacidad: false, web: '' })
+const form = reactive({ franja: '', descripcion: '', nombre: '', contacto: '', privacidad: false, web: '', ninos: '', extras: [] })
+
+// ---------- Precio orientativo (solo si la organizadora ha publicado precios en el panel) ----------
+const precios = ref(null)
+onMounted(async () => {
+  try { const p = await obtenerPrecios(); precios.value = p.publicados ? p : null } catch { precios.value = null }
+})
+const BASE_FRANJA = { manana: 'manana', tarde: 'tarde', completo: 'diaCompleto' }
+const nombreExtra = (e) => (locale.value === 'ca' ? e.nombreCa : e.nombreEs)
+const estimacion = computed(() => {
+  const p = precios.value
+  if (!p || !form.franja) return null
+  const base = p[BASE_FRANJA[form.franja]]
+  if (base === null || base === undefined) return { sinPrecio: true }
+  const ninos = Math.max(0, Math.min(200, Number(form.ninos) || 0))
+  const extras = form.extras.reduce((t, i) => t + (p.extras[i]?.precio ?? 0), 0)
+  return { total: base + Math.max(0, ninos - p.ninosIncluidos) * p.porNino + extras }
+})
+// Con precios publicados se reserva sitio en el mensaje para el resumen (el servidor admite 1200 caracteres)
+const maxDescripcion = computed(() => (precios.value ? 1000 : 1200))
+function resumenPresupuesto() {
+  if (!estimacion.value?.total && estimacion.value?.total !== 0) return ''
+  const extras = form.extras.map((i) => nombreExtra(precios.value.extras[i])).join(', ') || t('reserva.estimacion.ninguno')
+  return '\n\n— ' + t('reserva.estimacion.resumen', { ninos: Number(form.ninos) || '?', extras, precio: estimacion.value.total })
+}
 
 const franjas = ['manana', 'tarde', 'completo']
 const whatsappDia = computed(() =>
@@ -155,7 +180,7 @@ function limpiarErrores() { Object.keys(errores).forEach((k) => delete errores[k
 function abrir(dia, evento) {
   disparador = evento.currentTarget
   fechaElegida.value = dia.iso
-  Object.assign(form, { franja: '', descripcion: '', nombre: '', contacto: '', privacidad: false, web: '' })
+  Object.assign(form, { franja: '', descripcion: '', nombre: '', contacto: '', privacidad: false, web: '', ninos: '', extras: [] })
   limpiarErrores()
   errorGeneral.value = ''
   exito.value = dia.pendiente
@@ -185,7 +210,7 @@ function validar() {
   const nombre = form.nombre.trim().length
 
   if (!form.franja) errores.franja = t('reserva.errores.franja')
-  if (descripcion < 8 || descripcion > 1200) errores.descripcion = t('reserva.errores.descripcion')
+  if (descripcion < 8 || descripcion > maxDescripcion.value) errores.descripcion = t('reserva.errores.descripcion')
   if (nombre < 2 || nombre > 100) errores.nombre = t('reserva.errores.nombre')
   if (!c || !(c.includes('@') ? emailOk : telefonoOk)) errores.contacto = t('reserva.errores.contacto')
   if (!form.privacidad) errores.privacidad = t('reserva.errores.privacidad')
@@ -204,7 +229,7 @@ async function enviar() {
 
   enviando.value = true
   try {
-    await enviarSolicitud({ fecha: fechaElegida.value, ...form, idioma: locale.value })
+    await enviarSolicitud({ fecha: fechaElegida.value, ...form, descripcion: form.descripcion.trim() + resumenPresupuesto(), idioma: locale.value })
     fechaPendiente.value = fechaElegida.value
     guardarPendiente(fechaElegida.value)
     exito.value = true
@@ -341,6 +366,28 @@ const { enlace } = useEnlaces()
             <p v-if="errores.franja" id="error-franja" :class="estilos.error" role="alert">{{ errores.franja }}</p>
           </fieldset>
 
+          <div v-if="precios" :class="estilos.estimacion">
+            <div :class="estilos.estimacionCampos">
+              <div :class="estilos.field">
+                <label :class="estilos.fieldLabel" for="campo-ninos">{{ t('reserva.estimacion.ninos') }}</label>
+                <input id="campo-ninos" v-model="form.ninos" :class="estilos.input" type="number" min="1" max="200" inputmode="numeric" aria-describedby="ayuda-ninos" />
+                <p id="ayuda-ninos" :class="estilos.helper">{{ t('reserva.estimacion.ninosAyuda') }}</p>
+              </div>
+              <fieldset v-if="precios.extras.length" :class="estilos.extrasCampo">
+                <legend :class="estilos.fieldLabel">{{ t('reserva.estimacion.extras') }}</legend>
+                <label v-for="(e, i) in precios.extras" :key="i" :class="estilos.extraOpcion">
+                  <input v-model="form.extras" type="checkbox" :value="i" /> {{ nombreExtra(e) }} <span>+{{ e.precio }} €</span>
+                </label>
+              </fieldset>
+            </div>
+            <p :class="estilos.estimacionTotal" aria-live="polite">
+              <template v-if="!estimacion">{{ t('reserva.estimacion.elige') }}</template>
+              <template v-else-if="estimacion.sinPrecio">{{ t('reserva.estimacion.sinPrecio') }}</template>
+              <template v-else>{{ t('reserva.estimacion.titulo') }}: <strong>{{ t('reserva.estimacion.desde', { precio: estimacion.total }) }}</strong></template>
+            </p>
+            <p :class="estilos.helper">{{ t('reserva.estimacion.nota') }}</p>
+          </div>
+
           <div :class="estilos.field">
             <label :class="estilos.fieldLabel" for="campo-descripcion">{{ t('reserva.descripcion.label') }}<span :class="estilos.required" aria-hidden="true">*</span></label>
             <textarea
@@ -348,7 +395,7 @@ const { enlace } = useEnlaces()
               v-model="form.descripcion"
               :class="estilos.textarea"
               :placeholder="t('reserva.descripcion.placeholder')"
-              maxlength="1200"
+              :maxlength="maxDescripcion"
               required
               :aria-invalid="Boolean(errores.descripcion)"
               :aria-describedby="errores.descripcion ? 'error-descripcion' : undefined"

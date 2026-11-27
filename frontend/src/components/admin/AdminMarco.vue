@@ -17,6 +17,7 @@ const MENU = [
   { to: '/admin/solicitudes', texto: 'Solicitudes', icono: 'M4 4h16v16H4zM4 13h4l2 3h4l2-3h4', contador: 'nuevas' },
   { to: '/admin/calendario', texto: 'Calendario', icono: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4' },
   { to: '/admin/opiniones', texto: 'Opiniones', icono: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', contador: 'opiniones' },
+  { to: '/admin/contenido', texto: 'Precios y FAQ', icono: 'M4 4h10l6 6v10H4zM14 4v6h6M8 14h8M8 18h5' },
   { to: '/admin/fotos', texto: 'Fotos', icono: 'M3 4h18v16H3zM21 17l-5-5-9 8M9 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' },
   { to: '/admin/cuenta', texto: 'Mi cuenta', icono: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6' }
 ]

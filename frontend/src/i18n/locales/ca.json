@@ -241,7 +241,19 @@
     "obligatorios": "Camps obligatoris",
     "despertando": "Despertant el servidor… La primera visita pot trigar fins a un minut.",
     "cerrado": "Tancat",
-    "festivo": "Festiu"
+    "festivo": "Festiu",
+    "estimacion": {
+      "ninos": "Quants nens, més o menys?",
+      "ninosAyuda": "Opcional. Serveix per calcular el preu orientatiu.",
+      "extras": "Extres",
+      "titulo": "Preu orientatiu",
+      "desde": "des de {precio} €",
+      "nota": "És orientatiu: el preu final te'l confirmo quan en parlem.",
+      "sinPrecio": "Per a aquesta franja et passo el preu personalment.",
+      "resumen": "Nens: {ninos} · Extres: {extras} · Preu orientatiu: des de {precio} €",
+      "ninguno": "cap",
+      "elige": "Tria una franja per veure el preu orientatiu."
+    }
   },
   "privacidad": {
     "tituloPagina": "Política de privadesa | Festes Illes",
@@ -359,5 +371,10 @@
     "privacidad": "Com es tracten les dades que comparteixes en demanar pressupost a Festes Illes.",
     "avisoLegal": "Informació legal de Festes Illes, aniversaris infantils a Menorca.",
     "noEncontrado": "Aquesta pàgina no existeix. Torna a l'inici de Festes Illes."
+  },
+  "faq": {
+    "antetitulo": "PREGUNTES FREQÜENTS",
+    "titulo": "El que més em pregunteu",
+    "texto": "No hi trobes el teu dubte? Escriu-me i et responc en menys de 24 hores."
   }
 }

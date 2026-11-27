@@ -7,6 +7,7 @@ import QueHagoBento from '../components/home/QueHagoBento.vue'
 import FiestaAMedida from '../components/home/FiestaAMedida.vue'
 import OpinionesFamilias from '../components/home/OpinionesFamilias.vue'
 import FiestasRecientes from '../components/home/FiestasRecientes.vue'
+import PreguntasFrecuentes from '../components/home/PreguntasFrecuentes.vue'
 import ContactoFecha from '../components/home/ContactoFecha.vue'
 import PiePagina from '../components/layout/PiePagina.vue'
 
@@ -22,6 +23,7 @@ watch(locale, () => { document.title = t('portada.tituloPagina') }, { immediate:
     <FiestaAMedida />
     <OpinionesFamilias />
     <FiestasRecientes />
+    <PreguntasFrecuentes />
     <ContactoFecha />
   </main>
   <PiePagina />

@@ -22,9 +22,11 @@ import jakarta.validation.constraints.NotNull;
 public class OpinionAdminController {
 
     private final OpinionService servicio;
+    private final com.cumples.backend.auditoria.RegistroActividad registro;
 
-    public OpinionAdminController(OpinionService servicio) {
+    public OpinionAdminController(OpinionService servicio, com.cumples.backend.auditoria.RegistroActividad registro) {
         this.servicio = servicio;
+        this.registro = registro;
     }
 
     @GetMapping
@@ -35,13 +37,16 @@ public class OpinionAdminController {
     @PatchMapping("/{id}/estado")
     public OpinionService.OpinionAdminDto moderar(@PathVariable Long id, @Valid @RequestBody Moderacion m,
                                                   @AuthenticationPrincipal Jwt jwt) {
-        return servicio.moderar(id, m.estado(), jwt.getSubject());
+        var r = servicio.moderar(id, m.estado(), jwt.getSubject());
+        registro.registrar(jwt, "OPINION_MODERADA", "Opinión #" + id + " → " + m.estado());
+        return r;
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         servicio.eliminar(id, jwt.getSubject());
+        registro.registrar(jwt, "OPINION_ELIMINADA", "Opinión #" + id);
     }
 
     public record Moderacion(@NotNull EstadoOpinion estado) { }

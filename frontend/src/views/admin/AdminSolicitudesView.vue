@@ -6,6 +6,7 @@ import AdminMarco from '../../components/admin/AdminMarco.vue'
 import { confirmar } from '../../composables/confirmar'
 import { contadores } from '../../composables/panel'
 import { useNoIndexar } from './noIndexar'
+import { enlaceGoogleCalendar, descargarIcs } from '../../services/calendarioIcs'
 import { ESTADOS, ORDEN_ESTADOS, FRANJAS, fechaBloque, fechaLarga, haceCuanto, enlaceWhatsapp, useAvisos } from './utilidades'
 
 useNoIndexar()
@@ -212,6 +213,12 @@ onMounted(cargar)
           <a v-if="sel.email" :href="`mailto:${sel.email}`">Email · {{ sel.email }}</a>
         </div>
 
+        <div v-if="sel.estado === 'CONFIRMADA'" class="al-calendario">
+          <span>Añadir al calendario:</span>
+          <a :href="enlaceGoogleCalendar(sel)" target="_blank" rel="noopener noreferrer">Google Calendar ↗</a>
+          <button type="button" @click="descargarIcs([sel], `fiesta-${sel.fecha}.ics`)">Archivo .ics</button>
+        </div>
+
         <label class="campo-detalle">Estado
           <select :value="sel.estado" @change="cambiarEstado(sel, $event.target.value)">
             <option v-for="k in ORDEN_ESTADOS" :key="k" :value="k">{{ ESTADOS[k].singular }}</option>
@@ -294,6 +301,9 @@ onMounted(cargar)
 .contacto { display: flex; flex-wrap: wrap; gap: 8px; }
 .contacto a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid rgba(11,46,79,.22); border-radius: 2px; background: #fff; color: var(--navy); font-size: 13px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .contacto a:first-child { background: #ddf2e3; border-color: #ddf2e3; color: #1e5b33; }
+.al-calendario { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; color: var(--muted); }
+.al-calendario a, .al-calendario button { min-height: 36px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--teal); font: 700 13px 'Onest', sans-serif; text-decoration: none; cursor: pointer; }
+.al-calendario a:hover, .al-calendario button:hover { text-decoration: underline; }
 .campo-detalle { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; }
 .campo-detalle label { font-size: 12px; font-weight: 600; }
 .campo-detalle select, .campo-detalle textarea { padding: 10px 12px; border: 1px solid rgba(11,46,79,.22); border-radius: 3px; font: 14px/1.5 'Onest', sans-serif; color: var(--navy); background: #fff; }

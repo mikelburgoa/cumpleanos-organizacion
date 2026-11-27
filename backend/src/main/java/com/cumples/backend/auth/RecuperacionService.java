@@ -70,7 +70,7 @@ public class RecuperacionService {
     }
 
     @Transactional(noRollbackFor = PeticionInvalidaException.class)
-    public void restablecer(String token, String nueva) {
+    public Long restablecer(String token, String nueva) {
         Instant ahora = Instant.now(reloj);
         if (!TokenInvitacion.formatoValido(token)) throw new PeticionInvalidaException("enlace_invalido");
         RestablecimientoPassword r = enlaces.findByTokenHash(TokenInvitacion.hash(token))
@@ -88,5 +88,6 @@ public class RecuperacionService {
         enlaces.borrarDeAdmin(admin.getId());
         eventos.publishEvent(new PasswordRestablecida(admin.getEmail(), admin.getNombre()));
         log.info("Contraseña restablecida por email (cuenta id {})", admin.getId());
+        return admin.getId();
     }
 }

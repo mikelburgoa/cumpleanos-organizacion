@@ -28,9 +28,11 @@ import jakarta.validation.constraints.Size;
 public class FotoController {
 
     private final FotoService servicio;
+    private final com.cumples.backend.auditoria.RegistroActividad registro;
 
-    public FotoController(FotoService servicio) {
+    public FotoController(FotoService servicio, com.cumples.backend.auditoria.RegistroActividad registro) {
         this.servicio = servicio;
+        this.registro = registro;
     }
 
     // ---------- Público ----------
@@ -55,7 +57,9 @@ public class FotoController {
                                           @RequestParam(required = false) String pieCa,
                                           @AuthenticationPrincipal Jwt jwt) {
         validarTextos(altEs, altCa, pieEs, pieCa);
-        return servicio.subir(archivo, new Foto.Textos(altEs, altCa, pieEs, pieCa), jwt.getSubject());
+        var r = servicio.subir(archivo, new Foto.Textos(altEs, altCa, pieEs, pieCa), jwt.getSubject());
+        registro.registrar(jwt, "FOTO_SUBIDA", "Foto #" + r.id());
+        return r;
     }
 
     @PatchMapping("/api/admin/fotos/{id}")
@@ -66,13 +70,16 @@ public class FotoController {
             validarTextos(e.altEs(), e.altCa(), e.pieEs(), e.pieCa());
             textos = new Foto.Textos(e.altEs(), e.altCa(), e.pieEs(), e.pieCa());
         }
-        return servicio.editar(id, textos, e.visible(), e.orden(), jwt.getSubject());
+        var r = servicio.editar(id, textos, e.visible(), e.orden(), jwt.getSubject());
+        registro.registrar(jwt, "FOTO_EDITADA", "Foto #" + id);
+        return r;
     }
 
     @DeleteMapping("/api/admin/fotos/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         servicio.eliminar(id, jwt.getSubject());
+        registro.registrar(jwt, "FOTO_ELIMINADA", "Foto #" + id);
     }
 
     private static void validarTextos(String altEs, String altCa, String pieEs, String pieCa) {

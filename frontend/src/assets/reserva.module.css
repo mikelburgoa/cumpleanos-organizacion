@@ -397,6 +397,17 @@
   line-height: 1.5;
 }
 
+/* ---- Precio orientativo ---- */
+.estimacion { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 4px; background: #f3eee5; }
+.estimacionCampos { display: flex; flex-wrap: wrap; gap: 14px 24px; }
+.estimacionCampos > .field { flex: 0 1 200px; }
+.extrasCampo { flex: 1 1 220px; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px; }
+.extraOpcion { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 13px; color: var(--navy); cursor: pointer; }
+.extraOpcion input { width: 17px; height: 17px; accent-color: var(--teal); }
+.extraOpcion span { color: var(--muted); }
+.estimacionTotal { margin: 0; font-size: 15px; color: var(--navy); }
+.estimacionTotal strong { font: 400 22px 'Young Serif', serif; letter-spacing: -.02em; }
+
 .segments {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
