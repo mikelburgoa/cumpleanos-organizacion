@@ -32,6 +32,7 @@ const router = createRouter({
     ...publicas,
     // Sin idioma en la URL: siguen el idioma elegido (no se indexan)
     { path: '/opinion/:token', name: 'opinion', component: () => import('../views/OpinionView.vue') },
+    { path: '/ca/opinio/:token', name: 'opinion-ca', component: () => import('../views/OpinionView.vue'), meta: { idioma: 'ca' } },
     // Panel de administración
     { path: '/admin/login', name: 'admin-login', component: () => import('../views/admin/AdminLoginView.vue') },
     { path: '/admin/recuperar', name: 'admin-recuperar', component: () => import('../views/admin/AdminRecuperarView.vue') },

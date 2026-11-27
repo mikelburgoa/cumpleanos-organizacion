@@ -18,6 +18,10 @@ public interface OpinionRepository extends JpaRepository<Opinion, Long> {
 
     List<Opinion> findAllByOrderByInvitadaEnDesc();
 
+    @Modifying
+    @Query("delete from Opinion o where o.solicitudId = :solicitudId and o.estado = com.cumples.backend.opinion.EstadoOpinion.INVITADA")
+    int borrarInvitacionesSinUsar(@Param("solicitudId") Long solicitudId);
+
     /** Invitaciones que nadie respondió y ya caducaron: solo guardan el nombre de la familia. */
     @Modifying
     @Query("delete from Opinion o where o.estado = com.cumples.backend.opinion.EstadoOpinion.INVITADA and o.expiraEn < :ahora")

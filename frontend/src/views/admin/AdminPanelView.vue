@@ -55,7 +55,9 @@ async function manejar(e, porDefecto) {
     dia_ocupado: 'Ese día ya está ocupado por otra fiesta confirmada.',
     dia_ya_bloqueado: 'Ese día ya estaba bloqueado.',
     dia_de_fiesta_confirmada: 'Ese día lo ocupa una fiesta confirmada: cambia el estado de la solicitud para liberarlo.',
-    fecha_pasada: 'No se puede bloquear un día pasado.'
+    fecha_pasada: 'No se puede bloquear un día pasado.',
+    email_no_enviado: 'No se ha podido enviar el email. Mientras no tengas dominio propio, Resend solo puede enviar a tu propio correo: usa WhatsApp.',
+    solicitud_no_realizada: 'Solo se puede pedir opinión cuando la fiesta está marcada como realizada.'
   }
   mostrar(codigos[e.datos?.error] ?? porDefecto, true)
 }
@@ -146,25 +148,31 @@ async function desbloquear(d) {
 }
 
 // ---------- Pedir opinión (solo fiestas realizadas) ----------
-const invitaciones = reactive({}) // id de solicitud -> { enlace, whatsapp }
+// El enlace no se muestra: por email lo envía el servidor y por WhatsApp se abre el chat con el mensaje escrito.
+const pidiendo = ref(null) // id de la solicitud en curso
+const CANALES = { EMAIL: 'email', WHATSAPP: 'WhatsApp' }
 
-async function pedirOpinion(s) {
+async function pedirOpinion(s, canal) {
+  if (s.opinionPedidaEn && !window.confirm(`Ya le pediste opinión a ${s.nombre}. ¿Volver a pedírsela? El enlace anterior dejará de funcionar.`)) return
+  // La pestaña de WhatsApp se abre ya (dentro del clic) para que el navegador no la bloquee
+  const ventana = canal === 'WHATSAPP' ? window.open('', '_blank') : null
+  pidiendo.value = s.id
   try {
-    const inv = await adminApi('/opiniones/invitaciones', { method: 'POST', body: JSON.stringify({ nombre: s.nombre, solicitudId: s.id }) })
-    const texto = `Hola ${s.nombre}, ¡gracias por confiar en mí para la fiesta! Si te apetece, aquí puedes dejar tu opinión (solo tardas un minuto): ${inv.enlace}`
-    invitaciones[s.id] = {
-      enlace: inv.enlace,
-      whatsapp: s.telefono ? enlaceWhatsappTexto(s.telefono, texto) : null,
-      email: s.email ? `mailto:${s.email}?subject=${encodeURIComponent('Tu opinión sobre la fiesta')}&body=${encodeURIComponent(texto)}` : null
+    const r = await adminApi(`/solicitudes/${s.id}/pedir-opinion`, { method: 'POST', body: JSON.stringify({ canal }) })
+    s.opinionPedidaEn = r.opinionPedidaEn
+    s.opinionCanal = r.opinionCanal
+    if (r.whatsapp) {
+      if (ventana) { ventana.opener = null; ventana.location.href = r.whatsapp } else window.location.href = r.whatsapp
+      mostrar(`WhatsApp abierto con el mensaje para ${s.nombre}: solo te falta pulsar enviar.`)
+    } else {
+      mostrar(`Email enviado a ${s.nombre}. El enlace caduca en 30 días.`)
     }
-    mostrar('Enlace creado. Envíaselo a la familia: solo funciona una vez y caduca en 30 días.')
   } catch (e) {
-    await manejar(e, 'No se ha podido crear el enlace.')
+    ventana?.close()
+    await manejar(e, 'No se ha podido pedir la opinión.')
+  } finally {
+    pidiendo.value = null
   }
-}
-
-async function copiar(texto) {
-  try { await navigator.clipboard.writeText(texto); mostrar('Enlace copiado.') } catch { mostrar('No se ha podido copiar; selecciónalo a mano.', true) }
 }
 
 const totalPendientes = computed(() => (resumen.NUEVA ?? 0) + (resumen.CONTACTADA ?? 0))
@@ -222,16 +230,20 @@ onMounted(() => { cargarSolicitudes(); cargarDias() })
               <select :id="`estado-${s.id}`" :value="s.estado" @change="cambiarEstado(s, $event.target.value)">
                 <option v-for="e in ESTADOS" :key="e.valor" :value="e.valor">{{ ESTADO_SINGULAR[e.valor] }}</option>
               </select>
-              <button v-if="s.estado === 'REALIZADA'" type="button" class="pedir-opinion" @click="pedirOpinion(s)">Pedir opinión</button>
               <button type="button" class="eliminar" @click="eliminar(s)">Eliminar</button>
             </div>
-            <div v-if="invitaciones[s.id]" class="invitacion">
-              <label :for="`enlace-${s.id}`">Enlace para opinar (solo se muestra ahora)</label>
-              <input :id="`enlace-${s.id}`" :value="invitaciones[s.id].enlace" readonly @focus="$event.target.select()" />
-              <div class="contacto">
-                <button type="button" @click="copiar(invitaciones[s.id].enlace)">Copiar</button>
-                <a v-if="invitaciones[s.id].whatsapp" :href="invitaciones[s.id].whatsapp" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
-                <a v-if="invitaciones[s.id].email" :href="invitaciones[s.id].email">Enviar por email</a>
+            <div v-if="s.estado === 'REALIZADA' && (s.telefono || s.email)" class="opinion">
+              <p class="opinion-estado">
+                <template v-if="s.opinionPedidaEn">✓ Opinión pedida {{ haceCuanto(s.opinionPedidaEn) }} por {{ CANALES[s.opinionCanal] }}</template>
+                <template v-else>Aún no le has pedido opinión</template>
+              </p>
+              <div class="opinion-botones">
+                <button v-if="s.telefono" type="button" class="pedir-opinion" :disabled="pidiendo === s.id" @click="pedirOpinion(s, 'WHATSAPP')">
+                  {{ s.opinionPedidaEn ? 'Volver a pedir' : 'Pedir opinión' }} por WhatsApp
+                </button>
+                <button v-if="s.email" type="button" class="pedir-opinion" :disabled="pidiendo === s.id" @click="pedirOpinion(s, 'EMAIL')">
+                  {{ pidiendo === s.id ? 'Enviando…' : `${s.opinionPedidaEn ? 'Volver a pedir' : 'Pedir opinión'} por email` }}
+                </button>
               </div>
             </div>
           </li>
@@ -301,11 +313,11 @@ h3 { margin: 0; font: 400 22px/1.15 'Young Serif', serif; }
 .contacto a:first-child { background: #ddf2e3; color: #1e6b3a; }
 .tarjeta-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px solid rgba(11,46,79,.1); padding-top: 12px; margin-top: 4px; font-size: 13px; }
 .tarjeta-pie select { min-height: 40px; padding: 0 10px; border: 1px solid rgba(11,46,79,.25); border-radius: 3px; font: 14px 'Onest', sans-serif; color: var(--navy); background: #fff; }
-.pedir-opinion { margin-left: auto; min-height: 40px; padding: 0 12px; border: 1px solid var(--teal); border-radius: 3px; background: #fff; color: var(--teal); font: 600 13px 'Onest', sans-serif; cursor: pointer; }
-.pedir-opinion + .eliminar { margin-left: 0; }
-.invitacion { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #f3f8f9; border-radius: 4px; font-size: 13px; }
-.invitacion input { min-height: 40px; padding: 0 10px; border: 1px solid rgba(11,46,79,.25); border-radius: 3px; font: 13px 'Onest', sans-serif; color: var(--navy); background: #fff; }
-.invitacion button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 3px; background: var(--navy); color: var(--cream); font: 600 13px 'Onest', sans-serif; cursor: pointer; }
+.pedir-opinion { min-height: 40px; padding: 0 12px; border: 1px solid var(--teal); border-radius: 3px; background: #fff; color: var(--teal); font: 600 13px 'Onest', sans-serif; cursor: pointer; }
+.pedir-opinion:disabled { opacity: .6; cursor: wait; }
+.opinion { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 14px; background: #f3f8f9; border-radius: 4px; }
+.opinion-estado { margin: 0; font-size: 13px; color: var(--navy); }
+.opinion-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 .eliminar { margin-left: auto; min-height: 40px; padding: 0 12px; border: 0; background: none; color: #a32218; text-decoration: underline; cursor: pointer; font: inherit; }
 
 .form-dia { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }

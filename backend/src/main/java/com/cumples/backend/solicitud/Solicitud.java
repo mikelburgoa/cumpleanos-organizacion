@@ -58,6 +58,17 @@ public class Solicitud {
     @Column(name = "creada_en", nullable = false)
     private Instant creadaEn;
 
+    /** Cuándo se le pidió la opinión y por dónde (EMAIL o WHATSAPP). */
+    @Column(name = "opinion_pedida_en")
+    private Instant opinionPedidaEn;
+
+    @Column(name = "opinion_canal", length = 10)
+    private String opinionCanal;
+
+    /** Cuándo se avisó a la organizadora de que ya podía pedirla (para no avisar dos veces). */
+    @Column(name = "aviso_opinion_en")
+    private Instant avisoOpinionEn;
+
     protected Solicitud() { }
 
     public Solicitud(LocalDate fechaEvento, Franja franja, String mensaje, String nombre,
@@ -86,4 +97,18 @@ public class Solicitud {
     public Instant getCreadaEn() { return creadaEn; }
 
     public void cambiarEstado(EstadoSolicitud nuevo) { this.estado = nuevo; }
+
+    public Instant getOpinionPedidaEn() { return opinionPedidaEn; }
+    public String getOpinionCanal() { return opinionCanal; }
+    public Instant getAvisoOpinionEn() { return avisoOpinionEn; }
+
+    public void marcarOpinionPedida(String canal, Instant ahora) {
+        this.opinionPedidaEn = ahora;
+        this.opinionCanal = canal;
+    }
+
+    public void marcarAvisoOpinion(Instant ahora) { this.avisoOpinionEn = ahora; }
+
+    /** Se le puede escribir: no está anonimizada y dejó algún contacto. */
+    public boolean tieneContacto() { return email != null || telefono != null; }
 }

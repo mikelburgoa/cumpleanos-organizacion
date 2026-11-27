@@ -11,8 +11,6 @@ const router = useRouter()
 const opiniones = ref([])
 const aviso = ref('')
 const avisoError = ref(false)
-const nombreNuevo = ref('')
-const enlaceNuevo = ref('')
 
 const ESTADOS = { INVITADA: 'Enlace enviado', PENDIENTE: 'Por revisar', APROBADA: 'Publicada', RECHAZADA: 'Rechazada' }
 const fecha = (i) => i ? new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(i)) : ''
@@ -27,21 +25,6 @@ function manejar(e, porDefecto) {
 
 async function cargar() {
   try { opiniones.value = await adminApi('/opiniones') } catch (e) { manejar(e, 'No se han podido cargar las opiniones.') }
-}
-
-async function invitar() {
-  if (!nombreNuevo.value.trim()) { mostrar('Escribe el nombre de la familia.', true); return }
-  try {
-    const inv = await adminApi('/opiniones/invitaciones', { method: 'POST', body: JSON.stringify({ nombre: nombreNuevo.value.trim() }) })
-    enlaceNuevo.value = inv.enlace
-    nombreNuevo.value = ''
-    mostrar('Enlace creado. Cópialo y envíaselo: solo funciona una vez y caduca en 30 días.')
-    await cargar()
-  } catch (e) { manejar(e, 'No se ha podido crear el enlace.') }
-}
-
-async function copiar() {
-  try { await navigator.clipboard.writeText(enlaceNuevo.value); mostrar('Enlace copiado.') } catch { mostrar('No se ha podido copiar; selecciónalo a mano.', true) }
 }
 
 async function moderar(o, estado) {
@@ -72,30 +55,13 @@ onMounted(cargar)
     </p>
 
     <main class="cuerpo">
-      <section class="bloque" aria-labelledby="titulo-invitar">
-        <h2 id="titulo-invitar">Pedir una opinión</h2>
-        <p class="ayuda">
-          Lo más cómodo es pulsar «Pedir opinión» en una solicitud realizada. Si la familia no hizo la reserva por la web, crea aquí el enlace.
-          En la portada, las opiniones aparecen cuando hay al menos 2 publicadas.
-        </p>
-        <form class="fila" @submit.prevent="invitar">
-          <div class="campo crece">
-            <label for="nombre-familia">Nombre de la familia</label>
-            <input id="nombre-familia" v-model="nombreNuevo" type="text" maxlength="100" placeholder="Laura" />
-          </div>
-          <button type="submit" class="boton">Crear enlace</button>
-        </form>
-        <div v-if="enlaceNuevo" class="fila enlace">
-          <div class="campo crece">
-            <label for="enlace-nuevo">Enlace (solo se muestra ahora)</label>
-            <input id="enlace-nuevo" :value="enlaceNuevo" readonly @focus="$event.target.select()" />
-          </div>
-          <button type="button" class="boton-sec" @click="copiar">Copiar</button>
-        </div>
-      </section>
-
       <section class="bloque" aria-labelledby="titulo-opiniones">
         <h2 id="titulo-opiniones">Opiniones</h2>
+        <p class="ayuda">
+          Para pedir una opinión, ve a <RouterLink to="/admin">Solicitudes → Realizadas</RouterLink> y pulsa «Pedir opinión».
+          Cada mañana te llega un email si hay fiestas recientes a las que aún no se la has pedido.
+          En la portada, las opiniones aparecen cuando hay al menos 2 publicadas.
+        </p>
         <p v-if="!opiniones.length" class="vacio">Todavía no has pedido ninguna opinión.</p>
         <ul v-else class="lista">
           <li v-for="o in opiniones" :key="o.id" class="tarjeta">
@@ -124,9 +90,6 @@ onMounted(cargar)
 </template>
 
 <style scoped>
-.fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
-.fila.enlace { margin-top: 16px; padding: 14px; background: #f3f8f9; border-radius: 4px; }
-.crece { flex: 1 1 280px; }
 .lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .tarjeta { border: 1px solid rgba(11,46,79,.12); border-radius: 4px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
 .cabecera { display: flex; justify-content: space-between; gap: 10px; align-items: center; }

@@ -40,10 +40,10 @@ public class ResendEnvioEmail implements EnvioEmail {
     }
 
     @Override
-    public void enviar(String para, String asunto, String texto, String html) {
+    public boolean enviar(String para, String asunto, String texto, String html) {
         if (clave.isBlank() || para == null || para.isBlank()) {
             log.info("Email desactivado (falta RESEND_API_KEY o destinatario). No se envía: \"{}\"", asunto);
-            return;
+            return false;
         }
         try {
             cliente.post()
@@ -59,9 +59,11 @@ public class ResendEnvioEmail implements EnvioEmail {
                     .retrieve()
                     .toBodilessEntity();
             log.info("Email enviado: \"{}\"", asunto);
+            return true;
         } catch (RestClientException e) {
             // Nunca registramos la clave ni el contenido, solo el motivo
             log.error("No se pudo enviar el email \"{}\": {}", asunto, e.getMessage());
+            return false;
         }
     }
 }

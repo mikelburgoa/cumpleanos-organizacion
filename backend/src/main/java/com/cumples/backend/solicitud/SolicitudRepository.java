@@ -17,6 +17,20 @@ public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
 
     long countByEstado(EstadoSolicitud estado);
 
+    /** Fiestas confirmadas cuya fecha ya pasó (se dan por realizadas). */
+    List<Solicitud> findByEstadoAndFechaEventoBefore(EstadoSolicitud estado, LocalDate antesDe);
+
+    /** Fiestas realizadas recientes a las que aún no se ha pedido opinión ni se ha avisado. */
+    @Query("""
+            select s from Solicitud s
+             where s.estado = com.cumples.backend.solicitud.EstadoSolicitud.REALIZADA
+               and s.fechaEvento < :hoy and s.fechaEvento >= :desde
+               and s.opinionPedidaEn is null and s.avisoOpinionEn is null
+               and (s.email is not null or s.telefono is not null)
+             order by s.fechaEvento
+            """)
+    List<Solicitud> pendientesDeAvisoOpinion(@Param("hoy") LocalDate hoy, @Param("desde") LocalDate desde);
+
     /**
      * Borra los datos personales de las solicitudes antiguas y deja solo lo necesario para
      * estadísticas (fecha, franja, estado). Afecta a las de fiestas ya pasadas hace tiempo y a las

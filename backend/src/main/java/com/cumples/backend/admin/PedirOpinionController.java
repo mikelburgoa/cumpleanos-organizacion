@@ -1,0 +1,31 @@
+package com.cumples.backend.admin;
+
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+
+@RestController
+@RequestMapping("/api/admin/solicitudes")
+public class PedirOpinionController {
+
+    private final PedirOpinionService servicio;
+
+    public PedirOpinionController(PedirOpinionService servicio) {
+        this.servicio = servicio;
+    }
+
+    @PostMapping("/{id}/pedir-opinion")
+    public PedirOpinionService.Resultado pedir(@PathVariable Long id, @Valid @RequestBody Peticion p,
+                                               @AuthenticationPrincipal Jwt jwt) {
+        return servicio.pedir(id, p.canal(), jwt.getSubject());
+    }
+
+    public record Peticion(@NotNull PedirOpinionService.Canal canal) { }
+}

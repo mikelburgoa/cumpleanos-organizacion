@@ -34,15 +34,20 @@ public class OpinionService {
 
     // ---------- Administración ----------
 
-    /** Crea la invitación y devuelve el enlace. El token en claro solo existe en esta respuesta. */
+    /**
+     * Crea la invitación de una solicitud y devuelve el enlace. El token en claro solo existe en esta
+     * respuesta (en la base de datos va su hash). Si ya había una invitación sin usar, deja de valer.
+     */
     @Transactional
-    public Invitacion invitar(String nombre, Long solicitudId, String adminId) {
+    public Invitacion invitar(String nombre, Long solicitudId, String idioma, String adminId) {
+        opiniones.borrarInvitacionesSinUsar(solicitudId);
         String token = TokenInvitacion.nuevo();
         Instant ahora = Instant.now(reloj);
         Opinion o = opiniones.save(new Opinion(TokenInvitacion.hash(token), solicitudId, nombre.strip(), ahora,
                 ahora.plus(VALIDEZ_INVITACION)));
-        log.info("Admin {} creó la invitación a opinión {}", adminId, o.getId());
-        return new Invitacion(o.getId(), urlWeb + "/opinion/" + token, o.getExpiraEn());
+        log.info("Admin {} creó la invitación a opinión {} (solicitud {})", adminId, o.getId(), solicitudId);
+        String ruta = "ca".equals(idioma) ? "/ca/opinio/" : "/opinion/";
+        return new Invitacion(o.getId(), urlWeb + ruta + token, o.getExpiraEn());
     }
 
     @Transactional(readOnly = true)
