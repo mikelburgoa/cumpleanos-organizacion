@@ -190,6 +190,11 @@
   text-decoration-thickness: 1.5px;
 }
 
+.dayButtonClosed {
+  /* Rojo como lo reservado, pero rayado: se distingue sin tachar el número */
+  background: repeating-linear-gradient(135deg, #f8deda 0 7px, #f1cdc7 7px 14px);
+}
+
 .dayButtonClosed .dayNumber {
   text-decoration: none;
 }
@@ -244,6 +249,10 @@
 
 .legendBusy {
   background: #f8deda;
+}
+
+.legendClosed {
+  background: repeating-linear-gradient(135deg, #f8deda 0 4px, #f1cdc7 4px 8px);
 }
 
 .legendPending {

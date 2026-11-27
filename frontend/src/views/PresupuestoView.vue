@@ -293,7 +293,7 @@ const { enlace } = useEnlaces()
         <div :class="estilos.legend" role="group" :aria-label="t('reserva.leyenda.titulo')">
           <span :class="estilos.legendItem"><i :class="estilos.legendSwatch" aria-hidden="true" /> {{ t('reserva.leyenda.libre') }}</span>
           <span :class="estilos.legendItem"><i :class="[estilos.legendSwatch, estilos.legendBusy]" aria-hidden="true" /><span>{{ t('reserva.leyenda.ocupado') }} (<span :class="estilos.legendStrike">{{ t('reserva.leyenda.tachado') }}</span>)</span></span>
-          <span :class="estilos.legendItem"><i :class="[estilos.legendSwatch, estilos.legendBusy]" aria-hidden="true" /> {{ t('reserva.leyenda.cerrado') }}</span>
+          <span :class="estilos.legendItem"><i :class="[estilos.legendSwatch, estilos.legendClosed]" aria-hidden="true" /> {{ t('reserva.leyenda.cerrado') }}</span>
           <span :class="estilos.legendItem"><i :class="[estilos.legendSwatch, estilos.legendPending]" aria-hidden="true" /> {{ t('reserva.leyenda.pendiente') }}</span>
         </div>
         <p :class="estilos.calendarHint">{{ t('reserva.pista') }}</p>
