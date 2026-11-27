@@ -55,7 +55,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
-      vue(),
+      // Las rutas absolutas (/logo/…) son archivos de public/: se dejan tal cual, sin intentar importarlas
+      vue({ template: { transformAssetUrls: { includeAbsolute: false } } }),
       {
         name: 'cabeceras-seguridad',
         apply: 'build',
