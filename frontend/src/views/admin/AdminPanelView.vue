@@ -237,13 +237,10 @@ onMounted(() => { cargarSolicitudes(); cargarDias() })
                 <template v-if="s.opinionPedidaEn">✓ Opinión pedida {{ haceCuanto(s.opinionPedidaEn) }} por {{ CANALES[s.opinionCanal] }}</template>
                 <template v-else>Aún no le has pedido opinión</template>
               </p>
-              <div class="opinion-botones">
-                <button v-if="s.telefono" type="button" class="pedir-opinion" :disabled="pidiendo === s.id" @click="pedirOpinion(s, 'WHATSAPP')">
-                  {{ s.opinionPedidaEn ? 'Volver a pedir' : 'Pedir opinión' }} por WhatsApp
-                </button>
-                <button v-if="s.email" type="button" class="pedir-opinion" :disabled="pidiendo === s.id" @click="pedirOpinion(s, 'EMAIL')">
-                  {{ pidiendo === s.id ? 'Enviando…' : `${s.opinionPedidaEn ? 'Volver a pedir' : 'Pedir opinión'} por email` }}
-                </button>
+              <div class="opinion-botones" role="group" :aria-label="s.opinionPedidaEn ? 'Volver a pedir opinión' : 'Pedir opinión'">
+                <span class="opinion-etiqueta">{{ s.opinionPedidaEn ? 'Volver a pedir:' : 'Pedir opinión:' }}</span>
+                <button v-if="s.telefono" type="button" class="pedir-opinion" :disabled="pidiendo === s.id" @click="pedirOpinion(s, 'WHATSAPP')">Enviar por WhatsApp</button>
+                <button v-if="s.email" type="button" class="pedir-opinion" :disabled="pidiendo === s.id" @click="pedirOpinion(s, 'EMAIL')">{{ pidiendo === s.id ? 'Enviando…' : 'Enviar por email' }}</button>
               </div>
             </div>
           </li>
@@ -317,7 +314,8 @@ h3 { margin: 0; font: 400 22px/1.15 'Young Serif', serif; }
 .pedir-opinion:disabled { opacity: .6; cursor: wait; }
 .opinion { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 14px; background: #f3f8f9; border-radius: 4px; }
 .opinion-estado { margin: 0; font-size: 13px; color: var(--navy); }
-.opinion-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opinion-botones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.opinion-etiqueta { font-size: 13px; font-weight: 600; color: var(--navy); }
 .eliminar { margin-left: auto; min-height: 40px; padding: 0 12px; border: 0; background: none; color: #a32218; text-decoration: underline; cursor: pointer; font: inherit; }
 
 .form-dia { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
