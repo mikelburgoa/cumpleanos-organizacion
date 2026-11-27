@@ -38,6 +38,7 @@ const valida = computed(() => requisitos.value.every((r) => r.ok))
 const MENSAJES = {
   password_demasiado_corta: `La contraseña necesita al menos ${MINIMO} caracteres.`,
   password_demasiado_larga: 'La contraseña es demasiado larga.',
+  password_filtrada: 'Esa contraseña aparece en filtraciones de datos públicas, así que los atacantes la prueban primero. Elige otra.',
   password_espacios_extremos: 'Quita los espacios del principio o del final.',
   demasiadas_peticiones: 'Demasiados intentos. Espera unos minutos.'
 }

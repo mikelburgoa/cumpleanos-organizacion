@@ -32,6 +32,7 @@ class RecuperacionServiceTest {
     private RestablecimientoPasswordRepository enlaces;
     private PasswordEncoder encoder;
     private ApplicationEventPublisher eventos;
+    private ContrasenasFiltradas filtradas;
     private RecuperacionService servicio;
     private AdminUsuario mikel;
 
@@ -41,8 +42,9 @@ class RecuperacionServiceTest {
         enlaces = mock(RestablecimientoPasswordRepository.class);
         encoder = mock(PasswordEncoder.class);
         eventos = mock(ApplicationEventPublisher.class);
+        filtradas = mock(ContrasenasFiltradas.class); // por defecto: no filtrada
         servicio = new RecuperacionService(admins, enlaces, encoder, eventos,
-                Clock.fixed(AHORA, ZoneOffset.UTC), "https://festes-illes.pages.dev/");
+                Clock.fixed(AHORA, ZoneOffset.UTC), filtradas, "https://festes-illes.pages.dev/");
         mikel = new AdminUsuario("mikel@ejemplo.com", "Mikel", "hash-viejo", AHORA.minusSeconds(86_400));
         org.springframework.test.util.ReflectionTestUtils.setField(mikel, "id", 1L);
     }
@@ -108,6 +110,17 @@ class RecuperacionServiceTest {
         assertThat(mikel.tokenVigente(AHORA.minusSeconds(60))).isFalse(); // las sesiones anteriores ya no valen
         verify(enlaces).borrarDeAdmin(1L); // un solo uso
         verify(eventos).publishEvent(any(RecuperacionService.PasswordRestablecida.class));
+    }
+
+    @Test
+    void unaContraseñaFiltradaSeRechazaSinGastarElEnlace() {
+        String token = TokenInvitacion.nuevo();
+        RestablecimientoPassword valido = new RestablecimientoPassword(1L, TokenInvitacion.hash(token), AHORA, AHORA.plusSeconds(600));
+        when(enlaces.findByTokenHash(TokenInvitacion.hash(token))).thenReturn(Optional.of(valido));
+        when(filtradas.filtrada("password123456")).thenReturn(true);
+        assertThatThrownBy(() -> servicio.restablecer(token, "password123456"))
+                .isInstanceOf(PeticionInvalidaException.class).hasMessage("password_filtrada");
+        verify(enlaces, never()).borrarDeAdmin(any());
     }
 
     @Test

@@ -35,6 +35,7 @@ const MENSAJES = {
   cuenta_bloqueada: 'Demasiados intentos fallidos. Espera 15 minutos y vuelve a probar.',
   password_demasiado_corta: `La nueva contraseña necesita al menos ${MINIMO} caracteres.`,
   password_demasiado_larga: 'La nueva contraseña es demasiado larga.',
+  password_filtrada: 'Esa contraseña aparece en filtraciones de datos públicas, así que los atacantes la prueban primero. Elige otra.',
   password_espacios_extremos: 'Quita los espacios del principio o del final.',
   password_igual: 'La nueva contraseña tiene que ser distinta de la actual.',
   demasiadas_peticiones: 'Demasiados intentos. Espera unos minutos.'

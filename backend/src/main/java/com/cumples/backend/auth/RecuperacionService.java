@@ -39,10 +39,12 @@ public class RecuperacionService {
     private final ApplicationEventPublisher eventos;
     private final Clock reloj;
     private final String urlWeb;
+    private final ContrasenasFiltradas filtradas;
 
     public RecuperacionService(AdminUsuarioRepository admins, RestablecimientoPasswordRepository enlaces,
                                PasswordEncoder encoder, ApplicationEventPublisher eventos, Clock reloj,
-                               @Value("${app.web.url-publica}") String urlWeb) {
+                               ContrasenasFiltradas filtradas, @Value("${app.web.url-publica}") String urlWeb) {
+        this.filtradas = filtradas;
         this.admins = admins;
         this.enlaces = enlaces;
         this.encoder = encoder;
@@ -79,6 +81,7 @@ public class RecuperacionService {
         }
         String problema = ReglasPassword.problema(nueva);
         if (problema != null) throw new PeticionInvalidaException(problema); // el enlace sigue valiendo para reintentar
+        if (filtradas.filtrada(nueva)) throw new PeticionInvalidaException("password_filtrada");
 
         AdminUsuario admin = admins.findById(r.getAdminId()).orElseThrow(() -> new PeticionInvalidaException("enlace_invalido"));
         admin.cambiarPassword(encoder.encode(nueva), ahora); // también desbloquea y cierra las sesiones abiertas

@@ -36,9 +36,11 @@ public class AuthService {
      * para que la respuesta tarde lo mismo: así no se puede averiguar qué emails tienen cuenta.
      */
     private final String hashFicticio;
+    private final ContrasenasFiltradas filtradas;
 
     public AuthService(AdminUsuarioRepository admins, PasswordEncoder encoder, JwtEncoder jwtEncoder, Clock reloj,
-                       @Value("${app.jwt.duracion-horas:8}") long horas) {
+                       ContrasenasFiltradas filtradas, @Value("${app.jwt.duracion-horas:8}") long horas) {
+        this.filtradas = filtradas;
         this.admins = admins;
         this.encoder = encoder;
         this.jwtEncoder = jwtEncoder;
@@ -94,6 +96,7 @@ public class AuthService {
         String problema = ReglasPassword.problema(nueva);
         if (problema != null) throw new PeticionInvalidaException(problema);
         if (encoder.matches(nueva, admin.getPasswordHash())) throw new PeticionInvalidaException("password_igual");
+        if (filtradas.filtrada(nueva)) throw new PeticionInvalidaException("password_filtrada");
 
         admin.cambiarPassword(encoder.encode(nueva), ahora);
         log.info("Contraseña cambiada (cuenta id {}); las sesiones anteriores quedan cerradas", admin.getId());
