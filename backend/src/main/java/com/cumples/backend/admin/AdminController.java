@@ -34,7 +34,11 @@ public class AdminController {
     private final GestionSolicitudesService solicitudes;
     private final GestionDiasService dias;
 
-    public AdminController(GestionSolicitudesService solicitudes, GestionDiasService dias) {
+    private final com.cumples.backend.calendario.FestivosService festivos;
+
+    public AdminController(GestionSolicitudesService solicitudes, GestionDiasService dias,
+                           com.cumples.backend.calendario.FestivosService festivos) {
+        this.festivos = festivos;
         this.solicitudes = solicitudes;
         this.dias = dias;
     }
@@ -83,6 +87,12 @@ public class AdminController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
         return dias.listar(desde, hasta);
+    }
+
+    /** Festivos oficiales del año (nacionales y de Baleares) para marcarlos en el calendario. */
+    @GetMapping("/festivos")
+    public List<com.cumples.backend.calendario.FestivosService.Festivo> festivos(@RequestParam int anio) {
+        return festivos.de(anio);
     }
 
     @PostMapping("/dias-bloqueados")
