@@ -39,7 +39,7 @@ public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
     @Modifying
     @Query("""
             update Solicitud s
-               set s.nombre = :anonimo, s.email = null, s.telefono = null, s.mensaje = null
+               set s.nombre = :anonimo, s.email = null, s.telefono = null, s.mensaje = null, s.notas = null
              where s.nombre <> :anonimo
                and (s.fechaEvento < :fiestaAntesDe
                     or (s.estado = com.cumples.backend.solicitud.EstadoSolicitud.DESCARTADA and s.creadaEn < :descartadaAntesDe))

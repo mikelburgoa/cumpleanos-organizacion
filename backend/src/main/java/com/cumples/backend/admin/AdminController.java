@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping; 
 import org.springframework.web.bind.annotation.RequestParam;
@@ -63,6 +64,12 @@ public class AdminController {
         return solicitudes.cambiarEstado(id, cambio.estado(), jwt.getSubject());
     }
 
+    @PutMapping("/solicitudes/{id}/notas")
+    public GestionSolicitudesService.SolicitudDto cambiarNotas(@PathVariable Long id, @Valid @RequestBody Notas n,
+                                                               @AuthenticationPrincipal Jwt jwt) {
+        return solicitudes.cambiarNotas(id, n.notas(), jwt.getSubject());
+    }
+
     @DeleteMapping("/solicitudes/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
@@ -92,6 +99,8 @@ public class AdminController {
     }
 
     public record CambioEstado(@NotNull EstadoSolicitud estado) { }
+
+    public record Notas(@Size(max = 2000) String notas) { }
 
     public record NuevoBloqueo(@NotNull LocalDate fecha, @Size(max = 200) String motivo) { }
 }

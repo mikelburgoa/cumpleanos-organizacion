@@ -69,6 +69,10 @@ public class Solicitud {
     @Column(name = "aviso_opinion_en")
     private Instant avisoOpinionEn;
 
+    /** Notas internas de la organizadora: no las ve la familia. */
+    @Column(length = 2000)
+    private String notas;
+
     protected Solicitud() { }
 
     public Solicitud(LocalDate fechaEvento, Franja franja, String mensaje, String nombre,
@@ -108,6 +112,12 @@ public class Solicitud {
     }
 
     public void marcarAvisoOpinion(Instant ahora) { this.avisoOpinionEn = ahora; }
+
+    public String getNotas() { return notas; }
+
+    public void cambiarNotas(String notas) {
+        this.notas = notas == null || notas.isBlank() ? null : notas.strip();
+    }
 
     /** Se le puede escribir: no está anonimizada y dejó algún contacto. */
     public boolean tieneContacto() { return email != null || telefono != null; }

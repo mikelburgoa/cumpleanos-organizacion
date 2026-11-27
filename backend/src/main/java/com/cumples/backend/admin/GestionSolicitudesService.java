@@ -79,6 +79,14 @@ public class GestionSolicitudesService {
         return SolicitudDto.de(s);
     }
 
+    @Transactional
+    public SolicitudDto cambiarNotas(Long id, String notas, String adminId) {
+        Solicitud s = solicitudes.findById(id).orElseThrow(() -> new NoEncontradoException("solicitud_no_encontrada"));
+        s.cambiarNotas(notas);
+        log.info("Admin {} actualizó las notas de la solicitud {}", adminId, id);
+        return SolicitudDto.de(s);
+    }
+
     /** Derecho de supresión (RGPD): borra la solicitud y sus datos personales. */
     @Transactional
     public void eliminar(Long id, String adminId) {
@@ -89,11 +97,11 @@ public class GestionSolicitudesService {
 
     public record SolicitudDto(Long id, LocalDate fecha, Franja franja, String mensaje, String nombre,
                                String email, String telefono, String idioma, EstadoSolicitud estado, Instant creadaEn,
-                               Instant opinionPedidaEn, String opinionCanal) {
+                               Instant opinionPedidaEn, String opinionCanal, String notas) {
         static SolicitudDto de(Solicitud s) {
             return new SolicitudDto(s.getId(), s.getFechaEvento(), s.getFranja(), s.getMensaje(), s.getNombre(),
                     s.getEmail(), s.getTelefono(), s.getIdioma(), s.getEstado(), s.getCreadaEn(),
-                    s.getOpinionPedidaEn(), s.getOpinionCanal());
+                    s.getOpinionPedidaEn(), s.getOpinionCanal(), s.getNotas());
         }
     }
 }

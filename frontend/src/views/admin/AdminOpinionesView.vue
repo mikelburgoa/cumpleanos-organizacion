@@ -3,7 +3,8 @@ import { confirmar } from '../../composables/confirmar'
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { adminApi } from '../../services/auth'
-import AdminCabecera from '../../components/admin/AdminCabecera.vue'
+import AdminMarco from '../../components/admin/AdminMarco.vue'
+import { contadores } from '../../composables/panel'
 import { useNoIndexar } from './noIndexar'
 
 useNoIndexar()
@@ -25,7 +26,10 @@ function manejar(e, porDefecto) {
 }
 
 async function cargar() {
-  try { opiniones.value = await adminApi('/opiniones') } catch (e) { manejar(e, 'No se han podido cargar las opiniones.') }
+  try {
+    opiniones.value = await adminApi('/opiniones')
+    contadores.opiniones = opiniones.value.filter((o) => o.estado === 'PENDIENTE').length
+  } catch (e) { manejar(e, 'No se han podido cargar las opiniones.') }
 }
 
 async function moderar(o, estado) {
@@ -49,15 +53,14 @@ onMounted(cargar)
 </script>
 
 <template>
-  <div class="panel">
-    <AdminCabecera :subtitulo="`${porRevisar} opiniones por revisar · ${publicadas} publicadas`" />
+  <AdminMarco eyebrow="OPINIONES" titulo="Opiniones" :subtitulo="`${porRevisar} por revisar · ${publicadas} publicadas`">
     <p v-if="aviso" :class="['aviso', { 'aviso-error': avisoError }]" role="status">
       {{ aviso }} <button type="button" aria-label="Cerrar aviso" @click="aviso = ''">×</button>
     </p>
 
-    <main class="cuerpo">
+    <div class="cuerpo">
       <section class="bloque" aria-labelledby="titulo-opiniones">
-        <h2 id="titulo-opiniones">Opiniones</h2>
+        <h2 id="titulo-opiniones">Recibidas</h2>
         <p class="ayuda">
           Para pedir una opinión, ve a <RouterLink to="/admin">Solicitudes → Realizadas</RouterLink> y pulsa «Pedir opinión».
           Cada mañana te llega un email si hay fiestas recientes a las que aún no se la has pedido.
@@ -86,8 +89,8 @@ onMounted(cargar)
           </li>
         </ul>
       </section>
-    </main>
-  </div>
+    </div>
+  </AdminMarco>
 </template>
 
 <style scoped>

@@ -2,7 +2,7 @@
 import { ref, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { cambiarPassword } from '../../services/auth'
-import AdminCabecera from '../../components/admin/AdminCabecera.vue'
+import AdminMarco from '../../components/admin/AdminMarco.vue'
 import { useNoIndexar } from './noIndexar'
 
 useNoIndexar()
@@ -66,13 +66,12 @@ async function guardar() {
 </script>
 
 <template>
-  <div class="panel">
-    <AdminCabecera subtitulo="Tu acceso al panel" />
+  <AdminMarco eyebrow="MI CUENTA" titulo="Mi cuenta" subtitulo="Tu acceso al panel">
     <p v-if="aviso" :class="['aviso', { 'aviso-error': avisoError }]" role="status">
       {{ aviso }} <button type="button" aria-label="Cerrar aviso" @click="aviso = ''">×</button>
     </p>
 
-    <main class="cuerpo">
+    <div class="cuerpo">
       <section class="bloque" aria-labelledby="titulo-password">
         <h2 id="titulo-password">Cambiar la contraseña</h2>
         <p class="ayuda">
@@ -108,8 +107,8 @@ async function guardar() {
         </form>
       </section>
 
-    </main>
-  </div>
+    </div>
+  </AdminMarco>
 </template>
 
 <style scoped>

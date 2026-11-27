@@ -91,4 +91,10 @@ class GestionSolicitudesServiceTest {
         verify(dias, never()).deleteBySolicitudId(any());
         verify(dias, never()).save(any());
     }
+
+    @Test
+    void lasNotasSeGuardanSinEspaciosYVaciasSeBorran() {
+        assertThat(servicio.cambiarNotas(1L, "  Tarta sin gluten  ", "1").notas()).isEqualTo("Tarta sin gluten");
+        assertThat(servicio.cambiarNotas(1L, "   ", "1").notas()).isNull();
+    }
 }
