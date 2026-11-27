@@ -24,15 +24,15 @@ import jakarta.validation.constraints.Size;
 @Service
 public class ContenidoService {
 
+    /** Un servicio que la familia puede elegir: precio fijo (piñata) o por niño (merienda). */
     public record Extra(@NotBlank @Size(max = 60) String nombreEs, @NotBlank @Size(max = 60) String nombreCa,
-                        @Min(0) @Max(5000) int precio) { }
+                        @Min(0) @Max(5000) int precio, boolean porNino) { }
 
-    /** Precio base por franja (vacío = esa franja no tiene precio), por niño a partir de los incluidos, y extras. */
+    /** Precio base opcional por franja (vacío = no suma nada) y los servicios. */
     public record Precios(boolean publicados,
                           @Min(0) @Max(10000) Integer manana, @Min(0) @Max(10000) Integer tarde, @Min(0) @Max(10000) Integer diaCompleto,
-                          @Min(0) @Max(500) int porNino, @Min(0) @Max(200) int ninosIncluidos,
-                          @NotNull @Size(max = 15) List<@Valid Extra> extras) {
-        static final Precios SIN_PUBLICAR = new Precios(false, null, null, null, 0, 0, List.of());
+                          @NotNull @Size(max = 20) List<@Valid Extra> extras) {
+        static final Precios SIN_PUBLICAR = new Precios(false, null, null, null, List.of());
     }
 
     public record Pregunta(@NotBlank @Size(max = 200) String preguntaEs, @NotBlank @Size(max = 1500) String respuestaEs,
@@ -58,8 +58,8 @@ public class ContenidoService {
     public Precios precios() {
         Tarifa t = tarifa();
         return new Precios(t.isPublicada(), t.getPrecioManana(), t.getPrecioTarde(), t.getPrecioDiaCompleto(),
-                t.getPrecioPorNino(), t.getNinosIncluidos(),
-                extras.findAllByOrderByOrden().stream().map(e -> new Extra(e.getNombreEs(), e.getNombreCa(), e.getPrecio())).toList());
+                extras.findAllByOrderByOrden().stream()
+                        .map(e -> new Extra(e.getNombreEs(), e.getNombreCa(), e.getPrecio(), e.isPorNino())).toList());
     }
 
     /** Lo que ve la web: nada hasta que se publican. */
@@ -71,14 +71,14 @@ public class ContenidoService {
 
     @Transactional
     public Precios guardarPrecios(Precios p) {
-        if (p.publicados() && p.manana() == null && p.tarde() == null && p.diaCompleto() == null) {
-            throw new PeticionInvalidaException("precios_sin_base"); // no se puede publicar sin ningún precio
+        if (p.publicados() && p.manana() == null && p.tarde() == null && p.diaCompleto() == null && p.extras().isEmpty()) {
+            throw new PeticionInvalidaException("precios_vacios"); // no se puede publicar sin ningún precio
         }
-        tarifa().cambiar(p.publicados(), p.manana(), p.tarde(), p.diaCompleto(), p.porNino(), p.ninosIncluidos(), Instant.now(reloj));
+        tarifa().cambiar(p.publicados(), p.manana(), p.tarde(), p.diaCompleto(), Instant.now(reloj));
         extras.borrarTodos();
         IntStream.range(0, p.extras().size()).forEach(i -> {
             Extra e = p.extras().get(i);
-            extras.save(new TarifaExtra(i, e.nombreEs().strip(), e.nombreCa().strip(), e.precio()));
+            extras.save(new TarifaExtra(i, e.nombreEs().strip(), e.nombreCa().strip(), e.precio(), e.porNino()));
         });
         return precios();
     }

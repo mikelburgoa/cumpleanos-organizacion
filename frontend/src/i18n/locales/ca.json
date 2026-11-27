@@ -244,15 +244,16 @@
     "festivo": "Festiu",
     "estimacion": {
       "ninos": "Quants nens, més o menys?",
-      "ninosAyuda": "Opcional. Serveix per calcular el preu orientatiu.",
-      "extras": "Extres",
-      "titulo": "Preu orientatiu",
+      "extras": "Què us agradaria incloure-hi?",
+      "titulo": "Preu aproximat",
       "desde": "des de {precio} €",
-      "nota": "És orientatiu: el preu final te'l confirmo quan en parlem.",
-      "sinPrecio": "Per a aquesta franja et passo el preu personalment.",
-      "resumen": "Nens: {ninos} · Extres: {extras} · Preu orientatiu: des de {precio} €",
+      "nota": "Són preus aproximats: el preu final te'l confirmo quan en parlem, segons el que necessiteu.",
+      "resumen": "Nens: {ninos} · Serveis: {extras} · Preu aproximat: des de {precio} €",
       "ninguno": "cap",
-      "elige": "Tria una franja per veure el preu orientatiu."
+      "elige": "Tria la franja i marca el que us agradaria incloure-hi per veure un preu aproximat.",
+      "porNino": "{precio} € per nen",
+      "faltanNinos": "Digues-nos quants nens sereu per calcular el preu aproximat.",
+      "aproximados": "Preus aproximats"
     }
   },
   "privacidad": {

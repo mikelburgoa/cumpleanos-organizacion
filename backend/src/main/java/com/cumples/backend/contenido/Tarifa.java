@@ -27,24 +27,16 @@ public class Tarifa {
     @Column(name = "precio_dia_completo")
     private Integer precioDiaCompleto;
 
-    @Column(name = "precio_por_nino", nullable = false)
-    private int precioPorNino;
-
-    @Column(name = "ninos_incluidos", nullable = false)
-    private int ninosIncluidos;
-
     @Column(name = "actualizada_en")
     private Instant actualizadaEn;
 
     protected Tarifa() { }
 
-    public void cambiar(boolean publicada, Integer manana, Integer tarde, Integer diaCompleto, int porNino, int incluidos, Instant ahora) {
+    public void cambiar(boolean publicada, Integer manana, Integer tarde, Integer diaCompleto, Instant ahora) {
         this.publicada = publicada;
         this.precioManana = manana;
         this.precioTarde = tarde;
         this.precioDiaCompleto = diaCompleto;
-        this.precioPorNino = porNino;
-        this.ninosIncluidos = incluidos;
         this.actualizadaEn = ahora;
     }
 
@@ -52,6 +44,4 @@ public class Tarifa {
     public Integer getPrecioManana() { return precioManana; }
     public Integer getPrecioTarde() { return precioTarde; }
     public Integer getPrecioDiaCompleto() { return precioDiaCompleto; }
-    public int getPrecioPorNino() { return precioPorNino; }
-    public int getNinosIncluidos() { return ninosIncluidos; }
 }

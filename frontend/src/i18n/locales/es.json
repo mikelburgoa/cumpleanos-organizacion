@@ -244,15 +244,16 @@
     "festivo": "Festivo",
     "estimacion": {
       "ninos": "¿Cuántos niños, más o menos?",
-      "ninosAyuda": "Opcional. Sirve para calcular el precio orientativo.",
-      "extras": "Extras",
-      "titulo": "Precio orientativo",
+      "extras": "¿Qué os gustaría incluir?",
+      "titulo": "Precio aproximado",
       "desde": "desde {precio} €",
-      "nota": "Es orientativo: el precio final te lo confirmo al hablarlo.",
-      "sinPrecio": "Para esta franja te paso el precio personalmente.",
-      "resumen": "Niños: {ninos} · Extras: {extras} · Precio orientativo: desde {precio} €",
+      "nota": "Son precios aproximados: el precio final te lo confirmo al hablarlo, según lo que necesitéis.",
+      "resumen": "Niños: {ninos} · Servicios: {extras} · Precio aproximado: desde {precio} €",
       "ninguno": "ninguno",
-      "elige": "Elige una franja para ver el precio orientativo."
+      "elige": "Elige la franja y marca lo que os gustaría incluir para ver un precio aproximado.",
+      "porNino": "{precio} € por niño",
+      "faltanNinos": "Dinos cuántos niños seréis para calcular el precio aproximado.",
+      "aproximados": "Precios aproximados"
     }
   },
   "privacidad": {

@@ -151,21 +151,28 @@ onMounted(async () => {
 })
 const BASE_FRANJA = { manana: 'manana', tarde: 'tarde', completo: 'diaCompleto' }
 const nombreExtra = (e) => (locale.value === 'ca' ? e.nombreCa : e.nombreEs)
+// Precio = base de la franja (si la hay) + servicios elegidos (fijos, o por niño × número de niños)
+const ninosNumero = computed(() => Math.max(0, Math.min(200, Number(form.ninos) || 0)))
+const hayPorNino = computed(() => form.extras.some((i) => precios.value?.extras[i]?.porNino))
 const estimacion = computed(() => {
   const p = precios.value
   if (!p || !form.franja) return null
-  const base = p[BASE_FRANJA[form.franja]]
-  if (base === null || base === undefined) return { sinPrecio: true }
-  const ninos = Math.max(0, Math.min(200, Number(form.ninos) || 0))
-  const extras = form.extras.reduce((t, i) => t + (p.extras[i]?.precio ?? 0), 0)
-  return { total: base + Math.max(0, ninos - p.ninosIncluidos) * p.porNino + extras }
+  const base = p[BASE_FRANJA[form.franja]] ?? 0
+  const servicios = form.extras.reduce((t, i) => {
+    const e = p.extras[i]
+    return t + (e ? e.precio * (e.porNino ? ninosNumero.value : 1) : 0)
+  }, 0)
+  if (!base && !form.extras.length) return null
+  if (hayPorNino.value && !ninosNumero.value) return { faltanNinos: true }
+  return { total: base + servicios }
 })
+const precioServicio = (e) => (e.porNino ? t('reserva.estimacion.porNino', { precio: e.precio }) : `+${e.precio} €`)
 // Con precios publicados se reserva sitio en el mensaje para el resumen (el servidor admite 1200 caracteres)
 const maxDescripcion = computed(() => (precios.value ? 1000 : 1200))
 function resumenPresupuesto() {
   if (!estimacion.value?.total && estimacion.value?.total !== 0) return ''
   const extras = form.extras.map((i) => nombreExtra(precios.value.extras[i])).join(', ') || t('reserva.estimacion.ninguno')
-  return '\n\n— ' + t('reserva.estimacion.resumen', { ninos: Number(form.ninos) || '?', extras, precio: estimacion.value.total })
+  return '\n\n— ' + t('reserva.estimacion.resumen', { ninos: ninosNumero.value || '?', extras, precio: estimacion.value.total })
 }
 
 const franjas = ['manana', 'tarde', 'completo']
@@ -367,22 +374,21 @@ const { enlace } = useEnlaces()
           </fieldset>
 
           <div v-if="precios" :class="estilos.estimacion">
-            <div :class="estilos.estimacionCampos">
-              <div :class="estilos.field">
-                <label :class="estilos.fieldLabel" for="campo-ninos">{{ t('reserva.estimacion.ninos') }}</label>
-                <input id="campo-ninos" v-model="form.ninos" :class="estilos.input" type="number" min="1" max="200" inputmode="numeric" aria-describedby="ayuda-ninos" />
-                <p id="ayuda-ninos" :class="estilos.helper">{{ t('reserva.estimacion.ninosAyuda') }}</p>
-              </div>
-              <fieldset v-if="precios.extras.length" :class="estilos.extrasCampo">
-                <legend :class="estilos.fieldLabel">{{ t('reserva.estimacion.extras') }}</legend>
+            <fieldset v-if="precios.extras.length" :class="estilos.extrasCampo">
+              <legend :class="estilos.fieldLabel">{{ t('reserva.estimacion.extras') }} <span :class="estilos.etiquetaAprox">{{ t('reserva.estimacion.aproximados') }}</span></legend>
+              <div :class="estilos.extrasRejilla">
                 <label v-for="(e, i) in precios.extras" :key="i" :class="estilos.extraOpcion">
-                  <input v-model="form.extras" type="checkbox" :value="i" /> {{ nombreExtra(e) }} <span>+{{ e.precio }} €</span>
+                  <input v-model="form.extras" type="checkbox" :value="i" /> {{ nombreExtra(e) }} <span>{{ precioServicio(e) }}</span>
                 </label>
-              </fieldset>
+              </div>
+            </fieldset>
+            <div :class="[estilos.field, estilos.campoNinos]">
+              <label :class="estilos.fieldLabel" for="campo-ninos">{{ t('reserva.estimacion.ninos') }}</label>
+              <input id="campo-ninos" v-model="form.ninos" :class="estilos.input" type="number" min="1" max="200" inputmode="numeric" />
             </div>
             <p :class="estilos.estimacionTotal" aria-live="polite">
               <template v-if="!estimacion">{{ t('reserva.estimacion.elige') }}</template>
-              <template v-else-if="estimacion.sinPrecio">{{ t('reserva.estimacion.sinPrecio') }}</template>
+              <template v-else-if="estimacion.faltanNinos">{{ t('reserva.estimacion.faltanNinos') }}</template>
               <template v-else>{{ t('reserva.estimacion.titulo') }}: <strong>{{ t('reserva.estimacion.desde', { precio: estimacion.total }) }}</strong></template>
             </p>
             <p :class="estilos.helper">{{ t('reserva.estimacion.nota') }}</p>

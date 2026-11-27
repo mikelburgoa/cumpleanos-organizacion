@@ -44,17 +44,24 @@ class ContenidoServiceTest {
     }
 
     @Test
-    void noSePuedePublicarSinNingunPrecioBase() {
-        var vacio = new ContenidoService.Precios(true, null, null, null, 5, 10, List.of());
+    void noSePuedePublicarSinNingunPrecio() {
+        var vacio = new ContenidoService.Precios(true, null, null, null, List.of());
         assertThatThrownBy(() -> servicio.guardarPrecios(vacio))
-                .isInstanceOf(PeticionInvalidaException.class).hasMessage("precios_sin_base");
+                .isInstanceOf(PeticionInvalidaException.class).hasMessage("precios_vacios");
         verify(extras, never()).borrarTodos();
     }
 
     @Test
+    void sePuedePublicarSoloConServiciosSinPrecioBase() {
+        servicio.guardarPrecios(new ContenidoService.Precios(true, null, null, null,
+                List.of(new ContenidoService.Extra("Pintacaras", "Pintacares", 40, false))));
+        assertThat(servicio.preciosPublicos().publicados()).isTrue();
+    }
+
+    @Test
     void alPublicarLaWebVeLosPrecios() {
-        servicio.guardarPrecios(new ContenidoService.Precios(true, 150, 180, 300, 6, 10,
-                List.of(new ContenidoService.Extra(" Piñata ", "Pinyata", 25))));
+        servicio.guardarPrecios(new ContenidoService.Precios(true, null, 180, null,
+                List.of(new ContenidoService.Extra(" Piñata ", "Pinyata", 25, false), new ContenidoService.Extra("Merienda", "Berenar", 4, true))));
         assertThat(servicio.preciosPublicos().publicados()).isTrue();
         assertThat(servicio.preciosPublicos().tarde()).isEqualTo(180);
     }
