@@ -97,4 +97,12 @@ class GestionSolicitudesServiceTest {
         assertThat(servicio.cambiarNotas(1L, "  Tarta sin gluten  ", "1").notas()).isEqualTo("Tarta sin gluten");
         assertThat(servicio.cambiarNotas(1L, "   ", "1").notas()).isNull();
     }
+
+    @Test
+    void eliminarUnaSolicitudLiberaSuDia() {
+        when(solicitudes.existsById(1L)).thenReturn(true);
+        servicio.eliminar(1L, "1");
+        verify(dias).deleteBySolicitudId(1L);
+        verify(solicitudes).deleteById(1L);
+    }
 }

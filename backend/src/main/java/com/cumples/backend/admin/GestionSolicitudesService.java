@@ -91,6 +91,7 @@ public class GestionSolicitudesService {
     @Transactional
     public void eliminar(Long id, String adminId) {
         if (!solicitudes.existsById(id)) throw new NoEncontradoException("solicitud_no_encontrada");
+        dias.deleteBySolicitudId(id); // si estaba confirmada, su día queda libre en la web
         solicitudes.deleteById(id);
         log.info("Admin {} eliminó la solicitud {}", adminId, id);
     }

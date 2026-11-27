@@ -32,7 +32,8 @@ public class FestivosService {
 
     public record Festivo(LocalDate fecha, String nombre) { }
 
-    /** Lo que devuelve Nager.Date (solo los campos que usamos). */
+    /** Lo que devuelve Nager.Date (solo los campos que usamos; el resto se ignora). */
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
     record DiaNager(LocalDate date, String localName, boolean global, List<String> counties) { }
 
     private static final Logger log = LoggerFactory.getLogger(FestivosService.class);
@@ -58,7 +59,7 @@ public class FestivosService {
             List<Festivo> festivos = filtrar(dias, region);
             cache.put(anio, festivos);
             return festivos;
-        } catch (RestClientException e) {
+        } catch (RestClientException | IllegalArgumentException | IllegalStateException e) {
             log.warn("No se pudieron consultar los festivos de {}: {}", anio, e.getMessage());
             throw new ServicioNoDisponibleException("festivos_no_disponibles");
         }

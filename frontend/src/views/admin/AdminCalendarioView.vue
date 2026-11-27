@@ -63,11 +63,11 @@ function eventosDe(iso) {
     .map((s) => ({ clave: `s${s.id}`, tipo: ['CONFIRMADA', 'REALIZADA'].includes(s.estado) ? 'fiesta' : 'solicitud', texto: s.nombre, solicitud: s }))
   const bloqueo = diasMes.value.find((d) => d.fecha === iso && !d.solicitudId)
   const festivo = festivoDe(iso)
-  return [
-    ...(festivo ? [{ clave: `f${iso}`, tipo: 'festivo', texto: festivo.nombre }] : []),
-    ...fiestas,
-    ...(bloqueo ? [{ clave: `b${iso}`, tipo: 'bloqueo', texto: bloqueo.motivo || 'Bloqueado', bloqueo }] : [])
-  ]
+  // Festivo cerrado (se bloquea solo) o abierto (si lo liberaste para trabajar ese día)
+  const extra = bloqueo
+    ? [{ clave: `b${iso}`, tipo: 'bloqueo', texto: bloqueo.motivo || festivo?.nombre || 'Bloqueado', bloqueo, festivo: !!festivo }]
+    : festivo ? [{ clave: `f${iso}`, tipo: 'festivo', texto: festivo.nombre }] : []
+  return [...extra, ...fiestas]
 }
 const seleccion = computed(() => ({ iso: selIso.value, eventos: eventosDe(selIso.value) }))
 const ocupado = computed(() => seleccion.value.eventos.some((e) => e.tipo === 'fiesta' || e.tipo === 'bloqueo'))
@@ -119,42 +119,6 @@ async function liberar(fecha) {
   } catch (e) { await manejar(e, 'No se ha podido liberar el día.', CODIGOS) }
 }
 
-// ---------- Bloquear festivos de golpe ----------
-const dialogoFestivos = ref(null)
-const anioDialogo = ref(new Date().getFullYear())
-const marcados = reactive({}) // fecha -> true/false
-const bloqueando = ref(false)
-const yaBloqueado = (fecha) => proximosBloqueos.value.some((d) => d.fecha === fecha)
-  || solicitudes.value.some((s) => s.fecha === fecha && s.estado === 'CONFIRMADA')
-const festivosDialogo = computed(() => (festivos[anioDialogo.value] ?? []).filter((f) => f.fecha >= hoy))
-const aBloquear = computed(() => festivosDialogo.value.filter((f) => marcados[f.fecha] && !yaBloqueado(f.fecha)))
-
-async function prepararDialogo(anio) {
-  anioDialogo.value = anio
-  if (!(await cargarFestivos(anio, { avisar: true }))) return false
-  festivosDialogo.value.forEach((f) => { marcados[f.fecha] = !yaBloqueado(f.fecha) })
-  return true
-}
-async function abrirFestivos() {
-  if (await prepararDialogo(new Date().getFullYear())) dialogoFestivos.value.showModal()
-}
-async function bloquearFestivos() {
-  bloqueando.value = true
-  let hechos = 0
-  for (const f of aBloquear.value) {
-    try {
-      await adminApi('/dias-bloqueados', { method: 'POST', body: JSON.stringify({ fecha: f.fecha, motivo: f.nombre }) })
-      hechos++
-    } catch (e) {
-      if (e.status === 401) { await manejar(e, ''); break } // otros (ya bloqueado, ocupado) se saltan
-    }
-  }
-  bloqueando.value = false
-  dialogoFestivos.value.close()
-  mostrar(hechos === 1 ? '1 festivo bloqueado.' : `${hechos} festivos bloqueados.`)
-  await Promise.all([cargarMes(), cargarBloqueos()])
-}
-
 onMounted(cargar)
 </script>
 
@@ -192,7 +156,7 @@ onMounted(cargar)
           <span><i class="muestra etiqueta-fiesta"></i>Fiesta confirmada</span>
           <span><i class="muestra etiqueta-solicitud"></i>Solicitud pendiente</span>
           <span><i class="muestra etiqueta-bloqueo"></i>Día bloqueado</span>
-          <span><i class="muestra etiqueta-festivo"></i>Festivo oficial</span>
+          <span><i class="muestra etiqueta-festivo"></i>Festivo abierto</span>
         </div>
       </section>
 
@@ -204,7 +168,7 @@ onMounted(cargar)
             <li v-for="e in seleccion.eventos" :key="e.clave">
               <template v-if="e.tipo === 'festivo'">
                 <span class="muestra etiqueta-festivo"></span>
-                <span class="evento-texto"><strong>Festivo</strong> · {{ e.texto }}</span>
+                <span class="evento-texto"><strong>Festivo abierto</strong> · {{ e.texto }}</span>
               </template>
               <template v-else-if="e.solicitud">
                 <span :class="['muestra', `etiqueta-${e.tipo}`]"></span>
@@ -213,8 +177,8 @@ onMounted(cargar)
               </template>
               <template v-else>
                 <span class="muestra etiqueta-bloqueo"></span>
-                <span class="evento-texto"><strong>Bloqueado</strong>{{ e.bloqueo.motivo ? ` · ${e.bloqueo.motivo}` : '' }}</span>
-                <button v-if="seleccion.iso >= hoy" type="button" class="boton-sec" @click="liberar(seleccion.iso)">Liberar</button>
+                <span class="evento-texto"><strong>{{ e.festivo ? 'Festivo cerrado' : 'Bloqueado' }}</strong>{{ e.bloqueo.motivo ? ` · ${e.bloqueo.motivo}` : '' }}</span>
+                <button v-if="seleccion.iso >= hoy" type="button" class="boton-sec" @click="liberar(seleccion.iso)">{{ e.festivo ? 'Abrir' : 'Liberar' }}</button>
               </template>
             </li>
           </ul>
@@ -229,8 +193,7 @@ onMounted(cargar)
 
         <section class="bloque" aria-labelledby="t-bloqueos">
           <h2 id="t-bloqueos" class="h2-pequeno">Días bloqueados</h2>
-          <p class="ayuda-lado">Al confirmar una fiesta su día se bloquea solo. Para bloquear otro, púlsalo en el calendario.</p>
-          <button type="button" class="boton-sec festivos-boton" @click="abrirFestivos">Bloquear festivos…</button>
+          <p class="ayuda-lado">Al confirmar una fiesta su día se bloquea solo, y los festivos oficiales (España y Baleares) también. Si quieres trabajar un festivo, púlsalo y elige «Abrir». Para bloquear otro día, púlsalo en el calendario.</p>
           <p v-if="!proximosBloqueos.length" class="libre">No hay días bloqueados en los próximos 12 meses.</p>
           <ul v-else class="bloqueos">
             <li v-for="d in proximosBloqueos" :key="d.fecha">
@@ -242,29 +205,6 @@ onMounted(cargar)
       </aside>
     </div>
 
-    <dialog ref="dialogoFestivos" class="dialogo" aria-labelledby="t-festivos">
-      <form class="dialogo-cuerpo" @submit.prevent="bloquearFestivos">
-        <h2 id="t-festivos">Bloquear festivos</h2>
-        <p class="ayuda-lado">Festivos nacionales y de Baleares. Los locales de cada pueblo bloquéalos a mano desde el calendario.</p>
-        <div class="anios" role="group" aria-label="Año">
-          <button v-for="a in [new Date().getFullYear(), new Date().getFullYear() + 1]" :key="a" type="button" class="boton-sec" :aria-pressed="anioDialogo === a" @click="prepararDialogo(a)">{{ a }}</button>
-        </div>
-        <p v-if="!festivosDialogo.length" class="libre">No quedan festivos este año.</p>
-        <ul v-else class="lista-festivos">
-          <li v-for="f in festivosDialogo" :key="f.fecha">
-            <label :class="{ hecho: yaBloqueado(f.fecha) }">
-              <input v-model="marcados[f.fecha]" type="checkbox" :disabled="yaBloqueado(f.fecha)" />
-              <span><strong>{{ fechaSinAnio(f.fecha) }}</strong> · {{ f.nombre }}</span>
-              <em v-if="yaBloqueado(f.fecha)">ya ocupado</em>
-            </label>
-          </li>
-        </ul>
-        <div class="dialogo-botones">
-          <button type="button" class="boton-sec" @click="dialogoFestivos.close()">Cancelar</button>
-          <button type="submit" class="boton-sol" :disabled="!aBloquear.length || bloqueando">{{ bloqueando ? 'Bloqueando…' : `Bloquear ${aBloquear.length} ${aBloquear.length === 1 ? 'día' : 'días'}` }}</button>
-        </div>
-      </form>
-    </dialog>
   </AdminMarco>
 </template>
 
@@ -310,20 +250,5 @@ onMounted(cargar)
 .boton-sol { min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--yellow); color: var(--night); font: 700 14px 'Onest', sans-serif; cursor: pointer; }
 .boton-sol:hover { background: #f7ce68; }
 .celda:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-.festivos-boton { margin-top: 10px; }
-.dialogo { border: 0; border-radius: 6px; padding: 0; width: min(520px, 94vw); color: var(--navy); }
-.dialogo::backdrop { background: rgba(7,33,58,.55); }
-.dialogo-cuerpo { padding: 26px; display: flex; flex-direction: column; gap: 12px; background: var(--cream); }
-.dialogo-cuerpo h2 { margin: 0; font-size: 24px; }
-.anios { display: flex; gap: 8px; }
-.anios [aria-pressed='true'] { background: var(--night); color: var(--cream); border-color: var(--night); }
-.lista-festivos { list-style: none; margin: 0; padding: 0; max-height: 50vh; overflow-y: auto; border-top: 1px solid rgba(11,46,79,.08); }
-.lista-festivos label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 2px; border-bottom: 1px solid rgba(11,46,79,.08); font-size: 14px; cursor: pointer; }
-.lista-festivos input { width: 18px; height: 18px; accent-color: var(--teal); }
-.lista-festivos span { flex: 1 1 auto; }
-.lista-festivos em { font-size: 12px; font-style: normal; color: var(--muted); }
-.lista-festivos .hecho { color: var(--muted); cursor: default; }
-.dialogo-botones { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
-.boton-sol:disabled { opacity: .55; cursor: not-allowed; }
 @media (max-width: 900px) { .zona { grid-template-columns: 1fr; } }
 </style>
