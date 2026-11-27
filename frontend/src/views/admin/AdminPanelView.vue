@@ -1,4 +1,5 @@
 <script setup>
+import { confirmar } from '../../composables/confirmar'
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { adminApi } from '../../services/auth'
@@ -68,8 +69,9 @@ const solicitudes = ref([])
 const resumen = reactive({})
 const cargando = ref(false)
 
-async function cargarSolicitudes() {
-  cargando.value = true
+// silencioso: actualiza los datos sin vaciar la lista ni enseñar "Cargando…" (no da el salto de página)
+async function cargarSolicitudes({ silencioso = false } = {}) {
+  if (!silencioso) cargando.value = true
   try {
     const consulta = filtro.value ? `?estado=${filtro.value}` : ''
     const [lista, totales] = await Promise.all([adminApi(`/solicitudes${consulta}`), adminApi('/solicitudes/resumen')])
@@ -91,19 +93,22 @@ async function cambiarEstado(s, nuevo) {
     mostrar(nuevo === 'CONFIRMADA'
       ? `Confirmada. El ${fechaLarga(s.fecha)} ya aparece como ocupado en la web.`
       : `Solicitud de ${s.nombre} marcada como ${ESTADO_SINGULAR[nuevo].toLowerCase()}.`)
-    await Promise.all([cargarSolicitudes(), cargarDias()])
+    await Promise.all([cargarSolicitudes({ silencioso: true }), cargarDias()])
   } catch (e) {
     await manejar(e, 'No se ha podido cambiar el estado.')
-    await cargarSolicitudes()
+    await cargarSolicitudes({ silencioso: true })
   }
 }
 
 async function eliminar(s) {
-  if (!window.confirm(`¿Eliminar definitivamente la solicitud de ${s.nombre} (${fechaLarga(s.fecha)})? No se puede deshacer.`)) return
+  if (!(await confirmar({ titulo: `¿Eliminar la solicitud de ${s.nombre}?`, mensaje: `Fiesta del ${fechaLarga(s.fecha)}. Se borrarán sus datos y, si estaba confirmada, el día quedará libre. No se puede deshacer.` }))) return
   try {
     await adminApi(`/solicitudes/${s.id}`, { method: 'DELETE' })
+    // La quitamos de la lista al momento y luego sincronizamos contadores y calendario sin recargar
+    solicitudes.value = solicitudes.value.filter((x) => x.id !== s.id)
+    if (resumen[s.estado]) resumen[s.estado]--
     mostrar('Solicitud eliminada.')
-    await cargarSolicitudes()
+    await Promise.all([cargarSolicitudes({ silencioso: true }), cargarDias()])
   } catch (e) {
     await manejar(e, 'No se ha podido eliminar la solicitud.')
   }
@@ -153,7 +158,7 @@ const pidiendo = ref(null) // id de la solicitud en curso
 const CANALES = { EMAIL: 'email', WHATSAPP: 'WhatsApp' }
 
 async function pedirOpinion(s, canal) {
-  if (s.opinionPedidaEn && !window.confirm(`Ya le pediste opinión a ${s.nombre}. ¿Volver a pedírsela? El enlace anterior dejará de funcionar.`)) return
+  if (s.opinionPedidaEn && !(await confirmar({ titulo: `¿Volver a pedirle opinión a ${s.nombre}?`, mensaje: 'Ya se la pediste antes. El enlace anterior dejará de funcionar.', aceptar: 'Volver a pedir', peligro: false }))) return
   // La pestaña de WhatsApp se abre ya (dentro del clic) para que el navegador no la bloquee
   const ventana = canal === 'WHATSAPP' ? window.open('', '_blank') : null
   pidiendo.value = s.id

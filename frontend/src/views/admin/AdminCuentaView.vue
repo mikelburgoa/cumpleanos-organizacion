@@ -107,13 +107,6 @@ async function guardar() {
         </form>
       </section>
 
-      <section class="bloque" aria-labelledby="titulo-olvido">
-        <h2 id="titulo-olvido">¿Y si se me olvida?</h2>
-        <p class="ayuda">
-          Por seguridad no hay «recuperar por email». Quien gestiona el servidor puede poner una contraseña
-          temporal (variable <code>ADMIN_RESET_PASSWORD</code> en Render); entras con ella y la cambias aquí.
-        </p>
-      </section>
     </main>
   </div>
 </template>

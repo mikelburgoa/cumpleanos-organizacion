@@ -1,4 +1,5 @@
 <script setup>
+import { confirmar } from '../../composables/confirmar'
 import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { adminApi } from '../../services/auth'
@@ -118,7 +119,7 @@ function mover(i, dir) {
 }
 
 async function eliminar(f) {
-  if (!window.confirm('¿Eliminar esta foto de la galería y de Cloudinary? No se puede deshacer.')) return
+  if (!(await confirmar({ titulo: '¿Eliminar esta foto?', mensaje: 'Se quitará de la galería y de Cloudinary. No se puede deshacer.' }))) return
   try {
     await adminApi(`/fotos/${f.id}`, { method: 'DELETE' })
     mostrar('Foto eliminada.')

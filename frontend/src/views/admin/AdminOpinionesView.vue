@@ -1,4 +1,5 @@
 <script setup>
+import { confirmar } from '../../composables/confirmar'
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { adminApi } from '../../services/auth'
@@ -36,7 +37,7 @@ async function moderar(o, estado) {
 }
 
 async function eliminar(o) {
-  if (!window.confirm(`¿Eliminar la opinión/invitación de ${o.nombreInvitado}? No se puede deshacer.`)) return
+  if (!(await confirmar({ titulo: `¿Eliminar la opinión de ${o.nombreInvitado}?`, mensaje: 'Si estaba publicada, desaparecerá de la web. No se puede deshacer.' }))) return
   try {
     await adminApi(`/opiniones/${o.id}`, { method: 'DELETE' })
     mostrar('Eliminada.')
