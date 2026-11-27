@@ -25,11 +25,15 @@ public class ResendEnvioEmail implements EnvioEmail {
     private final RestClient cliente;
     private final String clave;
     private final String remitente;
+    private final String prefijo;
 
     public ResendEnvioEmail(@Value("${app.email.resend-api-key:}") String clave,
-                            @Value("${app.email.remitente}") String remitente) {
+                            @Value("${app.email.remitente}") String remitente,
+                            @Value("${app.entorno:}") String entorno) {
         this.clave = clave;
         this.remitente = remitente;
+        // En preproducción el asunto lleva [PRE]: así nunca confundes un aviso de pruebas con uno real
+        this.prefijo = entorno == null || entorno.isBlank() ? "" : "[" + entorno.strip().toUpperCase() + "] ";
         SimpleClientHttpRequestFactory tiempos = new SimpleClientHttpRequestFactory();
         tiempos.setConnectTimeout(Duration.ofSeconds(5));
         tiempos.setReadTimeout(Duration.ofSeconds(10));
@@ -53,7 +57,7 @@ public class ResendEnvioEmail implements EnvioEmail {
                     .body(Map.of(
                             "from", remitente,
                             "to", List.of(para),
-                            "subject", asunto,
+                            "subject", prefijo + asunto,
                             "text", texto,
                             "html", html))
                     .retrieve()
