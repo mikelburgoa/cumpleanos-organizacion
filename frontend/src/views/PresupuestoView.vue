@@ -32,6 +32,7 @@ const fechaLarga = (iso) =>
 const hoy = ref(hoyEnMenorca())
 const mes = ref(new Date(Number(hoy.value.slice(0, 4)), Number(hoy.value.slice(5, 7)) - 1, 1))
 const ocupadosPorMes = reactive({}) // '2026-12' -> Set de fechas
+const cerradosPorMes = reactive({}) // '2026-12' -> { fecha: nombre del festivo o '' si es un cierre }
 const cargando = ref(false)
 const errorCarga = ref(false)
 // El plan gratis de Render "duerme" el backend: la primera visita puede tardar ~1 minuto
@@ -42,6 +43,7 @@ const anio = computed(() => mes.value.getFullYear())
 const indiceMes = computed(() => mes.value.getMonth())
 const claveMes = computed(() => `${anio.value}-${dosCifras(indiceMes.value + 1)}`)
 const ocupados = computed(() => ocupadosPorMes[claveMes.value] ?? new Set())
+const cerrados = computed(() => cerradosPorMes[claveMes.value] ?? {})
 
 const nombreMes = computed(() =>
   mayuscula(new Intl.DateTimeFormat(intl.value, { month: 'long', year: 'numeric' }).format(mes.value))
@@ -75,14 +77,18 @@ function infoDia(dia) {
   // Hoy ya no se puede reservar (el backend exige fecha futura)
   const pasado = iso <= hoy.value
   const ocupado = ocupados.value.has(iso)
+  // Cerrado: vacaciones u otro cierre; festivo: festivo oficial. El resto de ocupados son fiestas reservadas.
+  const festivo = !pasado && ocupado ? cerrados.value[iso] : undefined
+  const cerrado = festivo !== undefined
   const pendiente = !pasado && !ocupado && fechaPendiente.value === iso
-  const estado = pasado ? 'pasado' : ocupado ? 'ocupado' : pendiente ? 'pendiente' : 'libre'
+  const estado = pasado ? 'pasado' : cerrado ? (festivo ? 'festivo' : 'cerrado') : ocupado ? 'ocupado' : pendiente ? 'pendiente' : 'libre'
   return {
     dia, iso, pasado, ocupado, pendiente,
+    textoCerrado: cerrado ? (festivo ? t('reserva.festivo') : t('reserva.cerrado')) : '',
     esHoy: iso === hoy.value,
     deshabilitado: pasado || ocupado,
-    clase: [estilos.dayButton, pasado && estilos.dayButtonPast, ocupado && estilos.dayButtonBusy, pendiente && estilos.dayButtonPending],
-    etiqueta: t('reserva.estadoDia', { dia: fechaLarga(iso), estado: t(`reserva.estados.${estado}`) })
+    clase: [estilos.dayButton, pasado && estilos.dayButtonPast, ocupado && estilos.dayButtonBusy, cerrado && estilos.dayButtonClosed, pendiente && estilos.dayButtonPending],
+    etiqueta: t('reserva.estadoDia', { dia: fechaLarga(iso), estado: festivo ? `${t('reserva.estados.festivo')} (${festivo})` : t(`reserva.estados.${estado}`) })
   }
 }
 
@@ -103,6 +109,7 @@ async function cargarMes(forzar = false) {
   try {
     const datos = await obtenerDisponibilidad(clave)
     ocupadosPorMes[clave] = new Set(datos.ocupados)
+    cerradosPorMes[clave] = Object.fromEntries((datos.cerrados ?? []).map((c) => [c.fecha, c.festivo ?? '']))
     hoy.value = datos.hoy // la fecha de "hoy" manda la del servidor
   } catch {
     errorCarga.value = true
@@ -118,6 +125,7 @@ watch(claveMes, () => cargarMes(), { immediate: true })
 function alVolver() {
   if (document.visibilityState !== 'visible') return
   Object.keys(ocupadosPorMes).forEach((k) => delete ocupadosPorMes[k])
+  Object.keys(cerradosPorMes).forEach((k) => delete cerradosPorMes[k])
   cargarMes(true)
 }
 onMounted(() => document.addEventListener('visibilitychange', alVolver))
@@ -273,6 +281,7 @@ const { enlace } = useEnlaces()
                       <span :class="estilos.dayNumber">{{ dia.dia }}</span>
                       <span v-if="dia.esHoy" :class="estilos.todayDot" aria-hidden="true" />
                       <span v-if="dia.pendiente" :class="estilos.dayState">{{ t('reserva.pendiente') }}</span>
+                      <span v-else-if="dia.textoCerrado" :class="estilos.dayState" aria-hidden="true">{{ dia.textoCerrado }}</span>
                     </button>
                   </td>
                 </template>
@@ -284,6 +293,7 @@ const { enlace } = useEnlaces()
         <div :class="estilos.legend" role="group" :aria-label="t('reserva.leyenda.titulo')">
           <span :class="estilos.legendItem"><i :class="estilos.legendSwatch" aria-hidden="true" /> {{ t('reserva.leyenda.libre') }}</span>
           <span :class="estilos.legendItem"><i :class="[estilos.legendSwatch, estilos.legendBusy]" aria-hidden="true" /><span>{{ t('reserva.leyenda.ocupado') }} (<span :class="estilos.legendStrike">{{ t('reserva.leyenda.tachado') }}</span>)</span></span>
+          <span :class="estilos.legendItem"><i :class="[estilos.legendSwatch, estilos.legendBusy]" aria-hidden="true" /> {{ t('reserva.leyenda.cerrado') }}</span>
           <span :class="estilos.legendItem"><i :class="[estilos.legendSwatch, estilos.legendPending]" aria-hidden="true" /> {{ t('reserva.leyenda.pendiente') }}</span>
         </div>
         <p :class="estilos.calendarHint">{{ t('reserva.pista') }}</p>

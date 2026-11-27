@@ -72,7 +72,7 @@
     },
     "juegos": {
       "titulo": "Jocs i animació",
-      "texto": "Rialles, moviment i un pla pensat per a la seva edat."
+      "texto": "Rialles, moviment, pinyata i un pla pensat per a la seva edat."
     },
     "decoracion": {
       "antetitulo": "01 / A LA VOSTRA MIDA",
@@ -110,6 +110,7 @@
     "incluyeTitulo": "Què pot incloure",
     "incluye": [
       "Decoració temàtica",
+      "Pinyates temàtiques",
       "Taula dolça",
       "Pastís",
       "Jocs i animació",
@@ -177,17 +178,20 @@
     "estadoDia": "{dia}: {estado}",
     "estados": {
       "pasado": "no disponible",
-      "ocupado": "ocupat",
+      "ocupado": "reservat",
       "pendiente": "pendent",
-      "libre": "lliure"
+      "libre": "lliure",
+      "cerrado": "tancat",
+      "festivo": "festiu, tancat"
     },
     "pendiente": "Pendent",
     "leyenda": {
       "titulo": "Llegenda del calendari",
       "libre": "Lliure",
-      "ocupado": "Ocupat",
+      "ocupado": "Reservat",
       "tachado": "ratllat",
-      "pendiente": "Pendent per a tu"
+      "pendiente": "Pendent per a tu",
+      "cerrado": "Tancat o festiu"
     },
     "pista": "Prem qualsevol dia lliure per explicar-me quina festa teniu en ment. Una sol·licitud pendent encara no bloqueja la data.",
     "cargando": "Carregant la disponibilitat…",
@@ -235,7 +239,9 @@
       "general": "No he pogut guardar la teva sol·licitud. Torna-ho a provar d'aquí a un moment."
     },
     "obligatorios": "Camps obligatoris",
-    "despertando": "Despertant el servidor… La primera visita pot trigar fins a un minut."
+    "despertando": "Despertant el servidor… La primera visita pot trigar fins a un minut.",
+    "cerrado": "Tancat",
+    "festivo": "Festiu"
   },
   "privacidad": {
     "tituloPagina": "Política de privadesa | Festes Illes",
@@ -348,7 +354,7 @@
     "presupuesto": "Consultar una data"
   },
   "seo": {
-    "portada": "Aniversaris infantils a mida a Menorca: decoració, jocs, berenar i animació, organitzats de principi a fi. Una sola festa al dia. Consulta si la teva data està lliure.",
+    "portada": "Aniversaris infantils a mida a Menorca: decoració, jocs, pinyates, berenar i animació, organitzats de principi a fi. Una sola festa al dia. Consulta si la teva data està lliure.",
     "presupuesto": "Mira al calendari quins dies queden lliures i demana pressupost per a l'aniversari del teu petit a Menorca. Resposta en menys de 24 hores.",
     "privacidad": "Com es tracten les dades que comparteixes en demanar pressupost a Festes Illes.",
     "avisoLegal": "Informació legal de Festes Illes, aniversaris infantils a Menorca.",

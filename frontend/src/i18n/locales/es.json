@@ -72,7 +72,7 @@
     },
     "juegos": {
       "titulo": "Juegos y animación",
-      "texto": "Risas, movimiento y un plan pensado para su edad."
+      "texto": "Risas, movimiento, piñata y un plan pensado para su edad."
     },
     "decoracion": {
       "antetitulo": "01 / A VUESTRA MEDIDA",
@@ -110,6 +110,7 @@
     "incluyeTitulo": "Qué puede incluir",
     "incluye": [
       "Decoración temática",
+      "Piñatas temáticas",
       "Mesa dulce",
       "Tarta",
       "Juegos y animación",
@@ -177,17 +178,20 @@
     "estadoDia": "{dia}: {estado}",
     "estados": {
       "pasado": "no disponible",
-      "ocupado": "ocupado",
+      "ocupado": "reservado",
       "pendiente": "pendiente",
-      "libre": "libre"
+      "libre": "libre",
+      "cerrado": "cerrado",
+      "festivo": "festivo, cerrado"
     },
     "pendiente": "Pendiente",
     "leyenda": {
       "titulo": "Leyenda del calendario",
       "libre": "Libre",
-      "ocupado": "Ocupado",
+      "ocupado": "Reservado",
       "tachado": "tachado",
-      "pendiente": "Pendiente para ti"
+      "pendiente": "Pendiente para ti",
+      "cerrado": "Cerrado o festivo"
     },
     "pista": "Pulsa cualquier día libre para contarme qué fiesta tenéis en mente. Una solicitud pendiente todavía no bloquea la fecha.",
     "cargando": "Cargando disponibilidad…",
@@ -235,7 +239,9 @@
       "general": "No he podido guardar tu solicitud. Inténtalo de nuevo en un momento."
     },
     "obligatorios": "Campos obligatorios",
-    "despertando": "Despertando el servidor… La primera visita puede tardar hasta un minuto."
+    "despertando": "Despertando el servidor… La primera visita puede tardar hasta un minuto.",
+    "cerrado": "Cerrado",
+    "festivo": "Festivo"
   },
   "privacidad": {
     "tituloPagina": "Política de privacidad | Festes Illes",
@@ -348,7 +354,7 @@
     "presupuesto": "Consultar una fecha"
   },
   "seo": {
-    "portada": "Cumpleaños infantiles a medida en Menorca: decoración, juegos, merienda y animación, organizados de principio a fin. Una sola fiesta al día. Consulta si tu fecha está libre.",
+    "portada": "Cumpleaños infantiles a medida en Menorca: decoración, juegos, piñatas, merienda y animación, organizados de principio a fin. Una sola fiesta al día. Consulta si tu fecha está libre.",
     "presupuesto": "Mira en el calendario qué días quedan libres y pide presupuesto para el cumpleaños de tu peque en Menorca. Respuesta en menos de 24 horas.",
     "privacidad": "Cómo se tratan los datos que compartes al pedir presupuesto en Festes Illes.",
     "avisoLegal": "Información legal de Festes Illes, cumpleaños infantiles en Menorca.",

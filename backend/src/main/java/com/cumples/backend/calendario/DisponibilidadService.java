@@ -17,12 +17,31 @@ public class DisponibilidadService {
     public static final int MESES_MAXIMOS = 18;
 
     private final DiaBloqueadoRepository dias;
+    private final FestivoImportadoRepository festivos;
     private final Clock reloj;
 
-    public DisponibilidadService(DiaBloqueadoRepository dias, Clock reloj) {
+    public DisponibilidadService(DiaBloqueadoRepository dias, FestivoImportadoRepository festivos, Clock reloj) {
         this.dias = dias;
+        this.festivos = festivos;
         this.reloj = reloj;
     }
+
+    /**
+     * Días cerrados del mes (bloqueados sin ser una fiesta): vacaciones o festivos.
+     * El motivo que escribe la organizadora es privado y NO se envía; solo el nombre del festivo oficial,
+     * que es información pública.
+     */
+    public List<Cerrado> diasCerrados(YearMonth mes) {
+        java.util.Map<LocalDate, String> nombres = festivos.findByFechaBetween(mes.atDay(1), mes.atEndOfMonth()).stream()
+                .collect(Collectors.toMap(FestivoImportado::getFecha, f -> f.getNombre() == null ? "" : f.getNombre()));
+        return dias.findByFechaBetweenOrderByFecha(mes.atDay(1), mes.atEndOfMonth()).stream()
+                .filter(d -> d.getSolicitudId() == null)
+                .map(d -> new Cerrado(d.getFecha(), nombres.get(d.getFecha())))
+                .toList();
+    }
+
+    /** festivo: nombre del festivo oficial, o null si es un cierre (vacaciones, etc.). */
+    public record Cerrado(LocalDate fecha, String festivo) { }
 
     public LocalDate hoy() {
         return LocalDate.now(reloj);

@@ -190,6 +190,10 @@
   text-decoration-thickness: 1.5px;
 }
 
+.dayButtonClosed .dayNumber {
+  text-decoration: none;
+}
+
 .dayButtonPast {
   background: #f2f3f2;
   color: #9da4a1;

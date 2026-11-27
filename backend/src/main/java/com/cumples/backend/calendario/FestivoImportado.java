@@ -24,6 +24,9 @@ public class FestivoImportado {
 
     protected FestivoImportado() { }
 
+    public LocalDate getFecha() { return fecha; }
+    public String getNombre() { return nombre; }
+
     public FestivoImportado(LocalDate fecha, String nombre, Instant ahora) {
         this.fecha = fecha;
         this.nombre = nombre;

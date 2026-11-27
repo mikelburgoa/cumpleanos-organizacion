@@ -34,7 +34,7 @@ public class DisponibilidadController {
         if (!servicio.mesPermitido(ym)) {
             throw new PeticionInvalidaException("mes_fuera_de_rango");
         }
-        return new DisponibilidadMes(ym.toString(), servicio.hoy(), servicio.diasOcupados(ym));
+        return new DisponibilidadMes(ym.toString(), servicio.hoy(), servicio.diasOcupados(ym), servicio.diasCerrados(ym));
     }
 
     /** GET /api/public/disponibilidad/sabados → para la etiqueta de la portada. */
@@ -43,5 +43,6 @@ public class DisponibilidadController {
         return servicio.resumenSabados();
     }
 
-    public record DisponibilidadMes(String mes, LocalDate hoy, List<LocalDate> ocupados) { }
+    /** ocupados: todos los días no disponibles; cerrados: cuáles de ellos son cierres o festivos (el resto, fiestas). */
+    public record DisponibilidadMes(String mes, LocalDate hoy, List<LocalDate> ocupados, List<DisponibilidadService.Cerrado> cerrados) { }
 }
