@@ -37,10 +37,13 @@ public class AuthService {
      */
     private final String hashFicticio;
     private final ContrasenasFiltradas filtradas;
+    private final DispositivoConocidoRepository conocidos;
 
     public AuthService(AdminUsuarioRepository admins, PasswordEncoder encoder, JwtEncoder jwtEncoder, Clock reloj,
-                       ContrasenasFiltradas filtradas, @Value("${app.jwt.duracion-horas:8}") long horas) {
+                       ContrasenasFiltradas filtradas, DispositivoConocidoRepository conocidos,
+                       @Value("${app.jwt.duracion-horas:8}") long horas) {
         this.filtradas = filtradas;
+        this.conocidos = conocidos;
         this.admins = admins;
         this.encoder = encoder;
         this.jwtEncoder = jwtEncoder;
@@ -52,6 +55,17 @@ public class AuthService {
     /** Devuelve el token o lanza CredencialesInvalidasException. Mismo error para todo caso de fallo. */
     @Transactional(noRollbackFor = CredencialesInvalidasException.class)
     public Acceso login(String email, String password) {
+        return login(email, password, null);
+    }
+
+    /**
+     * Si la cuenta está bloqueada por fallos (que puede provocar cualquiera que sepa el email),
+     * la contraseña correcta sigue valiendo desde un navegador donde ya se ha entrado antes:
+     * así un atacante no puede dejar a la administradora fuera del panel, y para él el bloqueo sigue igual.
+     * Solo cuenta el identificador aleatorio del navegador (no el User-Agent, que se puede inventar).
+     */
+    @Transactional(noRollbackFor = CredencialesInvalidasException.class)
+    public Acceso login(String email, String password, String dispositivo) {
         Instant ahora = Instant.now(reloj);
         AdminUsuario admin = admins.findByEmailIgnoreCase(email == null ? "" : email.strip()).orElse(null);
 
@@ -62,7 +76,7 @@ public class AuthService {
             encoder.matches(password, hashFicticio);
             throw new CredencialesInvalidasException();
         }
-        if (admin.estaBloqueado(ahora)) {
+        if (admin.estaBloqueado(ahora) && !dispositivoConocido(admin, dispositivo)) {
             log.warn("Intento de acceso a una cuenta bloqueada (id {})", admin.getId());
             throw new CredencialesInvalidasException();
         }
@@ -116,6 +130,11 @@ public class AuthService {
         String token = jwtEncoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims))
                 .getTokenValue();
         return new Sesion(token, expira, admin.getNombre());
+    }
+
+    private boolean dispositivoConocido(AdminUsuario admin, String dispositivo) {
+        if (dispositivo == null || dispositivo.isBlank()) return false;
+        return conocidos.findByAdminIdAndHash(admin.getId(), com.cumples.backend.opinion.TokenInvitacion.hash(dispositivo.strip())).isPresent();
     }
 
     public record Sesion(String token, Instant expiraEn, String nombre) { }

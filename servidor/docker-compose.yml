@@ -42,6 +42,8 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       ADMIN_NOMBRE: ${ADMIN_NOMBRE}
       ADMIN_PASSWORD_INICIAL: ${ADMIN_PASSWORD_INICIAL}
+      # Plan B si se olvida la contraseña del panel (sin email): pon una nueva, reinicia el backend, entra y bórrala
+      ADMIN_RESET_PASSWORD: ${ADMIN_RESET_PASSWORD:-}
       CORS_ORIGINS: https://${SITIO}
       URL_WEB: https://${SITIO}
       URL_PANEL: https://${SITIO}/admin

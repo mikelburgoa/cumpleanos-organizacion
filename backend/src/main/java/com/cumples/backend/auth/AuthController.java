@@ -32,7 +32,7 @@ public class AuthController {
     public AuthService.Sesion login(@Valid @RequestBody Credenciales c, jakarta.servlet.http.HttpServletRequest req) {
         AuthService.Acceso acceso;
         try {
-            acceso = auth.login(c.email(), c.password());
+            acceso = auth.login(c.email(), c.password(), c.dispositivo());
         } catch (CredencialesInvalidasException e) {
             registro.registrar((Long) null, "ACCESO_FALLIDO", null); // no guardamos el email probado
             throw e;
