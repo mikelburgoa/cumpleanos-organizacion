@@ -1,3 +1,10 @@
+# Opciones globales.
+# default_sni: si el cliente no dice a qué nombre se conecta (pasa al entrar por IP, por ejemplo
+# https://192.168.1.39 o las herramientas de pentest), se usa el certificado de SITIO.
+{
+	default_sni {$SITIO}
+}
+
 # SITIO viene del archivo .env (por ejemplo festes.lab).
 # "tls internal": Caddy crea su propia autoridad de certificados. En un laboratorio sin
 # dominio real es lo que toca; el navegador avisará la primera vez (ver la guía).

@@ -1,12 +1,14 @@
 package com.cumples.backend.comun;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.util.UriUtils;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -39,11 +41,31 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
     private static final String PREFIJO_OPINION = "/api/public/opiniones/invitacion/";
 
     /** Qué acción limitar para esta petición, o null si no se limita. */
-    private static String accion(HttpServletRequest req) {
+    static String accion(HttpServletRequest req) {
         if (!"POST".equals(req.getMethod())) return null;
-        String uri = req.getRequestURI();
-        if (uri.startsWith(PREFIJO_OPINION)) return "opinion";
-        return RUTAS.get(uri);
+        String ruta = rutaNormalizada(req);
+        if (ruta.startsWith(PREFIJO_OPINION)) return "opinion";
+        return RUTAS.get(ruta);
+    }
+
+    /**
+     * La ruta tal como la entiende Spring al elegir el controlador: decodificada (%6c = l), sin
+     * parámetros ";…", sin barras repetidas ni barra final. Si se comparase la ruta sin decodificar,
+     * /api/auth/%6cogin se saltaría el límite pero llegaría igualmente al login.
+     */
+    static String rutaNormalizada(HttpServletRequest req) {
+        String ruta = req.getRequestURI();
+        String contexto = req.getContextPath();
+        if (contexto != null && !contexto.isEmpty() && ruta.startsWith(contexto)) ruta = ruta.substring(contexto.length());
+        ruta = ruta.replaceAll(";[^/]*", "");
+        try {
+            ruta = UriUtils.decode(ruta, StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            return ruta; // codificación rota: Spring la rechazará igualmente
+        }
+        ruta = ruta.replaceAll("/{2,}", "/");
+        if (ruta.length() > 1 && ruta.endsWith("/")) ruta = ruta.substring(0, ruta.length() - 1);
+        return ruta;
     }
 
     @Override
