@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { cerrarSesion } from '../../services/auth'
 import { contadores, refrescarContadores } from '../../composables/panel'
@@ -29,7 +29,12 @@ function salir() {
   router.replace('/admin/login')
 }
 
-onMounted(refrescarContadores)
+// Mientras se ve el panel, la página no se desplaza: solo la zona central (ver panel.css)
+onMounted(() => {
+  document.documentElement.classList.add('modo-panel')
+  refrescarContadores()
+})
+onUnmounted(() => document.documentElement.classList.remove('modo-panel'))
 </script>
 
 <template>
@@ -81,11 +86,16 @@ onMounted(refrescarContadores)
 
 <style scoped>
 .marco { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; background: #f6f4ee; }
+/* En escritorio, como una aplicación: la página no se mueve; el menú queda fijo y solo se desplaza el contenido */
+@media (min-width: 901px) {
+  .marco { height: 100dvh; overflow: hidden; }
+  .contenido { height: 100dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+}
 .saltar { position: absolute; left: -999px; top: 8px; z-index: 10; padding: 10px 14px; background: var(--yellow); color: var(--night); font-weight: 700; }
 .saltar:focus { left: 8px; }
 
 .lateral { background: var(--night); color: var(--cream); }
-.lateral-dentro { position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px; overflow-y: auto; }
+.lateral-dentro { height: 100dvh; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px; overflow-y: auto; }
 .marca { display: flex; align-items: center; gap: 12px; padding: 0 8px; color: var(--cream); text-decoration: none; }
 .marca > span { display: flex; flex-direction: column; }
 .marca-nombre { font-weight: 600; font-size: 19px; letter-spacing: -.03em; }
@@ -102,8 +112,8 @@ onMounted(refrescarContadores)
 .lateral-pie button:hover { color: var(--cream); background: rgba(253,252,249,.06); }
 .lateral a:focus-visible, .lateral button:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 
-.contenido { padding: 36px clamp(16px, 3vw, 48px) 64px; min-width: 0; outline: none; }
-.contenido-dentro { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.contenido { padding: 28px clamp(16px, 3vw, 48px) 48px; min-width: 0; box-sizing: border-box; outline: none; }
+.contenido-dentro { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
 .cabecera-pagina { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
 .pagina-eyebrow { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--teal); }
 h1 { margin: 0; font: 400 clamp(30px, 4vw, 38px)/1.1 'Young Serif', serif; letter-spacing: -.04em; color: var(--navy); }

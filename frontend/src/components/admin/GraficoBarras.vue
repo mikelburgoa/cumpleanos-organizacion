@@ -83,7 +83,7 @@ const texto = (d) => `${d.valor} ${props.unidad}`.trim()
 .grafico { margin: 0; --serie: #008c99; --serie-encima: #33a7b1; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.vertical { position: relative; height: 200px; margin: 8px 0 28px 28px; }
+.vertical { position: relative; height: 140px; margin: 14px 0 26px 28px; }
 .rejilla { position: absolute; inset: 0; }
 .linea { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(11,46,79,.08); }
 .linea span { position: absolute; left: -28px; top: -8px; width: 22px; text-align: right; font-size: 11px; color: var(--muted); }
@@ -110,7 +110,7 @@ const texto = (d) => `${d.valor} ${props.unidad}`.trim()
 .tooltip-fila { bottom: auto; top: 50%; left: auto; right: 0; transform: translateY(-50%); }
 
 .zona:focus-visible, .fila-zona:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-.tabla { margin-top: 12px; font-size: 13px; }
+.tabla { margin-top: 6px; font-size: 13px; }
 .tabla summary { cursor: pointer; color: var(--teal); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
 .tabla table { width: 100%; border-collapse: collapse; margin-top: 6px; }
 .tabla th, .tabla td { padding: 6px 8px; border-bottom: 1px solid rgba(11,46,79,.08); text-align: left; font-weight: 400; }

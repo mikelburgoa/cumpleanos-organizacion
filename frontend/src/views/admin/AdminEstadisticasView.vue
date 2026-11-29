@@ -150,10 +150,12 @@ onMounted(async () => {
 .periodo button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .sin-margen { margin: 0; padding: 0; }
 .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-.cifra { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 6px; background: #fff; border: 1px solid rgba(11,46,79,.08); }
+.cifra { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 6px; background: #fff; border: 1px solid rgba(11,46,79,.08); }
 .cifra-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--teal); }
-.cifra-num { font: 400 36px/1 'Young Serif', serif; letter-spacing: -.03em; color: var(--navy); }
+.cifra-num { font: 400 30px/1 'Young Serif', serif; letter-spacing: -.03em; color: var(--navy); }
 .cifra-texto { font-size: 13px; line-height: 1.45; color: var(--muted); }
-.bloque h2 { font-size: 20px; margin: 0 0 6px; }
-.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; align-items: start; }
+.bloque { padding: 18px 22px; }
+.bloque h2 { font-size: 19px; margin: 0 0 4px; }
+.bloque .ayuda { margin: 0 0 4px; }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start; }
 </style>

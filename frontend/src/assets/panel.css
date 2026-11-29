@@ -42,3 +42,8 @@
 .login .login-ver input { min-height: 0; }
 .login .login-requisitos { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 4px; font-size: 13px; color: #5d7485; }
 .login .login-requisitos li.ok { color: #1e5b33; }
+
+/* Panel en escritorio: la página queda quieta y solo se desplaza la zona central (AdminMarco) */
+@media (min-width: 901px) {
+  html.modo-panel, html.modo-panel body { height: 100%; overflow: hidden; }
+}
