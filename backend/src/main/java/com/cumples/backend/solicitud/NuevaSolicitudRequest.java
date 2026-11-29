@@ -1,10 +1,13 @@
 package com.cumples.backend.solicitud;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -24,8 +27,17 @@ public record NuevaSolicitudRequest(
         @AssertTrue Boolean aceptaPrivacidad,
         @Pattern(regexp = "^(es|ca)$") String idioma,
         /** Campo trampa: invisible para personas, los bots lo rellenan. */
-        String web
+        String web,
+        /** Presupuesto aproximado (opcional): cuántos niños y qué servicios marcó. El precio lo calcula el servidor. */
+        @Min(1) @Max(200) Integer ninos,
+        @Size(max = 20) List<@Size(max = 60) String> servicios
 ) {
+
+    /** Sin presupuesto (formularios antiguos y tests). */
+    public NuevaSolicitudRequest(LocalDate fecha, Franja franja, String mensaje, String nombre, String email, String telefono,
+                                 Boolean aceptaPrivacidad, String idioma, String web) {
+        this(fecha, franja, mensaje, nombre, email, telefono, aceptaPrivacidad, idioma, web, null, null);
+    }
 
     /** Hace falta al menos una forma de contactar. */
     @AssertTrue(message = "contacto_requerido")

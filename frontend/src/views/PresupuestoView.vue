@@ -167,13 +167,6 @@ const estimacion = computed(() => {
   return { total: base + servicios }
 })
 const precioServicio = (e) => (e.porNino ? t('reserva.estimacion.porNino', { precio: e.precio }) : `+${e.precio} €`)
-// Con precios publicados se reserva sitio en el mensaje para el resumen (el servidor admite 1200 caracteres)
-const maxDescripcion = computed(() => (precios.value ? 1000 : 1200))
-function resumenPresupuesto() {
-  if (!estimacion.value?.total && estimacion.value?.total !== 0) return ''
-  const extras = form.extras.map((i) => nombreExtra(precios.value.extras[i])).join(', ') || t('reserva.estimacion.ninguno')
-  return '\n\n— ' + t('reserva.estimacion.resumen', { ninos: ninosNumero.value || '?', extras, precio: estimacion.value.total })
-}
 
 const franjas = ['manana', 'tarde', 'completo']
 const whatsappDia = computed(() =>
@@ -217,7 +210,7 @@ function validar() {
   const nombre = form.nombre.trim().length
 
   if (!form.franja) errores.franja = t('reserva.errores.franja')
-  if (descripcion < 8 || descripcion > maxDescripcion.value) errores.descripcion = t('reserva.errores.descripcion')
+  if (descripcion < 8 || descripcion > 1200) errores.descripcion = t('reserva.errores.descripcion')
   if (nombre < 2 || nombre > 100) errores.nombre = t('reserva.errores.nombre')
   if (!c || !(c.includes('@') ? emailOk : telefonoOk)) errores.contacto = t('reserva.errores.contacto')
   if (!form.privacidad) errores.privacidad = t('reserva.errores.privacidad')
@@ -236,7 +229,11 @@ async function enviar() {
 
   enviando.value = true
   try {
-    await enviarSolicitud({ fecha: fechaElegida.value, ...form, descripcion: form.descripcion.trim() + resumenPresupuesto(), idioma: locale.value })
+    await enviarSolicitud({
+      fecha: fechaElegida.value, ...form, idioma: locale.value,
+      ninos: precios.value ? ninosNumero.value || null : null,
+      servicios: precios.value ? form.extras.map((i) => precios.value.extras[i]?.nombreEs).filter(Boolean) : []
+    })
     fechaPendiente.value = fechaElegida.value
     guardarPendiente(fechaElegida.value)
     exito.value = true
@@ -401,7 +398,7 @@ const { enlace } = useEnlaces()
               v-model="form.descripcion"
               :class="estilos.textarea"
               :placeholder="t('reserva.descripcion.placeholder')"
-              :maxlength="maxDescripcion"
+              maxlength="1200"
               required
               :aria-invalid="Boolean(errores.descripcion)"
               :aria-describedby="errores.descripcion ? 'error-descripcion' : undefined"

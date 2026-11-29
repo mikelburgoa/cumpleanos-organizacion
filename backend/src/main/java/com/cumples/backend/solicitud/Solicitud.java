@@ -69,6 +69,15 @@ public class Solicitud {
     @Column(name = "aviso_opinion_en")
     private Instant avisoOpinionEn;
 
+    /** Presupuesto aproximado: niños, servicios elegidos (nombres en castellano) y precio calculado en el servidor. */
+    private Integer ninos;
+
+    @Column(length = 500)
+    private String servicios;
+
+    @Column(name = "precio_aproximado")
+    private Integer precioAproximado;
+
     /** Notas internas de la organizadora: no las ve la familia. */
     @Column(length = 2000)
     private String notas;
@@ -114,6 +123,15 @@ public class Solicitud {
     public void marcarAvisoOpinion(Instant ahora) { this.avisoOpinionEn = ahora; }
 
     public String getNotas() { return notas; }
+    public Integer getNinos() { return ninos; }
+    public String getServicios() { return servicios; }
+    public Integer getPrecioAproximado() { return precioAproximado; }
+
+    public void fijarPresupuesto(Integer ninos, String servicios, Integer precioAproximado) {
+        this.ninos = ninos;
+        this.servicios = servicios;
+        this.precioAproximado = precioAproximado;
+    }
 
     public void cambiarNotas(String notas) {
         this.notas = notas == null || notas.isBlank() ? null : notas.strip();

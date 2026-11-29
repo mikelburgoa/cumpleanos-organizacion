@@ -43,6 +43,7 @@ public class AvisoNuevaSolicitud {
         String franja = franja(s.franja());
         String contacto = s.telefono() != null ? "Teléfono: " + s.telefono() : "Email: " + s.email();
         String idioma = "ca".equals(s.idioma()) ? "catalán" : "castellano";
+        String presupuesto = presupuesto(s);
 
         // El asunto no lleva datos que escriba la familia (ni saltos de línea ni texto libre)
         String asunto = "Nueva solicitud: " + fecha + " (" + franja + ")";
@@ -55,12 +56,13 @@ public class AvisoNuevaSolicitud {
                 Nombre: %s
                 %s
                 Idioma: %s
-
+                %s
                 Mensaje:
                 %s
 
                 Gestiónala en el panel: %s
-                """.formatted(fecha, franja, s.nombre(), contacto, idioma, s.mensaje(), urlPanel);
+                """.formatted(fecha, franja, s.nombre(), contacto, idioma,
+                        presupuesto.isEmpty() ? "" : "Presupuesto: " + presupuesto + "\n", s.mensaje(), urlPanel);
 
         // En el HTML todo lo que escribió la familia va escapado: no puede colar etiquetas ni enlaces
         String html = """
@@ -72,13 +74,25 @@ public class AvisoNuevaSolicitud {
                     <tr><td style="padding:2px 16px 2px 0;color:#2C4A66">Nombre</td><td>%s</td></tr>
                     <tr><td style="padding:2px 16px 2px 0;color:#2C4A66">Contacto</td><td>%s</td></tr>
                     <tr><td style="padding:2px 16px 2px 0;color:#2C4A66">Idioma</td><td>%s</td></tr>
+                    %s
                   </table>
                   <p style="font-size:14px;line-height:1.6;white-space:pre-line;background:#F3F8F9;padding:12px 14px;margin:16px 0">%s</p>
                   <a href="%s" style="display:inline-block;background:#F2C14E;color:#07213A;padding:12px 18px;text-decoration:none;font-weight:bold">Abrir el panel</a>
                 </div>
-                """.formatted(e(fecha), e(franja), e(s.nombre()), e(contacto), e(idioma), e(s.mensaje()), e(urlPanel));
+                """.formatted(e(fecha), e(franja), e(s.nombre()), e(contacto), e(idioma),
+                        presupuesto.isEmpty() ? "" : "<tr><td style=\"padding:2px 16px 2px 0;color:#2C4A66\">Presupuesto</td><td>" + e(presupuesto) + "</td></tr>",
+                        e(s.mensaje()), e(urlPanel));
 
         email.enviar(destino, asunto, texto, html);
+    }
+
+    /** "15 niños · Merienda, Piñata · aprox. 85 €" (vacío si no marcó nada). */
+    static String presupuesto(SolicitudCreadaEvent s) {
+        java.util.List<String> partes = new java.util.ArrayList<>();
+        if (s.ninos() != null) partes.add(s.ninos() + (s.ninos() == 1 ? " niño" : " niños"));
+        if (s.servicios() != null) partes.add(s.servicios());
+        if (s.precioAproximado() != null) partes.add("aprox. " + s.precioAproximado() + " €");
+        return String.join(" · ", partes);
     }
 
     private static String e(String s) {

@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { cerrarSesion } from '../../services/auth'
 import { contadores, refrescarContadores } from '../../composables/panel'
@@ -17,6 +17,7 @@ const MENU = [
   { to: '/admin/solicitudes', texto: 'Solicitudes', icono: 'M4 4h16v16H4zM4 13h4l2 3h4l2-3h4', contador: 'nuevas' },
   { to: '/admin/calendario', texto: 'Calendario', icono: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4' },
   { to: '/admin/opiniones', texto: 'Opiniones', icono: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', contador: 'opiniones' },
+  { to: '/admin/estadisticas', texto: 'Estadísticas', icono: 'M4 20V10M10 20V4M16 20v-7M3 20h18' },
   { to: '/admin/precios', texto: 'Precios', icono: 'M20 12l-8 8-9-9V3h8zM7.5 7.5h.01' },
   { to: '/admin/preguntas', texto: 'Preguntas', icono: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5h.01' },
   { to: '/admin/fotos', texto: 'Fotos', icono: 'M3 4h18v16H3zM21 17l-5-5-9 8M9 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' },
@@ -28,7 +29,12 @@ function salir() {
   router.replace('/admin/login')
 }
 
-onMounted(refrescarContadores)
+// Mientras se ve el panel, la página no se desplaza: solo la zona central (ver panel.css)
+onMounted(() => {
+  document.documentElement.classList.add('modo-panel')
+  refrescarContadores()
+})
+onUnmounted(() => document.documentElement.classList.remove('modo-panel'))
 </script>
 
 <template>
@@ -80,11 +86,16 @@ onMounted(refrescarContadores)
 
 <style scoped>
 .marco { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; background: #f6f4ee; }
+/* En escritorio, como una aplicación: la página no se mueve; el menú queda fijo y solo se desplaza el contenido */
+@media (min-width: 901px) {
+  .marco { height: 100dvh; overflow: hidden; }
+  .contenido { height: 100dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+}
 .saltar { position: absolute; left: -999px; top: 8px; z-index: 10; padding: 10px 14px; background: var(--yellow); color: var(--night); font-weight: 700; }
 .saltar:focus { left: 8px; }
 
 .lateral { background: var(--night); color: var(--cream); }
-.lateral-dentro { position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px; overflow-y: auto; }
+.lateral-dentro { height: 100dvh; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px; overflow-y: auto; }
 .marca { display: flex; align-items: center; gap: 12px; padding: 0 8px; color: var(--cream); text-decoration: none; }
 .marca > span { display: flex; flex-direction: column; }
 .marca-nombre { font-weight: 600; font-size: 19px; letter-spacing: -.03em; }
@@ -101,8 +112,8 @@ onMounted(refrescarContadores)
 .lateral-pie button:hover { color: var(--cream); background: rgba(253,252,249,.06); }
 .lateral a:focus-visible, .lateral button:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 
-.contenido { padding: 36px clamp(16px, 3vw, 48px) 64px; min-width: 0; outline: none; }
-.contenido-dentro { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.contenido { padding: 28px clamp(16px, 3vw, 48px) 48px; min-width: 0; box-sizing: border-box; outline: none; }
+.contenido-dentro { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
 .cabecera-pagina { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
 .pagina-eyebrow { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--teal); }
 h1 { margin: 0; font: 400 clamp(30px, 4vw, 38px)/1.1 'Young Serif', serif; letter-spacing: -.04em; color: var(--navy); }

@@ -65,4 +65,43 @@ class ContenidoServiceTest {
         assertThat(servicio.preciosPublicos().publicados()).isTrue();
         assertThat(servicio.preciosPublicos().tarde()).isEqualTo(180);
     }
+
+    private void conTarifas() {
+        ReflectionTestUtils.setField(tarifa, "publicada", true);
+        ReflectionTestUtils.setField(tarifa, "precioTarde", 50);
+        when(extras.findAllByOrderByOrden()).thenReturn(List.of(
+                new TarifaExtra(0, "Merienda", "Berenar", 4, true),
+                new TarifaExtra(1, "Piñata", "Pinyata", 25, false)));
+    }
+
+    @Test
+    void elServidorCalculaElPrecioConSusTarifas() {
+        conTarifas();
+        var e = servicio.estimar(com.cumples.backend.solicitud.Franja.TARDE, 10, List.of("Berenar", "piñata"));
+        assertThat(e.servicios()).isEqualTo("Merienda, Piñata"); // reconoce el nombre en catalán y sin mayúsculas
+        assertThat(e.precio()).isEqualTo(50 + 4 * 10 + 25);
+    }
+
+    @Test
+    void ignoraServiciosInventados() {
+        conTarifas();
+        var e = servicio.estimar(com.cumples.backend.solicitud.Franja.TARDE, 10, List.of("Castillo hinchable gratis"));
+        assertThat(e.servicios()).isNull();
+        assertThat(e.precio()).isEqualTo(50);
+    }
+
+    @Test
+    void sinNinosNoCalculaLoQueVaPorNino() {
+        conTarifas();
+        assertThat(servicio.estimar(com.cumples.backend.solicitud.Franja.TARDE, null, List.of("Merienda")).precio()).isNull();
+    }
+
+    @Test
+    void sinPreciosPublicadosNoHayPrecioPeroSeGuardaLoElegido() {
+        when(extras.findAllByOrderByOrden()).thenReturn(List.of(new TarifaExtra(0, "Piñata", "Pinyata", 25, false)));
+        var e = servicio.estimar(com.cumples.backend.solicitud.Franja.MANANA, 8, List.of("Piñata"));
+        assertThat(e.precio()).isNull();
+        assertThat(e.servicios()).isEqualTo("Piñata");
+        assertThat(e.ninos()).isEqualTo(8);
+    }
 }
