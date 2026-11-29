@@ -12,10 +12,12 @@ export const CONTACTO = {
 }
 
 // Datos que exige la LSSI en el aviso legal y el RGPD en la política de privacidad
+// ⚠️ FICTICIOS (web de práctica): persona, NIF y dirección inventados. Si la web pasa a ser real,
+// poner aquí los datos del titular de verdad.
 export const TITULAR = {
-  nombre: '[NOMBRE Y APELLIDOS]',
-  nif: '[NIF]',
-  direccion: '[DIRECCIÓN POSTAL], Menorca'
+  nombre: 'Mikel Sanz Ferrer',
+  nif: '00000000T',
+  direccion: "Carrer de l'Exemple, 0, 07701 Maó, Menorca"
 }
 
 /** Datos para rellenar los textos legales ({nombre}, {nif}, {direccion}, {email}). */
