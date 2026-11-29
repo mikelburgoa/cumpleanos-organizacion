@@ -184,7 +184,7 @@ onMounted(cargar)
               <button type="button" class="fila" :aria-pressed="sel?.id === s.id" @click="elegir(s)">
                 <span class="fecha"><span class="fecha-dia">{{ fechaBloque(s.fecha).dia }}</span><span class="fecha-mes">{{ fechaBloque(s.fecha).mes }}</span></span>
                 <span class="fila-texto">
-                  <span class="fila-nombre">{{ s.nombre }}<span v-if="s.notas" class="con-notas" title="Tiene notas internas">· nota</span></span>
+                  <span class="fila-nombre">{{ s.nombre }}<span v-if="s.precioAproximado !== null && s.precioAproximado !== undefined" class="fila-precio">≈ {{ s.precioAproximado }} €</span><span v-if="s.notas" class="con-notas" title="Tiene notas internas">· nota</span></span>
                   <span class="fila-resumen">{{ primeraLinea(s.mensaje) || FRANJAS[s.franja] }}</span>
                 </span>
                 <span class="fila-cuando">{{ s.estado === 'NUEVA' ? haceCuanto(s.creadaEn) : FRANJAS[s.franja] }}</span>
@@ -202,6 +202,15 @@ onMounted(cargar)
             <p class="detalle-meta">{{ FRANJAS[sel.franja] }} · {{ sel.idioma === 'ca' ? 'Català' : 'Castellano' }} · recibida {{ haceCuanto(sel.creadaEn) }}</p>
           </div>
           <span :class="['estado', `estado-${sel.estado.toLowerCase()}`]">{{ ESTADOS[sel.estado].singular }}</span>
+        </div>
+
+        <div v-if="sel.ninos || sel.servicios || sel.precioAproximado !== null" class="presupuesto">
+          <p class="presupuesto-titulo">LO QUE HA MARCADO</p>
+          <ul class="presupuesto-datos">
+            <li v-if="sel.ninos"><strong>{{ sel.ninos }}</strong> {{ sel.ninos === 1 ? 'niño' : 'niños' }}</li>
+            <li v-for="sv in (sel.servicios ? sel.servicios.split(', ') : [])" :key="sv">{{ sv }}</li>
+          </ul>
+          <p v-if="sel.precioAproximado !== null && sel.precioAproximado !== undefined" class="presupuesto-precio">Precio aproximado: <strong>{{ sel.precioAproximado }} €</strong></p>
         </div>
 
         <!-- El mensaje se muestra como texto: Vue lo escapa, así que no puede inyectar HTML -->
@@ -282,6 +291,13 @@ onMounted(cargar)
 .fecha-mes { font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--teal); margin-top: 3px; }
 .fila-texto { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .fila-nombre { font-size: 15px; font-weight: 600; }
+.fila-precio { margin-left: 8px; padding: 1px 6px; border-radius: 2px; background: #e4f1ec; color: var(--navy); font-size: 12px; font-weight: 600; }
+.presupuesto { padding: 12px 14px; border: 1px solid rgba(26,127,134,.25); border-radius: 4px; background: #f4faf8; display: flex; flex-direction: column; gap: 8px; }
+.presupuesto-titulo { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--teal); }
+.presupuesto-datos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.presupuesto-datos li { padding: 3px 8px; border-radius: 2px; background: #fff; border: 1px solid rgba(11,46,79,.12); font-size: 13px; }
+.presupuesto-precio { margin: 0; font-size: 14px; }
+.presupuesto-precio strong { font: 400 20px 'Young Serif', serif; }
 .con-notas { margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--teal); }
 .fila-resumen { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fila-cuando { flex: 0 0 auto; font-size: 12px; color: var(--muted); }

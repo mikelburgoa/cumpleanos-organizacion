@@ -39,6 +39,7 @@ const router = createRouter({
     { path: '/admin/restablecer', name: 'admin-restablecer', component: () => import('../views/admin/AdminRestablecerView.vue') },
     { path: '/admin', name: 'admin', component: () => import('../views/admin/AdminInicioView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/solicitudes', name: 'admin-solicitudes', component: () => import('../views/admin/AdminSolicitudesView.vue'), meta: { requiereAdmin: true } },
+    { path: '/admin/estadisticas', name: 'admin-estadisticas', component: () => import('../views/admin/AdminEstadisticasView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/precios', name: 'admin-precios', component: () => import('../views/admin/AdminPreciosView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/preguntas', name: 'admin-preguntas', component: () => import('../views/admin/AdminPreguntasView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/calendario', name: 'admin-calendario', component: () => import('../views/admin/AdminCalendarioView.vue'), meta: { requiereAdmin: true } },

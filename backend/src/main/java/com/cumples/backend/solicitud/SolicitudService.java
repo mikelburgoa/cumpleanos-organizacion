@@ -22,9 +22,11 @@ public class SolicitudService {
     private final DisponibilidadService disponibilidad;
     private final Clock reloj;
     private final ApplicationEventPublisher eventos;
+    private final com.cumples.backend.contenido.ContenidoService contenido;
 
     public SolicitudService(SolicitudRepository solicitudes, DisponibilidadService disponibilidad, Clock reloj,
-                            ApplicationEventPublisher eventos) {
+                            ApplicationEventPublisher eventos, com.cumples.backend.contenido.ContenidoService contenido) {
+        this.contenido = contenido;
         this.solicitudes = solicitudes;
         this.disponibilidad = disponibilidad;
         this.reloj = reloj;
@@ -53,9 +55,13 @@ public class SolicitudService {
                 limpiar(r.telefono()),
                 r.idioma() == null ? "es" : r.idioma(),
                 Instant.now(reloj)));
+        // El precio se calcula aquí con las tarifas guardadas: nunca nos fiamos de un precio que mande el navegador
+        var presupuesto = contenido.estimar(r.franja(), r.ninos(), r.servicios());
+        guardada.fijarPresupuesto(presupuesto.ninos(), presupuesto.servicios(), presupuesto.precio());
         // El aviso por email se envía cuando la transacción se confirma (ver AvisoNuevaSolicitud)
         eventos.publishEvent(new SolicitudCreadaEvent(guardada.getId(), guardada.getFechaEvento(), guardada.getFranja(),
-                guardada.getNombre(), guardada.getEmail(), guardada.getTelefono(), guardada.getIdioma(), guardada.getMensaje()));
+                guardada.getNombre(), guardada.getEmail(), guardada.getTelefono(), guardada.getIdioma(), guardada.getMensaje(),
+                guardada.getNinos(), guardada.getServicios(), guardada.getPrecioAproximado()));
         // No registramos datos personales en los logs (RGPD)
         log.info("Nueva solicitud para el {}", r.fecha());
     }

@@ -98,11 +98,13 @@ public class GestionSolicitudesService {
 
     public record SolicitudDto(Long id, LocalDate fecha, Franja franja, String mensaje, String nombre,
                                String email, String telefono, String idioma, EstadoSolicitud estado, Instant creadaEn,
-                               Instant opinionPedidaEn, String opinionCanal, String notas) {
+                               Instant opinionPedidaEn, String opinionCanal, String notas,
+                               Integer ninos, String servicios, Integer precioAproximado) {
         static SolicitudDto de(Solicitud s) {
             return new SolicitudDto(s.getId(), s.getFechaEvento(), s.getFranja(), s.getMensaje(), s.getNombre(),
                     s.getEmail(), s.getTelefono(), s.getIdioma(), s.getEstado(), s.getCreadaEn(),
-                    s.getOpinionPedidaEn(), s.getOpinionCanal(), s.getNotas());
+                    s.getOpinionPedidaEn(), s.getOpinionCanal(), s.getNotas(),
+                    s.getNinos(), s.getServicios(), s.getPrecioAproximado());
         }
     }
 }

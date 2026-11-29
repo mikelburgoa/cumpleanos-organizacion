@@ -17,6 +17,7 @@ const MENU = [
   { to: '/admin/solicitudes', texto: 'Solicitudes', icono: 'M4 4h16v16H4zM4 13h4l2 3h4l2-3h4', contador: 'nuevas' },
   { to: '/admin/calendario', texto: 'Calendario', icono: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4' },
   { to: '/admin/opiniones', texto: 'Opiniones', icono: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', contador: 'opiniones' },
+  { to: '/admin/estadisticas', texto: 'Estadísticas', icono: 'M4 20V10M10 20V4M16 20v-7M3 20h18' },
   { to: '/admin/precios', texto: 'Precios', icono: 'M20 12l-8 8-9-9V3h8zM7.5 7.5h.01' },
   { to: '/admin/preguntas', texto: 'Preguntas', icono: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5h.01' },
   { to: '/admin/fotos', texto: 'Fotos', icono: 'M3 4h18v16H3zM21 17l-5-5-9 8M9 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' },

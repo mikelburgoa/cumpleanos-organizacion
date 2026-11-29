@@ -8,7 +8,7 @@ export function obtenerDisponibilidad(mes) {
 const FRANJAS = { manana: 'MANANA', tarde: 'TARDE', completo: 'DIA_COMPLETO' }
 
 /** Traduce el formulario al formato que espera el backend. */
-export function enviarSolicitud({ fecha, franja, descripcion, nombre, contacto, privacidad, idioma, web }) {
+export function enviarSolicitud({ fecha, franja, descripcion, nombre, contacto, privacidad, idioma, web, ninos = null, servicios = [] }) {
   const c = contacto.trim()
   const esEmail = c.includes('@')
   return api('/public/solicitudes', {
@@ -22,7 +22,10 @@ export function enviarSolicitud({ fecha, franja, descripcion, nombre, contacto, 
       telefono: esEmail ? null : c,
       aceptaPrivacidad: privacidad,
       idioma,
-      web
+      web,
+      // Presupuesto aproximado: el servidor recalcula el precio con sus tarifas
+      ninos: ninos || null,
+      servicios
     })
   })
 }
