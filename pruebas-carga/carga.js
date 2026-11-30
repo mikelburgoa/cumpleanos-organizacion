@@ -4,6 +4,7 @@
 // SOLO lecturas (GET): no crea solicitudes (gastaría los emails de Resend) ni toca el login.
 //
 // Ejecutar desde la raíz del repo:   k6 run pruebas-carga/carga.js
+// Prueba fuerte:                     k6 run -e PERFIL=estres pruebas-carga/carga.js
 // Otra URL (nunca producción):        k6 run -e BASE_URL=https://... pruebas-carga/carga.js
 
 import http from 'k6/http'
@@ -12,19 +13,32 @@ import { check, sleep, group, fail } from 'k6'
 const BASE = (__ENV.BASE_URL || 'https://festes-api-pre.onrender.com').replace(/\/$/, '')
 const PRODUCCION = 'festes-api.onrender.com'
 
+// Dos perfiles:  normal (por defecto) → hasta 100 usuarios
+//                estres  (k6 run -e PERFIL=estres …) → hasta 300, para ver dónde empieza a romperse
+const ESTRES = __ENV.PERFIL === 'estres'
+
 export const options = {
   setupTimeout: '3m', // despertar Render puede tardar más de 1 minuto
-  // Subida gradual: así se ve en qué punto empieza a sufrir (≈ 8 minutos en total)
-  stages: [
-    { duration: '1m', target: 10 },   // calentamiento
-    { duration: '2m', target: 50 },
-    { duration: '2m', target: 100 },  // pico
-    { duration: '2m', target: 100 },  // aguantar el pico
-    { duration: '1m', target: 0 }     // bajada
-  ],
-  // Criterios de "aprobado": menos de un 1 % de errores y el 95 % de respuestas en menos de 1,5 s
+  stages: ESTRES
+    ? [
+        { duration: '1m', target: 100 },
+        { duration: '2m', target: 200 },
+        { duration: '2m', target: 300 },  // pico fuerte
+        { duration: '1m', target: 300 },
+        { duration: '1m', target: 0 }
+      ]
+    : [ // subida gradual (≈ 8 minutos en total)
+        { duration: '1m', target: 10 },   // calentamiento
+        { duration: '2m', target: 50 },
+        { duration: '2m', target: 100 },  // pico
+        { duration: '2m', target: 100 },  // aguantar el pico
+        { duration: '1m', target: 0 }     // bajada
+      ],
+  // Aprobado: menos de un 1 % de errores y el 95 % de respuestas en menos de 1,5 s.
+  // Freno de seguridad: si fallan más del 10 % de las peticiones, la prueba se para sola
+  // (ya sabemos dónde rompe y no tiene sentido seguir castigando el plan gratis).
   thresholds: {
-    http_req_failed: ['rate<0.01'],
+    http_req_failed: ['rate<0.01', { threshold: 'rate<0.10', abortOnFail: true, delayAbortEval: '20s' }],
     http_req_duration: ['p(95)<1500'],
     checks: ['rate>0.99']
   }
