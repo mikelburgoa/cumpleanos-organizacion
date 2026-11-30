@@ -17,6 +17,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import com.cumples.backend.seguridad.EntradaDenegada;
+
 @Configuration
 public class SecurityConfig {
 
@@ -24,7 +26,7 @@ public class SecurityConfig {
     private String allowedOrigins;
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, EntradaDenegada entradaDenegada) throws Exception {
         http
             .cors(Customizer.withDefaults())
             // API sin cookies: el token viaja en la cabecera Authorization, así que CSRF no aplica
@@ -55,7 +57,16 @@ public class SecurityConfig {
                 .anyRequest().denyAll()
             )
             // Valida el token JWT (firma, caducidad) en cada petición a /api/admin/**
-            .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));
+            .oauth2ResourceServer(o -> {
+                o.jwt(Customizer.withDefaults());
+                // Cada rechazo (token falso o caducado) queda como evento de seguridad
+                o.authenticationEntryPoint(entradaDenegada);
+                o.accessDeniedHandler(entradaDenegada);
+            })
+            // Y también los accesos sin token a rutas cerradas (escáneres que prueban /wp-admin, /.env…)
+            .exceptionHandling(e -> e
+                .authenticationEntryPoint(entradaDenegada)
+                .accessDeniedHandler(entradaDenegada));
 
         return http.build();
     }

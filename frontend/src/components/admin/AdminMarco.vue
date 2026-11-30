@@ -21,6 +21,7 @@ const MENU = [
   { to: '/admin/precios', texto: 'Precios', icono: 'M20 12l-8 8-9-9V3h8zM7.5 7.5h.01' },
   { to: '/admin/preguntas', texto: 'Preguntas', icono: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5h.01' },
   { to: '/admin/fotos', texto: 'Fotos', icono: 'M3 4h18v16H3zM21 17l-5-5-9 8M9 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' },
+  { to: '/admin/seguridad', texto: 'Seguridad', icono: 'M12 3l8 3v6c0 4.6-3.3 8.3-8 9-4.7-.7-8-4.4-8-9V6zM9 12l2 2 4-4' },
   { to: '/admin/cuenta', texto: 'Mi cuenta', icono: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6' }
 ]
 

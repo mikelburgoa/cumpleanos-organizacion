@@ -45,6 +45,7 @@ const router = createRouter({
     { path: '/admin/calendario', name: 'admin-calendario', component: () => import('../views/admin/AdminCalendarioView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/opiniones', name: 'admin-opiniones', component: () => import('../views/admin/AdminOpinionesView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/fotos', name: 'admin-fotos', component: () => import('../views/admin/AdminFotosView.vue'), meta: { requiereAdmin: true } },
+    { path: '/admin/seguridad', name: 'admin-seguridad', component: () => import('../views/admin/AdminSeguridadView.vue'), meta: { requiereAdmin: true } },
     { path: '/admin/cuenta', name: 'admin-cuenta', component: () => import('../views/admin/AdminCuentaView.vue'), meta: { requiereAdmin: true } },
     // Cualquier otra ruta: página de error 404, en el idioma de la URL
     { path: '/ca/:pathMatch(.*)*', name: 'no-encontrado-ca', component: NoEncontrado, meta: { idioma: 'ca', seo: 'noEncontrado' } },

@@ -70,20 +70,20 @@ public class AuthService {
         AdminUsuario admin = admins.findByEmailIgnoreCase(email == null ? "" : email.strip()).orElse(null);
 
         if (password == null || password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
-            throw new CredencialesInvalidasException(); // BCrypt no admite más de 72 bytes
+            throw new CredencialesInvalidasException("contraseña demasiado larga"); // BCrypt no admite más de 72 bytes
         }
         if (admin == null) {
             encoder.matches(password, hashFicticio);
-            throw new CredencialesInvalidasException();
+            throw new CredencialesInvalidasException("email desconocido");
         }
         if (admin.estaBloqueado(ahora) && !dispositivoConocido(admin, dispositivo)) {
             log.warn("Intento de acceso a una cuenta bloqueada (id {})", admin.getId());
-            throw new CredencialesInvalidasException();
+            throw new CredencialesInvalidasException("cuenta bloqueada (id " + admin.getId() + ")");
         }
         if (!encoder.matches(password, admin.getPasswordHash())) {
             admin.registrarFallo(ahora);
             log.warn("Contraseña incorrecta para la cuenta id {}", admin.getId());
-            throw new CredencialesInvalidasException();
+            throw new CredencialesInvalidasException("contraseña incorrecta (id " + admin.getId() + ")");
         }
 
         admin.registrarAcceso(ahora);
