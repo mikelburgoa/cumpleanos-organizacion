@@ -30,3 +30,9 @@ _diseno-v0/
 # Copias de seguridad de la base de datos (datos personales: NUNCA a GitHub)
 copias/
 *.dump
+
+# Skills de agentes de IA (se instalan con: npx modern-web-guidance@latest install)
+.agents/
+.claude/skills/
+skills-lock.json
+legacy-scan.json

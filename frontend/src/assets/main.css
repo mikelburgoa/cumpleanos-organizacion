@@ -25,3 +25,7 @@
 
 
 .custom-cta-wrap{max-width:1300px;margin:34px auto 0}.custom-cta-wrap .custom-cta{margin-top:0}
+
+/* Titulares sin palabras sueltas al final; párrafos con mejor corte de línea donde se soporte */
+h1,h2,h3{text-wrap:balance}
+p,li,dd,blockquote{text-wrap:pretty}
