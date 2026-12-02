@@ -178,6 +178,7 @@ En el frontend: `VITE_API_URL` (la URL del backend) y `VITE_ENTORNO=pre` (muestr
 ## Convenciones
 
 - Código, textos y commits en castellano.
+- **Navegadores:** objetivo *Baseline widely available*. Lo que es Baseline amplio se usa sin parches; lo más nuevo, solo con una alternativa que funcione si el navegador no lo soporta. Para HTML, CSS y JS del navegador se siguen las guías de Modern Web Guidance (`npx modern-web-guidance@latest install`).
 - **Comentarios:** solo los que explican el *porqué* (seguridad, RGPD, límites de Render…), nunca lo que el código ya dice. Las clases importantes llevan un Javadoc corto que explica qué hacen. Los comentarios de los tests se mantienen.
 - Errores de la API: un código corto en `snake_case`, traducido en el frontend.
 - Las fechas viajan como texto `AAAA-MM-DD`, y el reloj del backend es `Europe/Madrid`, inyectable para los tests.

@@ -11,7 +11,9 @@ let resolver = null
 export function confirmar({ titulo, mensaje = '', aceptar = 'Eliminar', cancelar = 'Cancelar', peligro = true }) {
   resolver?.(false) // si había otro abierto, cuenta como cancelado
   Object.assign(estadoDialogo, { abierto: true, titulo, mensaje, aceptar, cancelar, peligro })
-  return new Promise((r) => { resolver = r })
+  const { promise, resolve } = Promise.withResolvers()
+  resolver = resolve
+  return promise
 }
 
 export function responder(valor) {
