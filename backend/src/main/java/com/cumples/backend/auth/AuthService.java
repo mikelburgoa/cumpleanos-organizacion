@@ -20,6 +20,17 @@ import com.cumples.backend.admin.AdminUsuario;
 import com.cumples.backend.admin.AdminUsuarioRepository;
 import com.cumples.backend.comun.PeticionInvalidaException;
 
+/**
+ * Login y cambio de contraseña del panel.
+ * <ul>
+ *   <li>Login con email y contraseña (BCrypt). Devuelve un JWT firmado que dura 8 horas.</li>
+ *   <li>Todo fallo da el mismo error al cliente; el motivo real viaja en
+ *       {@link CredencialesInvalidasException#getMotivo()} solo para el registro de seguridad.</li>
+ *   <li>Tras {@value AdminUsuario#MAX_INTENTOS} fallos seguidos la cuenta se bloquea 15 minutos,
+ *       salvo desde un navegador conocido con la contraseña correcta.</li>
+ *   <li>Cambiar la contraseña invalida todas las sesiones anteriores.</li>
+ * </ul>
+ */
 @Service
 public class AuthService {
 
@@ -70,20 +81,20 @@ public class AuthService {
         AdminUsuario admin = admins.findByEmailIgnoreCase(email == null ? "" : email.strip()).orElse(null);
 
         if (password == null || password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
-            throw new CredencialesInvalidasException(); // BCrypt no admite más de 72 bytes
+            throw new CredencialesInvalidasException("contraseña demasiado larga"); // BCrypt no admite más de 72 bytes
         }
         if (admin == null) {
             encoder.matches(password, hashFicticio);
-            throw new CredencialesInvalidasException();
+            throw new CredencialesInvalidasException("email desconocido");
         }
         if (admin.estaBloqueado(ahora) && !dispositivoConocido(admin, dispositivo)) {
             log.warn("Intento de acceso a una cuenta bloqueada (id {})", admin.getId());
-            throw new CredencialesInvalidasException();
+            throw new CredencialesInvalidasException("cuenta bloqueada (id " + admin.getId() + ")");
         }
         if (!encoder.matches(password, admin.getPasswordHash())) {
             admin.registrarFallo(ahora);
             log.warn("Contraseña incorrecta para la cuenta id {}", admin.getId());
-            throw new CredencialesInvalidasException();
+            throw new CredencialesInvalidasException("contraseña incorrecta (id " + admin.getId() + ")");
         }
 
         admin.registrarAcceso(ahora);

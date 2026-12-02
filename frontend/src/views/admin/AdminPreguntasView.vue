@@ -11,7 +11,6 @@ const CODIGOS = {
   validacion: 'Revisa los campos: hay alguno vacío o con un valor fuera de rango.'
 }
 
-// ---------- Preguntas frecuentes ----------
 const preguntas = ref([])
 const guardandoPreguntas = ref(false)
 const abierta = ref(null)

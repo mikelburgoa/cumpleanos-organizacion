@@ -44,8 +44,7 @@ const texto = (f, campo) => (locale.value === 'ca' ? f[`${campo}Ca`] : f[`${camp
 </template>
 
 <style scoped>
-/* En v0 era un div con imagen de fondo; un <img> real permite srcset, carga diferida y texto alternativo.
-   Tarjetas verticales 4:5: Cloudinary ya entrega la foto recortada centrada en las personas. */
+/* Tarjetas verticales 4:5: Cloudinary ya entrega la foto recortada centrada en las personas. */
 .recent-foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .4s; }
 .recent-card:hover .recent-foto { transform: scale(.985); }
 </style>

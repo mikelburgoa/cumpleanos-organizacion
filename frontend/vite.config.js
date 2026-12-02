@@ -14,7 +14,8 @@ function cabecerasSeguridad(urlApi) {
     "script-src 'self' https://static.cloudflareinsights.com",
     // Vue aplica algunos estilos en línea (por ejemplo, :style); no permite ejecutar código
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: https://res.cloudinary.com https://images.unsplash.com",
+    // blob: para la vista previa de la foto antes de subirla en el panel
+    "img-src 'self' data: blob: https://res.cloudinary.com https://images.unsplash.com",
     "font-src 'self'",
     `connect-src 'self' https://cloudflareinsights.com${origenApi ? ' ' + origenApi : ''}`,
     "object-src 'none'",

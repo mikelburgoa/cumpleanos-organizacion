@@ -86,7 +86,6 @@ public class AvisoNuevaSolicitud {
         email.enviar(destino, asunto, texto, html);
     }
 
-    /** "15 niños · Merienda, Piñata · aprox. 85 €" (vacío si no marcó nada). */
     static String presupuesto(SolicitudCreadaEvent s) {
         java.util.List<String> partes = new java.util.ArrayList<>();
         if (s.ninos() != null) partes.add(s.ninos() + (s.ninos() == 1 ? " niño" : " niños"));

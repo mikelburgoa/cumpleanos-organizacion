@@ -272,11 +272,11 @@
       },
       {
         "titulo": "Datos y conservación",
-        "texto": "Se guardan la fecha elegida, la franja horaria, el mensaje, tu nombre, el medio de contacto que facilites, el idioma y la fecha en que aceptas esta política. Doce meses después de la fecha de la fiesta (o tres meses después de la solicitud, si no sigue adelante) se borran automáticamente tu nombre, tu contacto y tu mensaje, y solo queda la fecha para estadísticas. Las invitaciones a opinar que no se responden se borran al caducar. Para protegerlos ante fallos, se hace una copia de seguridad cifrada diaria que se conserva 30 días."
+        "texto": "Se guardan la fecha elegida, la franja horaria, el mensaje, el número aproximado de niños, los servicios que marques, tu nombre, el medio de contacto que facilites, el idioma y la fecha en que aceptas esta política. Doce meses después de la fecha de la fiesta (o tres meses después de la solicitud, si no sigue adelante) se borran automáticamente tu nombre, tu contacto y tu mensaje, y solo queda la fecha para estadísticas. Las invitaciones a opinar que no se responden se borran al caducar. Para protegerlos ante fallos, se hace una copia de seguridad cifrada diaria que se conserva 30 días. Por seguridad, cuando la web bloquea un intento sospechoso (por ejemplo, muchos envíos seguidos del formulario o accesos indebidos al panel) se anotan la dirección IP, la hora y el tipo de intento, y se borran a los 12 meses."
       },
       {
         "titulo": "Base jurídica y proveedores",
-        "texto": "La base para tratar estos datos es la aplicación de medidas precontractuales a petición tuya y tu aceptación de esta política. Los datos se alojan en servidores de Neon (base de datos) y Render (aplicación), dentro de la Unión Europea. Para avisarme de cada solicitud se usa el servicio de correo Resend, que puede tratar los datos fuera de la Unión Europea con las garantías previstas en el RGPD. No se venden ni se ceden a terceros para sus propios fines. Las fotos de la galería se guardan en Cloudinary."
+        "texto": "La base para tratar estos datos es la aplicación de medidas precontractuales a petición tuya y tu aceptación de esta política; para los registros de seguridad, el interés legítimo en proteger la web y tus datos frente a abusos. Los datos se alojan en servidores de Neon (base de datos) y Render (aplicación), dentro de la Unión Europea. Para avisarme de cada solicitud se usa el servicio de correo Resend, que puede tratar los datos fuera de la Unión Europea con las garantías previstas en el RGPD. No se venden ni se ceden a terceros para sus propios fines. Las fotos de la galería se guardan en Cloudinary."
       },
       {
         "titulo": "Opiniones",

@@ -15,6 +15,11 @@ import org.springframework.web.multipart.MultipartFile;
 import com.cumples.backend.comun.NoEncontradoException;
 import com.cumples.backend.comun.PeticionInvalidaException;
 
+/**
+ * Galería de fotos. Al subir: como mucho 10 MB, tipo comprobado por los bytes ({@link TipoImagen}),
+ * nombre generado por el servidor y archivo enviado a {@link AlmacenFotos}. En la base de datos quedan
+ * el id del archivo, las medidas, los textos en castellano y catalán, el orden y si es visible.
+ */
 @Service
 public class FotoService {
 

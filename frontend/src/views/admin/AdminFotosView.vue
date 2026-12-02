@@ -119,7 +119,6 @@ function mover(i, dir) {
   if (j < 0 || j >= fotos.value.length) return
   const a = fotos.value[i]
   const b = fotos.value[j]
-  // Intercambiamos el orden de las dos fotos
   Promise.all([
     adminApi(`/fotos/${a.id}`, { method: 'PATCH', body: JSON.stringify({ orden: b.orden }) }),
     adminApi(`/fotos/${b.id}`, { method: 'PATCH', body: JSON.stringify({ orden: a.orden }) })

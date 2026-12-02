@@ -20,6 +20,10 @@ import com.cumples.backend.solicitud.Franja;
 import com.cumples.backend.solicitud.Solicitud;
 import com.cumples.backend.solicitud.SolicitudRepository;
 
+/**
+ * Solicitudes en el panel: listar, contar por estado, cambiar estado, guardar notas y borrar.
+ * El estado decide el calendario: CONFIRMADA y REALIZADA ocupan el día; el resto lo deja libre.
+ */
 @Service
 public class GestionSolicitudesService {
 

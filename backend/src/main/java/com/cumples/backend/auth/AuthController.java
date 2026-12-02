@@ -5,10 +5,20 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.cumples.backend.comun.PeticionInvalidaException;
+import com.cumples.backend.seguridad.RegistroSeguridad;
+import com.cumples.backend.seguridad.TipoEvento;
+
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Acceso al panel sin sesión: login, petición del enlace de recuperación y restablecimiento.
+ * Cada intento queda en la actividad del panel y, si falla, en el registro de seguridad.
+ * Al entrar desde un navegador nuevo se avisa por email (ver {@link Dispositivos}).
+ * Las tres rutas tienen límite por IP (ver {@link com.cumples.backend.comun.FiltroLimiteSolicitudes}).
+ */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -18,14 +28,17 @@ public class AuthController {
     private final Dispositivos dispositivos;
     private final com.cumples.backend.auditoria.RegistroActividad registro;
     private final com.cumples.backend.comun.IpCliente ipCliente;
+    private final RegistroSeguridad seguridad;
 
     public AuthController(AuthService auth, RecuperacionService recuperacion, Dispositivos dispositivos,
-                          com.cumples.backend.auditoria.RegistroActividad registro, com.cumples.backend.comun.IpCliente ipCliente) {
+                          com.cumples.backend.auditoria.RegistroActividad registro, com.cumples.backend.comun.IpCliente ipCliente,
+                          RegistroSeguridad seguridad) {
         this.auth = auth;
         this.recuperacion = recuperacion;
         this.dispositivos = dispositivos;
         this.registro = registro;
         this.ipCliente = ipCliente;
+        this.seguridad = seguridad;
     }
 
     @PostMapping("/login")
@@ -35,6 +48,7 @@ public class AuthController {
             acceso = auth.login(c.email(), c.password(), c.dispositivo());
         } catch (CredencialesInvalidasException e) {
             registro.registrar((Long) null, "ACCESO_FALLIDO", null); // no guardamos el email probado
+            seguridad.evento(TipoEvento.LOGIN_FALLIDO, e.getMotivo());
             throw e;
         }
         registro.registrar(acceso.adminId(), "ACCESO", null);
@@ -57,7 +71,15 @@ public class AuthController {
     @PostMapping("/restablecer")
     @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
     public void restablecer(@Valid @RequestBody Restablecer r) {
-        Long adminId = recuperacion.restablecer(r.token(), r.nueva());
+        Long adminId;
+        try {
+            adminId = recuperacion.restablecer(r.token(), r.nueva());
+        } catch (PeticionInvalidaException e) {
+            if ("enlace_invalido".equals(e.getMessage()) || "enlace_caducado".equals(e.getMessage())) {
+                seguridad.evento(TipoEvento.ENLACE_RECUPERACION_INVALIDO, e.getMessage());
+            }
+            throw e;
+        }
         registro.registrar(adminId, "PASSWORD_RESTABLECIDA", null);
     }
 

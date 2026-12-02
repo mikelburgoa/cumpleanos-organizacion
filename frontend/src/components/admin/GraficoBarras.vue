@@ -29,7 +29,6 @@ const texto = (d) => `${d.valor} ${props.unidad}`.trim()
   <figure class="grafico" :class="{ horizontal }">
     <figcaption class="sr-only">{{ descripcion }}</figcaption>
 
-    <!-- Barras verticales -->
     <div v-if="!horizontal" class="vertical" role="list">
       <div class="rejilla" aria-hidden="true">
         <div v-for="m in marcas" :key="m" class="linea" :style="{ bottom: pct(m) }"><span>{{ m }}</span></div>
@@ -53,7 +52,6 @@ const texto = (d) => `${d.valor} ${props.unidad}`.trim()
       </div>
     </div>
 
-    <!-- Barras horizontales: nombre, barra y valor en la misma fila -->
     <ul v-else class="filas">
       <li v-for="(d, i) in datos" :key="d.etiqueta">
         <span class="fila-nombre">{{ d.etiqueta }}</span>

@@ -29,7 +29,6 @@ public class LimitadorPeticiones {
         this.reloj = reloj;
     }
 
-    /** true si se permite; false si esa IP ha superado el límite. */
     public boolean permitir(String accion, String ip) {
         Instant ahora = Instant.now(reloj);
         Deque<Instant> marcas = registro.computeIfAbsent(accion + "|" + ip, k -> new ArrayDeque<>());

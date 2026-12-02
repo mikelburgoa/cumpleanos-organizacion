@@ -13,6 +13,16 @@ import com.cumples.backend.calendario.DisponibilidadService;
 import com.cumples.backend.comun.ConflictoException;
 import com.cumples.backend.comun.PeticionInvalidaException;
 
+/**
+ * Alta de solicitudes desde el formulario público.
+ * <ol>
+ *   <li>Si el campo trampa viene relleno (bot), responde como si todo fuera bien pero no guarda nada.</li>
+ *   <li>Comprueba que la fecha está en rango (400) y libre (409).</li>
+ *   <li>Guarda los datos y recalcula el presupuesto orientativo con las tarifas del servidor.</li>
+ *   <li>Publica {@link SolicitudCreadaEvent}: el email a la organizadora sale al confirmarse la transacción.</li>
+ * </ol>
+ * Una solicitud nueva no bloquea el día: solo lo bloquea al confirmarla en el panel.
+ */
 @Service
 public class SolicitudService {
 

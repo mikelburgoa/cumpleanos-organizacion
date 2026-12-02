@@ -53,8 +53,6 @@ public class AdminController {
                 "expiraEn", jwt.getExpiresAt());
     }
 
-    // ---------- Solicitudes ----------
-
     @GetMapping("/solicitudes")
     public List<GestionSolicitudesService.SolicitudDto> listar(@RequestParam(required = false) EstadoSolicitud estado) {
         return solicitudes.listar(estado);
@@ -88,8 +86,6 @@ public class AdminController {
         registro.registrar(jwt, "SOLICITUD_ELIMINADA", "Solicitud #" + id);
     }
 
-    // ---------- Días bloqueados ----------
-
     @GetMapping("/dias-bloqueados")
     public List<GestionDiasService.DiaDto> listarDias(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
@@ -97,7 +93,6 @@ public class AdminController {
         return dias.listar(desde, hasta);
     }
 
-    /** Festivos oficiales del año (nacionales y de Baleares) para marcarlos en el calendario. */
     @GetMapping("/festivos")
     public List<com.cumples.backend.calendario.FestivosService.Festivo> festivos(@RequestParam int anio) {
         return festivos.de(anio);

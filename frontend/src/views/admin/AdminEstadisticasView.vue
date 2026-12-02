@@ -11,7 +11,7 @@ const { aviso, avisoError, manejar } = useAvisos('/admin/estadisticas')
 const todas = ref([])
 const cargando = ref(true)
 
-// ---------- Filtro de periodo (por fecha en que llegó la solicitud): afecta a todo lo de abajo ----------
+// Filtro de periodo (por la fecha en que llegó la solicitud): afecta a todo lo de abajo
 const PERIODOS = [
   { valor: '12m', texto: 'Últimos 12 meses' },
   { valor: 'anio', texto: `Este año (${new Date().getFullYear()})` },
@@ -31,12 +31,10 @@ const fiestas = computed(() => solicitudes.value.filter((s) => ADELANTE.includes
 const decididas = computed(() => solicitudes.value.filter((s) => [...ADELANTE, 'DESCARTADA'].includes(s.estado)))
 const media = (xs) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null)
 
-// ---------- Cifras ----------
 const tasa = computed(() => (decididas.value.length ? Math.round((fiestas.value.length / decididas.value.length) * 100) : null))
 const mediaNinos = computed(() => media(solicitudes.value.map((s) => s.ninos).filter((n) => n)))
 const mediaPrecio = computed(() => media(solicitudes.value.map((s) => s.precioAproximado).filter((p) => p !== null && p !== undefined)))
 
-// ---------- Gráficos ----------
 const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 

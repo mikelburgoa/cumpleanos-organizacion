@@ -1,4 +1,7 @@
 <script setup>
+// Calendario del panel: rejilla mensual con fiestas, solicitudes, bloqueos manuales y festivos oficiales.
+// Permite bloquear un día (con motivo), liberar un bloqueo manual o un festivo, y exportar
+// las fiestas confirmadas a .ics. Los días de fiestas se liberan cambiando el estado de la solicitud.
 import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { adminApi } from '../../services/auth'
 import AdminMarco from '../../components/admin/AdminMarco.vue'

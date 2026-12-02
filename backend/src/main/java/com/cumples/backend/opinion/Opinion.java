@@ -11,6 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/** Una invitación a opinar y, cuando la familia responde, su opinión. Estados en {@link EstadoOpinion}. */
 @Entity
 @Table(name = "opinion")
 public class Opinion {

@@ -17,6 +17,18 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import com.cumples.backend.seguridad.EntradaDenegada;
+
+/**
+ * Seguridad HTTP de la API.
+ * <ul>
+ *   <li>Abiertas: /api/public/**, /api/health, /api/ping y login, recuperar y restablecer de /api/auth.</li>
+ *   <li>/api/admin/**: token JWT obligatorio (ver {@link com.cumples.backend.auth.ConfiguracionJwt}).</li>
+ *   <li>Todo lo demás: denegado.</li>
+ *   <li>Sin sesiones ni cookies; CORS solo para los orígenes de CORS_ORIGINS; cabeceras de seguridad estrictas.</li>
+ *   <li>Cada rechazo pasa por {@link EntradaDenegada}, que lo anota como evento de seguridad.</li>
+ * </ul>
+ */
 @Configuration
 public class SecurityConfig {
 
@@ -24,7 +36,7 @@ public class SecurityConfig {
     private String allowedOrigins;
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, EntradaDenegada entradaDenegada) throws Exception {
         http
             .cors(Customizer.withDefaults())
             // API sin cookies: el token viaja en la cabecera Authorization, así que CSRF no aplica
@@ -45,17 +57,22 @@ public class SecurityConfig {
             )
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                // Público
                 .requestMatchers("/api/health", "/api/ping", "/error").permitAll()
                 .requestMatchers("/api/public/**").permitAll()
                 .requestMatchers("/api/auth/login", "/api/auth/recuperar", "/api/auth/restablecer").permitAll()
-                // Panel de la organizadora: token JWT obligatorio
                 .requestMatchers("/api/admin/**").authenticated()
-                // Todo lo demás, cerrado por defecto
                 .anyRequest().denyAll()
             )
-            // Valida el token JWT (firma, caducidad) en cada petición a /api/admin/**
-            .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));
+            .oauth2ResourceServer(o -> {
+                o.jwt(Customizer.withDefaults());
+                // Cada rechazo (token falso o caducado) queda como evento de seguridad
+                o.authenticationEntryPoint(entradaDenegada);
+                o.accessDeniedHandler(entradaDenegada);
+            })
+            // Y también los accesos sin token a rutas cerradas (escáneres que prueban /wp-admin, /.env…)
+            .exceptionHandling(e -> e
+                .authenticationEntryPoint(entradaDenegada)
+                .accessDeniedHandler(entradaDenegada));
 
         return http.build();
     }

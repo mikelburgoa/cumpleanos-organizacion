@@ -1,4 +1,10 @@
 <script setup>
+// Página de presupuesto: calendario de disponibilidad y formulario de solicitud.
+// - Pide al backend los días ocupados de cada mes (fiestas, cierres y festivos) y los distingue.
+// - Al elegir un día libre se abre el panel lateral con el formulario: franja, mensaje, contacto,
+//   presupuesto orientativo (niños y servicios) y aceptación de la privacidad.
+// - El precio que se ve es solo una guía: el servidor lo recalcula con sus tarifas.
+// - Si el día se ocupa mientras tanto (409), recarga el mes y avisa.
 import { useEnlaces } from '../composables/enlaces'
 import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -14,7 +20,7 @@ const { t, locale } = useI18n()
 const intl = computed(() => (locale.value === 'ca' ? 'ca-ES' : 'es-ES'))
 const MESES_MAXIMOS = 18 // igual que en el backend
 
-// ---------- Fechas (siempre como texto 'AAAA-MM-DD', sin líos de zona horaria) ----------
+// Fechas siempre como texto 'AAAA-MM-DD': así no hay líos de zona horaria
 const dosCifras = (n) => String(n).padStart(2, '0')
 const isoFecha = (a, m, d) => `${a}-${dosCifras(m + 1)}-${dosCifras(d)}`
 const deIso = (iso) => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d, 12) }
@@ -29,7 +35,6 @@ function hoyEnMenorca() {
 const fechaLarga = (iso) =>
   mayuscula(new Intl.DateTimeFormat(intl.value, { weekday: 'long', day: 'numeric', month: 'long' }).format(deIso(iso)).replace(',', ''))
 
-// ---------- Estado del calendario ----------
 const hoy = ref(hoyEnMenorca())
 const mes = ref(new Date(Number(hoy.value.slice(0, 4)), Number(hoy.value.slice(5, 7)) - 1, 1))
 const ocupadosPorMes = reactive({}) // '2026-12' -> Set de fechas
@@ -132,7 +137,6 @@ function alVolver() {
 onMounted(() => document.addEventListener('visibilitychange', alVolver))
 onUnmounted(() => document.removeEventListener('visibilitychange', alVolver))
 
-// ---------- Panel "Háblame" ----------
 const dialogo = ref(null)
 const botonCerrar = ref(null)
 let disparador = null
@@ -144,7 +148,7 @@ const errorGeneral = ref('')
 const errores = reactive({})
 const form = reactive({ franja: '', descripcion: '', nombre: '', contacto: '', privacidad: false, web: '', ninos: '', extras: [] })
 
-// ---------- Precio orientativo (solo si la organizadora ha publicado precios en el panel) ----------
+// Precio orientativo: solo si la organizadora ha publicado precios en el panel
 const precios = ref(null)
 onMounted(async () => {
   try { const p = await obtenerPrecios(); precios.value = p.publicados ? p : null } catch { precios.value = null }
@@ -259,7 +263,6 @@ async function enviar() {
   }
 }
 
-// Título de la pestaña en el idioma actual
 watch(locale, () => { document.title = t('reserva.tituloPagina') }, { immediate: true })
 const { enlace } = useEnlaces()
 </script>

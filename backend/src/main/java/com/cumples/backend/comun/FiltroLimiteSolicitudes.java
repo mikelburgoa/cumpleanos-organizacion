@@ -10,6 +10,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.util.UriUtils;
 
+import com.cumples.backend.seguridad.RegistroSeguridad;
+import com.cumples.backend.seguridad.TipoEvento;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -32,10 +35,12 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
 
     private final LimitadorPeticiones limitador;
     private final IpCliente ipCliente;
+    private final RegistroSeguridad seguridad;
 
-    public FiltroLimiteSolicitudes(LimitadorPeticiones limitador, IpCliente ipCliente) {
+    public FiltroLimiteSolicitudes(LimitadorPeticiones limitador, IpCliente ipCliente, RegistroSeguridad seguridad) {
         this.limitador = limitador;
         this.ipCliente = ipCliente;
+        this.seguridad = seguridad;
     }
 
     private static final String PREFIJO_OPINION = "/api/public/opiniones/invitacion/";
@@ -53,7 +58,7 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
      * parámetros ";…", sin barras repetidas ni barra final. Si se comparase la ruta sin decodificar,
      * /api/auth/%6cogin se saltaría el límite pero llegaría igualmente al login.
      */
-    static String rutaNormalizada(HttpServletRequest req) {
+    public static String rutaNormalizada(HttpServletRequest req) {
         String ruta = req.getRequestURI();
         String contexto = req.getContextPath();
         if (contexto != null && !contexto.isEmpty() && ruta.startsWith(contexto)) ruta = ruta.substring(contexto.length());
@@ -76,7 +81,9 @@ public class FiltroLimiteSolicitudes extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain cadena)
             throws ServletException, IOException {
-        if (!limitador.permitir(accion(req), ipCliente.de(req))) {
+        String accion = accion(req);
+        if (!limitador.permitir(accion, ipCliente.de(req))) {
+            seguridad.evento(TipoEvento.LIMITE_SUPERADO, accion); // fuerza bruta o spam: queda registrado con la IP
             res.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             res.setHeader("Retry-After", String.valueOf(LimitadorPeticiones.VENTANA.toSeconds()));
             res.setContentType(MediaType.APPLICATION_JSON_VALUE);
