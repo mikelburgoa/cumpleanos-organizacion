@@ -24,6 +24,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+/** Fotos: galería pública y gestión en el panel (subir, editar textos, orden y visibilidad, y borrar). */
 @RestController
 public class FotoController {
 
@@ -35,14 +36,10 @@ public class FotoController {
         this.registro = registro;
     }
 
-    // ---------- Público ----------
-
     @GetMapping("/api/public/fotos")
     public List<FotoService.FotoPublicaDto> publicas() {
         return servicio.publicas();
     }
-
-    // ---------- Administración ----------
 
     @GetMapping("/api/admin/fotos")
     public Map<String, Object> listar() {

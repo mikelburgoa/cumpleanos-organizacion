@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.cumples.backend.comun.PeticionInvalidaException;
 
+/** Calendario público: días ocupados y cerrados de un mes, y sábados libres para la portada. */
 @RestController
 @RequestMapping("/api/public/disponibilidad")
 public class DisponibilidadController {
@@ -22,7 +23,6 @@ public class DisponibilidadController {
         this.servicio = servicio;
     }
 
-    /** GET /api/public/disponibilidad?mes=2026-12 → días ocupados de ese mes. */
     @GetMapping
     public DisponibilidadMes delMes(@RequestParam String mes) {
         YearMonth ym;
@@ -37,7 +37,7 @@ public class DisponibilidadController {
         return new DisponibilidadMes(ym.toString(), servicio.hoy(), servicio.diasOcupados(ym), servicio.diasCerrados(ym));
     }
 
-    /** GET /api/public/disponibilidad/sabados → para la etiqueta de la portada. */
+    /** Para la etiqueta de sábados libres de la portada. */
     @GetMapping("/sabados")
     public DisponibilidadService.ResumenSabados sabados() {
         return servicio.resumenSabados();

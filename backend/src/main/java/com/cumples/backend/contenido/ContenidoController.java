@@ -13,6 +13,7 @@ import com.cumples.backend.auditoria.RegistroActividad;
 
 import jakarta.validation.Valid;
 
+/** Precios orientativos y preguntas frecuentes: lectura pública y edición desde el panel. */
 @RestController
 public class ContenidoController {
 
@@ -24,8 +25,6 @@ public class ContenidoController {
         this.registro = registro;
     }
 
-    // ---------- Público ----------
-
     @GetMapping("/api/public/precios")
     public ContenidoService.Precios preciosPublicos() {
         return servicio.preciosPublicos();
@@ -35,8 +34,6 @@ public class ContenidoController {
     public List<ContenidoService.Pregunta> preguntasPublicas() {
         return servicio.preguntas();
     }
-
-    // ---------- Panel ----------
 
     @GetMapping("/api/admin/precios")
     public ContenidoService.Precios precios() {

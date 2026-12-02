@@ -16,6 +16,14 @@ import com.cumples.backend.comun.ConflictoException;
 import com.cumples.backend.comun.NoEncontradoException;
 import com.cumples.backend.comun.PeticionInvalidaException;
 
+/**
+ * Opiniones de familias, siempre por invitación:
+ * <ol>
+ *   <li>La organizadora crea la invitación: enlace de un solo uso, válido 30 días. En la base de datos solo va el hash del token.</li>
+ *   <li>La familia abre el enlace y escribe su opinión, que queda PENDIENTE.</li>
+ *   <li>La organizadora la aprueba (se publica en la web) o la rechaza.</li>
+ * </ol>
+ */
 @Service
 public class OpinionService {
 
@@ -31,8 +39,6 @@ public class OpinionService {
         this.reloj = reloj;
         this.urlWeb = urlWeb.replaceAll("/+$", "");
     }
-
-    // ---------- Administración ----------
 
     /**
      * Crea la invitación de una solicitud y devuelve el enlace. El token en claro solo existe en esta
@@ -73,8 +79,6 @@ public class OpinionService {
         opiniones.deleteById(id);
         log.info("Admin {} eliminó la opinión {}", adminId, id);
     }
-
-    // ---------- Público ----------
 
     @Transactional(readOnly = true)
     public String nombreInvitado(String token) {

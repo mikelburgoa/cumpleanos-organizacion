@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 
+/** Moderación de opiniones en el panel: listar, aprobar o rechazar, y borrar. */
 @RestController
 @RequestMapping("/api/admin/opiniones")
 public class OpinionAdminController {

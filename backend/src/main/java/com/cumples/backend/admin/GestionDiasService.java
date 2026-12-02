@@ -15,6 +15,10 @@ import com.cumples.backend.comun.ConflictoException;
 import com.cumples.backend.comun.NoEncontradoException;
 import com.cumples.backend.comun.PeticionInvalidaException;
 
+/**
+ * Bloqueos manuales del calendario (vacaciones, otros compromisos). Los días ocupados por una
+ * fiesta no se tocan aquí: se liberan cambiando el estado de su solicitud.
+ */
 @Service
 public class GestionDiasService {
 
@@ -36,7 +40,6 @@ public class GestionDiasService {
         return dias.findByFechaBetweenOrderByFecha(desde, hasta).stream().map(DiaDto::de).toList();
     }
 
-    /** Bloqueo manual: vacaciones, otro compromiso… */
     @Transactional
     public DiaDto bloquear(LocalDate fecha, String motivo, String adminId) {
         if (fecha.isBefore(disponibilidad.hoy())) throw new PeticionInvalidaException("fecha_pasada");

@@ -1,4 +1,3 @@
-// Utilidades compartidas por las pantallas del panel.
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 

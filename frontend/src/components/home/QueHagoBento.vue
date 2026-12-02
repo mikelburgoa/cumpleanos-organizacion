@@ -68,6 +68,5 @@ const { ancla } = useEnlaces()
 </template>
 
 <style scoped>
-/* En v0 era un div con imagen de fondo; aquí es un <img> real (accesible y con carga diferida) */
 .snack-photo { object-fit: cover; }
 </style>

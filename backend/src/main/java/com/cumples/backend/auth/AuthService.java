@@ -20,6 +20,17 @@ import com.cumples.backend.admin.AdminUsuario;
 import com.cumples.backend.admin.AdminUsuarioRepository;
 import com.cumples.backend.comun.PeticionInvalidaException;
 
+/**
+ * Login y cambio de contraseña del panel.
+ * <ul>
+ *   <li>Login con email y contraseña (BCrypt). Devuelve un JWT firmado que dura 8 horas.</li>
+ *   <li>Todo fallo da el mismo error al cliente; el motivo real viaja en
+ *       {@link CredencialesInvalidasException#getMotivo()} solo para el registro de seguridad.</li>
+ *   <li>Tras {@value AdminUsuario#MAX_INTENTOS} fallos seguidos la cuenta se bloquea 15 minutos,
+ *       salvo desde un navegador conocido con la contraseña correcta.</li>
+ *   <li>Cambiar la contraseña invalida todas las sesiones anteriores.</li>
+ * </ul>
+ */
 @Service
 public class AuthService {
 

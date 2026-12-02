@@ -10,11 +10,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Cuenta de administración. Guarda el hash BCrypt de la contraseña, los fallos seguidos para el
+ * bloqueo temporal y el momento del último cambio de credenciales: los tokens emitidos antes dejan de valer.
+ */
 @Entity
 @Table(name = "admin_usuario")
 public class AdminUsuario {
 
-    /** Tras este número de fallos seguidos, la cuenta se bloquea un rato. */
     public static final int MAX_INTENTOS = 5;
     public static final Duration DURACION_BLOQUEO = Duration.ofMinutes(15);
 
@@ -82,7 +85,6 @@ public class AdminUsuario {
         this.credencialesCambiadasEn = ahora.truncatedTo(java.time.temporal.ChronoUnit.SECONDS);
     }
 
-    /** ¿Sigue valiendo un token emitido en ese momento? */
     public boolean tokenVigente(Instant emitidoEn) {
         return credencialesCambiadasEn == null || (emitidoEn != null && !emitidoEn.isBefore(credencialesCambiadasEn));
     }

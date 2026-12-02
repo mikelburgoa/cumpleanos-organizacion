@@ -13,6 +13,12 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Acceso al panel sin sesión: login, petición del enlace de recuperación y restablecimiento.
+ * Cada intento queda en la actividad del panel y, si falla, en el registro de seguridad.
+ * Al entrar desde un navegador nuevo se avisa por email (ver {@link Dispositivos}).
+ * Las tres rutas tienen límite por IP (ver {@link com.cumples.backend.comun.FiltroLimiteSolicitudes}).
+ */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {

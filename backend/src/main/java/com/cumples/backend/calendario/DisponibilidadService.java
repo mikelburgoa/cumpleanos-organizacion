@@ -10,10 +10,14 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
+/**
+ * Qué días se pueden reservar. Un día está libre si es posterior a hoy y no tiene un
+ * {@link DiaBloqueado} (fiesta confirmada, cierre manual o festivo). Solo se consulta hasta
+ * {@value #MESES_MAXIMOS} meses vista. Lo usan el calendario público, el formulario y el panel.
+ */
 @Service
 public class DisponibilidadService {
 
-    /** Hasta cuántos meses vista se puede consultar o reservar. */
     public static final int MESES_MAXIMOS = 18;
 
     private final DiaBloqueadoRepository dias;

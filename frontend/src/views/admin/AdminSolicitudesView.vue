@@ -1,4 +1,8 @@
 <script setup>
+// Solicitudes del panel: lista agrupada por estado (con filtro y búsqueda) y detalle de la elegida.
+// Desde el detalle se cambia el estado (confirmar bloquea el día en la web), se guardan notas internas,
+// se ve el presupuesto orientativo, se pide opinión (email o WhatsApp), se exporta la fiesta a
+// Google Calendar o .ics y se elimina (derecho de supresión). ?estado= y ?id= en la URL abren un filtro o una solicitud.
 import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { adminApi, sesionActual } from '../../services/auth'
@@ -26,7 +30,6 @@ const busqueda = ref('')
 const selId = ref(route.query.id ? Number(route.query.id) : null)
 const detalle = ref(null)
 
-// ---------- Lista ----------
 const cuenta = (k) => solicitudes.value.filter((s) => s.estado === k).length
 const filtradas = computed(() => {
   const q = busqueda.value.trim().toLowerCase()
@@ -69,7 +72,6 @@ async function cargar() {
   }
 }
 
-// ---------- Detalle ----------
 const firma = sesionActual()?.nombre ?? 'Festes Illes'
 const whatsapp = (s) => enlaceWhatsapp(s.telefono, s.idioma === 'ca'
   ? `Hola ${s.nombre}, sóc ${firma} de Festes Illes. T'escric per la teva sol·licitud d'aniversari.`

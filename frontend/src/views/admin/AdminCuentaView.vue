@@ -17,7 +17,6 @@ const avisoError = ref(false)
 
 const bytes = (s) => new TextEncoder().encode(s).length
 
-// ---------- Actividad reciente (registro de auditoría) ----------
 const actividad = ref([])
 const cargandoActividad = ref(true)
 const verTodo = ref(false)

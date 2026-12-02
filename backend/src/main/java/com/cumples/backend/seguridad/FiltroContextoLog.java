@@ -38,7 +38,7 @@ public class FiltroContextoLog extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain cadena)
             throws ServletException, IOException {
-        MDC.put(PETICION, String.format("%08x", ThreadLocalRandom.current().nextInt())); // 8 caracteres, p. ej. 3f9a0c21
+        MDC.put(PETICION, String.format("%08x", ThreadLocalRandom.current().nextInt()));
         String ip = ipLimpia(ipCliente.de(req));
         if (ip != null) MDC.put(IP, ip);
         try {

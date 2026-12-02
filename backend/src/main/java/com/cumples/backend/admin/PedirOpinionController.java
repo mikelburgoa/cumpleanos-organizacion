@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 
+/** Botón «Pedir opinión» de una solicitud realizada (ver {@link PedirOpinionService}). */
 @RestController
 @RequestMapping("/api/admin/solicitudes")
 public class PedirOpinionController {

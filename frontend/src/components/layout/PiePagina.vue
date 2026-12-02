@@ -31,6 +31,5 @@ const { enlace } = useEnlaces()
 </template>
 
 <style scoped>
-/* En v0 el span del email heredaba el estilo de etiqueta; aquí lo neutralizamos */
 .footer-contact a span { font-size: inherit; color: inherit; letter-spacing: 0; text-transform: none; }
 </style>

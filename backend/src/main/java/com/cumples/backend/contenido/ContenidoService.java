@@ -52,8 +52,6 @@ public class ContenidoService {
         this.reloj = reloj;
     }
 
-    // ---------- Precios ----------
-
     @Transactional(readOnly = true)
     public Precios precios() {
         Tarifa t = tarifa();
@@ -72,7 +70,7 @@ public class ContenidoService {
     @Transactional
     public Precios guardarPrecios(Precios p) {
         if (p.publicados() && p.manana() == null && p.tarde() == null && p.diaCompleto() == null && p.extras().isEmpty()) {
-            throw new PeticionInvalidaException("precios_vacios"); // no se puede publicar sin ningún precio
+            throw new PeticionInvalidaException("precios_vacios");
         }
         tarifa().cambiar(p.publicados(), p.manana(), p.tarde(), p.diaCompleto(), Instant.now(reloj));
         extras.borrarTodos();
@@ -121,8 +119,6 @@ public class ContenidoService {
         }
         return new Estimacion(n, nombres, precio);
     }
-
-    // ---------- Preguntas frecuentes ----------
 
     @Transactional(readOnly = true)
     public List<Pregunta> preguntas() {

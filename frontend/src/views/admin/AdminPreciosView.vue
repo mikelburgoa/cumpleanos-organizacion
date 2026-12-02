@@ -12,7 +12,6 @@ const CODIGOS = {
   validacion: 'Revisa los campos: hay alguno vacío o con un valor fuera de rango.'
 }
 
-// ---------- Precios ----------
 const precios = reactive({ publicados: false, manana: null, tarde: null, diaCompleto: null, extras: [] })
 const guardandoPrecios = ref(false)
 const numero = (v) => (v === '' || v === null || v === undefined ? null : Number(v))

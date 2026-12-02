@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 
+/** Formulario público de presupuesto. Tiene límite por IP (ver {@link com.cumples.backend.comun.FiltroLimiteSolicitudes}). */
 @RestController
 @RequestMapping("/api/public/solicitudes")
 public class SolicitudPublicController {

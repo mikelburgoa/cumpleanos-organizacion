@@ -21,6 +21,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/** Opiniones en la web: las aprobadas y el formulario de una invitación (con límite por IP al enviar). */
 @RestController
 @RequestMapping("/api/public/opiniones")
 public class OpinionPublicController {

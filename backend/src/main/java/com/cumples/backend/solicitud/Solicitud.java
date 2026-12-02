@@ -18,6 +18,11 @@ import jakarta.persistence.Table;
         @Index(name = "idx_solicitud_fecha", columnList = "fecha_evento"),
         @Index(name = "idx_solicitud_estado", columnList = "estado")
 })
+/**
+ * Petición de presupuesto de una familia. Sus estados están en {@link EstadoSolicitud}.
+ * Pasados 12 meses de la fiesta (3 si se descartó), {@link com.cumples.backend.privacidad.LimpiezaDatos}
+ * borra los datos personales y deja solo fecha, franja y estado para las estadísticas.
+ */
 public class Solicitud {
 
     @Id
