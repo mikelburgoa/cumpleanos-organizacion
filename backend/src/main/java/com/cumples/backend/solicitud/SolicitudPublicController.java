@@ -22,11 +22,19 @@ public class SolicitudPublicController {
         this.servicio = servicio;
     }
 
-    /** No devolvemos el id: el público no necesita saber cuántas solicitudes hay. */
+    /** No devolvemos el id (el público no necesita saber cuántas solicitudes hay), sino un recibo secreto. */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, String> crear(@Valid @RequestBody NuevaSolicitudRequest peticion) {
-        servicio.crear(peticion);
-        return Map.of("estado", "recibida");
+        String recibo = servicio.crear(peticion);
+        return Map.of("estado", "recibida", "recibo", recibo);
     }
+
+    /** ¿Sigue en pie mi solicitud? Por POST para que el recibo no quede en ninguna URL ni log. */
+    @PostMapping("/estado")
+    public Map<String, Boolean> estado(@Valid @RequestBody Recibo r) {
+        return Map.of("activa", servicio.estadoRecibo(r.recibo()));
+    }
+
+    public record Recibo(@jakarta.validation.constraints.NotBlank @jakarta.validation.constraints.Size(max = 100) String recibo) { }
 }

@@ -5,6 +5,7 @@ import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -15,6 +16,7 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "dia_bloqueado")
+@EntityListeners(AvisoCambioDia.class)
 public class DiaBloqueado {
 
     @Id

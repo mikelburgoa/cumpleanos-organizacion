@@ -47,4 +47,6 @@ public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
     int anonimizarAntiguas(@Param("anonimo") String anonimo,
                            @Param("fiestaAntesDe") LocalDate fiestaAntesDe,
                            @Param("descartadaAntesDe") Instant descartadaAntesDe);
+
+    java.util.Optional<Solicitud> findByReciboHash(String reciboHash);
 }

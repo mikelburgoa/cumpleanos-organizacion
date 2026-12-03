@@ -8,7 +8,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { adminApi, sesionActual } from '../../services/auth'
 import AdminMarco from '../../components/admin/AdminMarco.vue'
 import { confirmar } from '../../composables/confirmar'
-import { contadores } from '../../composables/panel'
+import { contadores, solicitudesEnDirecto } from '../../composables/panel'
 import { useNoIndexar } from './noIndexar'
 import { enlaceGoogleCalendar, descargarIcs } from '../../services/calendarioIcs'
 import { ESTADOS, ORDEN_ESTADOS, FRANJAS, fechaBloque, fechaLarga, haceCuanto, enlaceWhatsapp, useAvisos } from './utilidades'
@@ -150,6 +150,8 @@ async function pedirOpinion(s, canal) {
 }
 
 onMounted(cargar)
+// Si entra una solicitud mientras se mira esta pantalla, se recarga sola
+watch(solicitudesEnDirecto, cargar)
 </script>
 
 <template>

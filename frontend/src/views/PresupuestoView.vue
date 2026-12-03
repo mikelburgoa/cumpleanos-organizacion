@@ -5,15 +5,17 @@
 //   presupuesto orientativo (niños y servicios) y aceptación de la privacidad.
 // - El precio que se ve es solo una guía: el servidor lo recalcula con sus tarifas.
 // - Si el día se ocupa mientras tanto (409), recarga el mes y avisa.
+// - Escucha los cambios del calendario en directo: si se libera o se ocupa un día, se ve al momento.
+// - El «pendiente» de la familia se comprueba con su recibo: si se descarta o elimina, desaparece.
 import { useEnlaces } from '../composables/enlaces'
 import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import estilos from '../assets/reserva.module.css'
 import CabeceraSitio from '../components/layout/CabeceraSitio.vue'
 import PiePagina from '../components/layout/PiePagina.vue'
-import { obtenerDisponibilidad, enviarSolicitud, CAMPO_FORMULARIO } from '../services/reservas'
+import { obtenerDisponibilidad, enviarSolicitud, consultarSolicitud, CAMPO_FORMULARIO } from '../services/reservas'
 import { obtenerPrecios } from '../services/contenido'
-import { leerPendiente, guardarPendiente } from '../services/pendiente'
+import { leerPendiente, guardarPendiente, olvidarPendiente } from '../services/pendiente'
 import { enlaceWhatsapp } from '../data/sitio'
 
 const { t, locale } = useI18n()
@@ -43,7 +45,25 @@ const cargando = ref(false)
 const errorCarga = ref(false)
 // El plan gratis de Render "duerme" el backend: la primera visita puede tardar ~1 minuto
 const lento = ref(false)
-const fechaPendiente = ref(leerPendiente())
+// Solicitud enviada desde este navegador ({ fecha, recibo }). El día solo se pinta como «pendiente»
+// cuando el servidor confirma que sigue en pie: si la organizadora la descarta o la elimina, desaparece.
+const guardada = ref(leerPendiente())
+const fechaPendiente = ref(null)
+async function comprobarPendiente() {
+  const p = guardada.value
+  if (!p) { fechaPendiente.value = null; return }
+  if (hoy.value && p.fecha <= hoy.value) { // la fiesta ya pasó: no hay nada que comprobar
+    olvidarPendiente()
+    guardada.value = null
+    fechaPendiente.value = null
+    return
+  }
+  try {
+    fechaPendiente.value = (await consultarSolicitud(p.recibo)) ? p.fecha : null
+  } catch {
+    // Sin conexión: se mantiene lo último que se sabía
+  }
+}
 
 const anio = computed(() => mes.value.getFullYear())
 const indiceMes = computed(() => mes.value.getMonth())
@@ -133,9 +153,39 @@ function alVolver() {
   Object.keys(ocupadosPorMes).forEach((k) => delete ocupadosPorMes[k])
   Object.keys(cerradosPorMes).forEach((k) => delete cerradosPorMes[k])
   cargarMes(true)
+  comprobarPendiente()
 }
 onMounted(() => document.addEventListener('visibilitychange', alVolver))
+onMounted(comprobarPendiente)
 onUnmounted(() => document.removeEventListener('visibilitychange', alVolver))
+
+// Avisos en directo: si la organizadora libera o bloquea un día (por ejemplo, cancela una fiesta),
+// el mes afectado se vuelve a pedir y el calendario cambia sin recargar la página.
+// EventSource reconecta solo si se corta. Es público y solo recibe el mes (AAAA-MM).
+let fuenteCalendario = null
+function alCambiarCalendario(evento) {
+  const clave = evento.data
+  if (!ocupadosPorMes[clave]) return
+  if (clave !== claveMes.value) {
+    delete ocupadosPorMes[clave]
+    delete cerradosPorMes[clave]
+    return
+  }
+  cargarMes(true).then(() => {
+    // Si tenía abierto el formulario de un día que acaba de ocuparse, se le avisa antes de que lo envíe
+    if (fechaElegida.value && !exito.value && ocupados.value.has(fechaElegida.value)) {
+      errores.fecha = t('reserva.errores.diaOcupado')
+    }
+  })
+}
+onMounted(() => {
+  if (typeof EventSource === 'undefined') return
+  fuenteCalendario = new EventSource(`${import.meta.env.VITE_API_URL ?? ''}/api/public/disponibilidad/eventos`)
+  fuenteCalendario.addEventListener('calendario', alCambiarCalendario)
+  // Una solicitud cambió o se eliminó: si es la nuestra, el «pendiente» se quita (o vuelve) al momento
+  fuenteCalendario.addEventListener('solicitudes', () => { if (guardada.value) comprobarPendiente() })
+})
+onUnmounted(() => fuenteCalendario?.close())
 
 const dialogo = ref(null)
 const botonCerrar = ref(null)
@@ -233,13 +283,16 @@ async function enviar() {
 
   enviando.value = true
   try {
-    await enviarSolicitud({
+    const { recibo } = await enviarSolicitud({
       fecha: fechaElegida.value, ...form, idioma: locale.value,
       ninos: precios.value ? ninosNumero.value || null : null,
       servicios: precios.value ? form.extras.map((i) => precios.value.extras[i]?.nombreEs).filter(Boolean) : []
     })
     fechaPendiente.value = fechaElegida.value
-    guardarPendiente(fechaElegida.value)
+    if (recibo) {
+      guardada.value = { fecha: fechaElegida.value, recibo }
+      guardarPendiente(fechaElegida.value, recibo)
+    }
     exito.value = true
   } catch (e) {
     if (e.status === 409) {
