@@ -1,8 +1,8 @@
 <script setup>
-import { onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { cerrarSesion } from '../../services/auth'
-import { contadores, refrescarContadores } from '../../composables/panel'
+import { contadores, refrescarContadores, solicitudesEnDirecto, activarTiempoReal, desactivarTiempoReal } from '../../composables/panel'
 
 defineProps({
   eyebrow: { type: String, default: '' },
@@ -61,8 +61,22 @@ function salir() {
 onMounted(() => {
   document.documentElement.classList.add('modo-panel')
   refrescarContadores()
+  activarTiempoReal()
 })
-onUnmounted(() => document.documentElement.classList.remove('modo-panel'))
+onUnmounted(() => {
+  document.documentElement.classList.remove('modo-panel')
+  desactivarTiempoReal()
+  clearTimeout(ocultarAviso)
+})
+
+// Aviso discreto cuando entra una solicitud mientras el panel está abierto
+const avisoNueva = ref(false)
+let ocultarAviso = null
+watch(solicitudesEnDirecto, () => {
+  avisoNueva.value = true
+  clearTimeout(ocultarAviso)
+  ocultarAviso = setTimeout(() => { avisoNueva.value = false }, 8000)
+})
 </script>
 
 <template>
@@ -118,6 +132,14 @@ onUnmounted(() => document.documentElement.classList.remove('modo-panel'))
         <slot />
       </div>
     </main>
+
+    <div class="aviso-directo" role="status" aria-live="polite">
+      <p v-if="avisoNueva">
+        Ha llegado una solicitud nueva.
+        <RouterLink to="/admin/solicitudes" @click="avisoNueva = false">Ver</RouterLink>
+        <button type="button" aria-label="Cerrar aviso" @click="avisoNueva = false">×</button>
+      </p>
+    </div>
   </div>
 </template>
 
@@ -160,6 +182,12 @@ onUnmounted(() => document.documentElement.classList.remove('modo-panel'))
 .pagina-eyebrow { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--teal); }
 h1 { margin: 0; font: 400 clamp(30px, 4vw, 38px)/1.1 'Young Serif', serif; letter-spacing: -.04em; color: var(--navy); }
 .pagina-sub { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
+
+.aviso-directo { position: fixed; right: 24px; bottom: 24px; z-index: 20; }
+.aviso-directo p { display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 16px 14px 18px; border-radius: 5px; background: var(--night); color: var(--cream); font-size: 14px; box-shadow: 0 10px 30px rgba(7,33,58,.28); }
+.aviso-directo a { color: var(--yellow); font-weight: 600; }
+.aviso-directo button { border: 0; background: none; color: rgba(253,252,249,.7); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px; }
+.aviso-directo a:focus-visible, .aviso-directo button:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 
 /* Dentro del marco, los bloques de cada pantalla no llevan márgenes propios */
 .marco :deep(.aviso) { margin: 0; }

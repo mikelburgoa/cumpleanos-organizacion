@@ -18,6 +18,7 @@ import com.cumples.backend.comun.NoEncontradoException;
 import com.cumples.backend.solicitud.EstadoSolicitud;
 import com.cumples.backend.solicitud.Franja;
 import com.cumples.backend.solicitud.Solicitud;
+import com.cumples.backend.solicitud.SolicitudesCambiadasEvent;
 import com.cumples.backend.solicitud.SolicitudRepository;
 
 /**
@@ -31,8 +32,11 @@ public class GestionSolicitudesService {
 
     private final SolicitudRepository solicitudes;
     private final DiaBloqueadoRepository dias;
+    private final org.springframework.context.ApplicationEventPublisher eventos;
 
-    public GestionSolicitudesService(SolicitudRepository solicitudes, DiaBloqueadoRepository dias) {
+    public GestionSolicitudesService(SolicitudRepository solicitudes, DiaBloqueadoRepository dias,
+                                     org.springframework.context.ApplicationEventPublisher eventos) {
+        this.eventos = eventos;
         this.solicitudes = solicitudes;
         this.dias = dias;
     }
@@ -79,6 +83,7 @@ public class GestionSolicitudesService {
         }
 
         s.cambiarEstado(nuevo);
+        eventos.publishEvent(new SolicitudesCambiadasEvent()); // la familia ve en directo si su día sigue «pendiente»
         log.info("Admin {} cambió la solicitud {} de {} a {}", adminId, id, anterior, nuevo);
         return SolicitudDto.de(s);
     }
@@ -97,6 +102,7 @@ public class GestionSolicitudesService {
         if (!solicitudes.existsById(id)) throw new NoEncontradoException("solicitud_no_encontrada");
         dias.deleteBySolicitudId(id); // si estaba confirmada, su día queda libre en la web
         solicitudes.deleteById(id);
+        eventos.publishEvent(new SolicitudesCambiadasEvent());
         log.info("Admin {} eliminó la solicitud {}", adminId, id);
     }
 

@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.cumples.backend.calendario.DisponibilidadService;
 import com.cumples.backend.comun.ConflictoException;
 import com.cumples.backend.comun.PeticionInvalidaException;
+import com.cumples.backend.opinion.TokenInvitacion;
 
 /**
  * Alta de solicitudes desde el formulario público.
@@ -43,12 +44,16 @@ public class SolicitudService {
         this.eventos = eventos;
     }
 
+    /**
+     * Guarda la solicitud y devuelve el recibo para la familia: un código aleatorio de 256 bits del que
+     * aquí solo se guarda el hash. Al bot también se le da uno (falso) para que no note nada.
+     */
     @Transactional
-    public void crear(NuevaSolicitudRequest r) {
+    public String crear(NuevaSolicitudRequest r) {
         if (r.esBot()) {
             // Al bot le respondemos como si todo fuera bien, pero no guardamos nada
             log.info("Solicitud descartada por el campo trampa");
-            return;
+            return TokenInvitacion.nuevo();
         }
         if (!disponibilidad.mesPermitido(java.time.YearMonth.from(r.fecha()))) {
             throw new PeticionInvalidaException("fecha_fuera_de_rango");
@@ -68,12 +73,27 @@ public class SolicitudService {
         // El precio se calcula aquí con las tarifas guardadas: nunca nos fiamos de un precio que mande el navegador
         var presupuesto = contenido.estimar(r.franja(), r.ninos(), r.servicios());
         guardada.fijarPresupuesto(presupuesto.ninos(), presupuesto.servicios(), presupuesto.precio());
+        String recibo = TokenInvitacion.nuevo();
+        guardada.fijarRecibo(TokenInvitacion.hash(recibo));
         // El aviso por email se envía cuando la transacción se confirma (ver AvisoNuevaSolicitud)
         eventos.publishEvent(new SolicitudCreadaEvent(guardada.getId(), guardada.getFechaEvento(), guardada.getFranja(),
                 guardada.getNombre(), guardada.getEmail(), guardada.getTelefono(), guardada.getIdioma(), guardada.getMensaje(),
                 guardada.getNinos(), guardada.getServicios(), guardada.getPrecioAproximado()));
         // No registramos datos personales en los logs (RGPD)
         log.info("Nueva solicitud para el {}", r.fecha());
+        return recibo;
+    }
+
+    /**
+     * ¿Sigue en pie la solicitud de este recibo? Sí mientras no se descarte ni se elimine.
+     * Solo responde sí o no: nadie puede sacar datos con un recibo, y adivinar uno es imposible.
+     */
+    @Transactional(readOnly = true)
+    public boolean estadoRecibo(String recibo) {
+        if (!TokenInvitacion.formatoValido(recibo)) return false;
+        return solicitudes.findByReciboHash(TokenInvitacion.hash(recibo))
+                .map(s -> s.getEstado() != EstadoSolicitud.DESCARTADA)
+                .orElse(false);
     }
 
     private static String limpiar(String s) {

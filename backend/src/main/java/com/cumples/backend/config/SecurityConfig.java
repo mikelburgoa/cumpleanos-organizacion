@@ -19,6 +19,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.cumples.backend.seguridad.EntradaDenegada;
 
+import jakarta.servlet.DispatcherType;
+
 /**
  * Seguridad HTTP de la API.
  * <ul>
@@ -57,6 +59,9 @@ public class SecurityConfig {
             )
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                // Las respuestas en directo (SSE del panel) terminan en un "despacho asíncrono" interno de la
+                // misma petición, que ya pasó el control del token al empezar: no se vuelve a comprobar
+                .dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()
                 .requestMatchers("/api/health", "/api/ping", "/error").permitAll()
                 .requestMatchers("/api/public/**").permitAll()
                 .requestMatchers("/api/auth/login", "/api/auth/recuperar", "/api/auth/restablecer").permitAll()

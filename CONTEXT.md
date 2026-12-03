@@ -19,6 +19,7 @@ Es un proyecto de práctica ya publicado. Los datos de contacto y del titular de
 | Término | Significado |
 |---|---|
 | Solicitud | Petición de presupuesto de una familia: fecha, franja, mensaje, nombre, contacto, idioma y, opcionalmente, número de niños y servicios. |
+| Recibo | Código secreto que recibe el navegador de la familia al enviar su solicitud (en la base de datos solo va su hash). Con él, la página comprueba si su día sigue «pendiente». |
 | Estado de la solicitud | NUEVA → CONTACTADA → CONFIRMADA → REALIZADA, o DESCARTADA. Confirmar bloquea el día; REALIZADA se marca sola cuando pasa la fecha. |
 | Franja | Mañana, tarde o día completo. Cualquiera ocupa el día entero: una sola fiesta al día. |
 | Día bloqueado | Día que no admite solicitudes: fiesta confirmada, cierre manual o festivo. |
@@ -58,6 +59,7 @@ Un paquete por dominio, en `com.cumples.backend`:
 | `auth` | Login JWT, cambio y recuperación de contraseña, navegadores conocidos y contraseñas filtradas. |
 | `seguridad` | Eventos de seguridad, alertas por email, contexto de logs (IP e id de petición) y rechazos de Spring Security. |
 | `auditoria` | Registro de actividad del panel. |
+| `tiemporeal` | Avisos en directo (Server-Sent Events): al panel (`GET /api/admin/eventos`, con token) y al calendario público (`GET /api/public/disponibilidad/eventos`, limitado por IP). |
 | `comun` | Límite de peticiones por IP, IP real del cliente, errores uniformes, reloj y tareas programadas. |
 | `email` | Envío (interfaz `EnvioEmail`, implementación Resend) y avisos. |
 | `privacidad` | Limpieza automática de datos personales. |
@@ -89,8 +91,10 @@ Cualquier otra ruta se deniega. Los errores devuelven solo un código (`{"error"
    - Si el campo trampa viene relleno (bot), responde como si todo fuera bien pero no guarda nada.
    - Comprueba que la fecha está en rango y libre; si el día ya está ocupado, responde 409.
    - Guarda la solicitud y recalcula el presupuesto con las tarifas del servidor.
-4. Al confirmarse la transacción, `AvisoNuevaSolicitud` manda un email en segundo plano.
+4. Al confirmarse la transacción, `AvisoNuevaSolicitud` manda un email en segundo plano y `CanalPanel` avisa en directo a los paneles abiertos (solo el tipo de evento, sin datos personales): el panel recarga la lista y el contador, y muestra un aviso.
 5. La solicitud **no** bloquea el día. Lo bloquea la organizadora al pasarla a CONFIRMADA.
+6. La respuesta incluye un **recibo**: el navegador lo guarda y pinta el día como «pendiente» solo mientras `POST /api/public/solicitudes/estado` diga que sigue activa (no descartada ni eliminada). Al cambiar o eliminar una solicitud, el canal público avisa («solicitudes») y la página lo vuelve a comprobar.
+7. Cada vez que un día se bloquea o se libera (por cualquier camino), `AvisoCambioDia` publica `CalendarioCambiadoEvent` y las páginas de presupuesto abiertas recargan ese mes al momento.
 
 **Opiniones**
 1. Cada mañana, `RecordatorioOpiniones` marca como realizadas las fiestas pasadas y recuerda por email las que no tienen opinión pedida.
@@ -120,7 +124,7 @@ Cualquier otra ruta se deniega. Los errores devuelven solo un código (`{"error"
 
 ## Datos y privacidad
 
-- El esquema se cambia **solo** con migraciones Flyway nuevas (`backend/src/main/resources/db/migration/V<n>__descripcion.sql`, ahora mismo hasta V12). Las ya aplicadas **no se editan, ni siquiera sus comentarios**: Flyway comprueba su huella y el backend no arrancaría.
+- El esquema se cambia **solo** con migraciones Flyway nuevas (`backend/src/main/resources/db/migration/V<n>__descripcion.sql`, ahora mismo hasta V13). Las ya aplicadas **no se editan, ni siquiera sus comentarios**: Flyway comprueba su huella y el backend no arrancaría.
 - **Limpieza automática** (`privacidad/LimpiezaDatos`, poco después de arrancar y luego cada 24 horas):
   - Anonimiza las solicitudes 12 meses después de la fiesta, o 3 meses después si se descartaron.
   - Borra las invitaciones caducadas, las opiniones rechazadas y los días bloqueados de hace más de 12 meses.

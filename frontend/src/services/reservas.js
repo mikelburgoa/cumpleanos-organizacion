@@ -30,6 +30,12 @@ export function enviarSolicitud({ fecha, franja, descripcion, nombre, contacto, 
   })
 }
 
+/** ¿Sigue en pie la solicitud de este recibo? Por POST: el recibo no va en la URL. */
+export async function consultarSolicitud(recibo) {
+  const { activa } = await api('/public/solicitudes/estado', { method: 'POST', body: JSON.stringify({ recibo }) })
+  return activa === true
+}
+
 /** Campo del backend -> campo del formulario, para colocar cada error en su sitio. */
 export const CAMPO_FORMULARIO = {
   fecha: 'fecha',

@@ -89,6 +89,10 @@ public class Solicitud {
 
     protected Solicitud() { }
 
+    /** Hash del recibo que se dio a la familia al enviarla (ver SolicitudService#estadoRecibo). */
+    @Column(name = "recibo_hash", length = 64)
+    private String reciboHash;
+
     public Solicitud(LocalDate fechaEvento, Franja franja, String mensaje, String nombre,
                      String email, String telefono, String idioma, Instant ahora) {
         this.fechaEvento = fechaEvento;
@@ -131,6 +135,9 @@ public class Solicitud {
     public Integer getNinos() { return ninos; }
     public String getServicios() { return servicios; }
     public Integer getPrecioAproximado() { return precioAproximado; }
+
+    public void fijarRecibo(String hash) { this.reciboHash = hash; }
+    public String getReciboHash() { return reciboHash; }
 
     public void fijarPresupuesto(Integer ninos, String servicios, Integer precioAproximado) {
         this.ninos = ninos;

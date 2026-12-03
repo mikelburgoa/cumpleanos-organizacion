@@ -37,7 +37,7 @@ class GestionSolicitudesServiceTest {
     void preparar() {
         solicitudes = mock(SolicitudRepository.class);
         dias = mock(DiaBloqueadoRepository.class);
-        servicio = new GestionSolicitudesService(solicitudes, dias);
+        servicio = new GestionSolicitudesService(solicitudes, dias, evento -> { });
         solicitud = new Solicitud(FECHA, Franja.TARDE, "Cumple de prueba", "Laura", null, "600111222", "es", Instant.now());
         ReflectionTestUtils.setField(solicitud, "id", 1L);
         when(solicitudes.findById(1L)).thenReturn(Optional.of(solicitud));

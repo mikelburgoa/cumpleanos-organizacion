@@ -1,8 +1,8 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { adminApi, sesionActual } from '../../services/auth'
 import AdminMarco from '../../components/admin/AdminMarco.vue'
-import { contadores } from '../../composables/panel'
+import { contadores, solicitudesEnDirecto } from '../../composables/panel'
 import { useNoIndexar } from './noIndexar'
 import { FRANJAS, fechaBloque, fechaSinAnio, haceCuanto, hoyIso, diasDesde, useAvisos } from './utilidades'
 
@@ -51,6 +51,8 @@ async function cargar() {
   }
 }
 onMounted(cargar)
+// Si entra una solicitud mientras se mira esta pantalla, se recarga sola
+watch(solicitudesEnDirecto, cargar)
 </script>
 
 <template>
