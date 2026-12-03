@@ -13,6 +13,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
@@ -73,6 +74,16 @@ public class ManejadorErrores {
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<Map<String, Object>> demasiadoGrande(MaxUploadSizeExceededException e) {
         return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).body(Map.<String, Object>of("error", "archivo_demasiado_grande"));
+    }
+
+    /**
+     * El navegador se fue a mitad de respuesta (cerró la pestaña o perdió la conexión). Es lo normal en
+     * las conexiones en directo del panel y del calendario: no es un error de la aplicación, así que no se
+     * anota como ERROR (no salta la alerta) ni se intenta responder, porque ya no hay nadie al otro lado.
+     */
+    @ExceptionHandler(AsyncRequestNotUsableException.class)
+    public void clienteDesconectado(AsyncRequestNotUsableException e) {
+        log.debug("Cliente desconectado: {}", e.getMessage());
     }
 
     @ExceptionHandler(Exception.class)
